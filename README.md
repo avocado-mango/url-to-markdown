@@ -1,0 +1,64 @@
+# url-to-markdown
+
+Give a coding agent a public webpage. Get a compact Markdown design brief and a standalone HTML prototype that opens offline.
+
+[Read the sample brief](examples/milestone/page.md) · [View the HTML source](examples/milestone/index.html) · [See how it was measured](docs/benchmarks.md)
+
+![Ridge Journal example with an illustrated mountain sunrise and an expandable trail note](docs/milestone.png)
+
+## Try it in Codex
+
+> Use $url-to-markdown on https://example.com/. Save the design brief and offline prototype in a new folder called example-preview.
+
+The agent chooses components, records recurring CSS values as tokens, and measures the same page at 1440, 768 and 390 pixels. It saves **page.md** first, uses that brief to build **index.html**, and checks the result against the original measurements. The agent writes the summary and HTML. The included Node scripts handle browser measurements and comparisons.
+
+## Install the local skill
+
+Use Node.js 24 with npm and a local Codex environment that can run shell commands. The first setup needs network access for the pinned packages and Chromium. The local release was tested on Apple silicon macOS. Linux verification is configured in CI.
+
+From the project where you want to use the skill, copy the **entire** skill directory. Substitute the location of your checkout for the first path. This example stops if a skill with that name is already installed.
+
+```sh
+source_skill="/absolute/path/to/url-to-markdown/skills/url-to-markdown"
+skill="$PWD/.agents/skills/url-to-markdown"
+mkdir -p "$PWD/.agents/skills"
+mkdir "$skill" && cp -R "$source_skill/." "$skill/"
+```
+
+Run browser setup from the same project after the copy succeeds.
+
+```sh
+node .agents/skills/url-to-markdown/scripts/setup.mjs
+```
+
+Reopen the project in Codex. Invoke the skill by name with a public link. For an offline demonstration, supply the absolute path to the trusted `tests/fixtures/milestone/index.html` file and ask for a fresh output directory.
+
+The installer uses a lockfile-specific folder inside `~/.cache/url-to-markdown`. Set `URL_TO_MARKDOWN_CACHE` to an absolute directory before setup and keep it set for subsequent runs to choose another location. Dependencies and the headless browser live there. The host project's npm files stay untouched.
+
+## What to expect
+
+- The brief describes the observed guest state, responsive layout, text and media slots, keyboard behavior, and any uncertain details. See the [output format](docs/output-format.md).
+- The prototype uses inline assets, original or authorized content, and local demo states. Live accounts, transactions and server-side functionality are outside its scope.
+- Captures use a fresh browser context. Sites that rely on authentication, nonstandard ports, API writes, streaming or personalization may return a limited view. Review mismatches before relying on a reconstruction.
+- The browser and comparison tools run locally. A public website receives requests and your agent may process selected page content. See [security and cleanup](SECURITY.md).
+
+## Troubleshooting
+
+| Symptom | What to check |
+|---|---|
+| Skill missing | Confirm that the project contains `.agents/skills/url-to-markdown/SKILL.md` and reopen Codex. |
+| Missing browser or module | Check Node version and cache settings, then rerun setup. On Linux check the [Chromium system dependencies](https://playwright.dev/docs/browsers#install-system-dependencies). |
+| Unmatched component | Inspect the saved guest view. Choose a unique selector for the observed state and repeat the capture. |
+| Access wall | Use the public screen as observed or provide a trusted, authorized offline export. |
+| Different rendering | Check locally installed fonts, dynamic content, animations and the recorded viewport state. |
+
+## Development
+
+From the repository root, run:
+
+```sh
+node skills/url-to-markdown/scripts/setup.mjs
+node --test tests/cases/*.test.mjs
+```
+
+The tests run against authored fixtures and include deliberate failure cases. The [benchmark procedure](docs/benchmarks.md) is optional. The license for this project is [MIT](LICENSE), © 2026 Alex (@avocado-mango).

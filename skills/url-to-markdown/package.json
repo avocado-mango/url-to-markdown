@@ -1,0 +1,16 @@
+{
+  "name": "url-to-markdown",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local browser tools for the url-to-markdown agent skill",
+  "license": "MIT",
+  "author": "Alex (@avocado-mango)",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "dependencies": {
+    "ipaddr.js": "2.5.0",
+    "pixelmatch": "7.2.0",
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0"
+  }
+}

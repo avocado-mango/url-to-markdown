@@ -1,0 +1,28 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  standalone:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install a clean skill archive and run the offline suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          export TEST_SKILL_DIR="$RUNNER_TEMP/project/.agents/skills/url-to-markdown"
+          export URL_TO_MARKDOWN_CACHE="$RUNNER_TEMP/runtime"
+          mkdir -p "$RUNNER_TEMP/project/.agents"
+          git archive HEAD skills/url-to-markdown | tar -x -C "$RUNNER_TEMP/project/.agents"
+          node "$TEST_SKILL_DIR/scripts/setup.mjs"
+          node --test tests/cases/*.test.mjs

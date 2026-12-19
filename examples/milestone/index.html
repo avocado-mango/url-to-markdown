@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>Above the pines · Ridge Journal</title>
+  <style>
+    :root {
+      --paper: #f7f5eb;
+      --ink: #183e39;
+      --link: #146655;
+      --rule: 1px solid #b2bdb1;
+      --gutter: 24px;
+      --section: 48px;
+      --title: 56px/60px Georgia, serif;
+      --ratio: 6 / 5;
+      font: 16px/24px system-ui;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    * { box-sizing: border-box }
+    body { max-width: 1040px; margin: auto; width: calc(100% - 2 * var(--gutter)) }
+    header { height: 84px; border-bottom: var(--rule); display: flex; align-items: center; justify-content: space-between }
+    strong { font: bold italic 26px/32px Georgia, serif }
+    small { font: 600 12px/18px monospace; letter-spacing: 1px }
+    main { display: grid; grid-template-columns: 5fr 4fr; align-items: center; padding-block: var(--section); gap: var(--section) }
+
+    figure {
+      position: relative;
+      margin: 0;
+      aspect-ratio: var(--ratio);
+      border-radius: 12px;
+      overflow: hidden;
+      background: radial-gradient(circle at 67% 30%, #fff3b4 0 12%, transparent 12.2%),
+                  linear-gradient(#95cfc6, #f8d598 60%);
+    }
+    .range, figure::before, figure::after { content: ""; position: absolute; inset: 0 }
+    figure::before {
+      background: #668f80;
+      clip-path: polygon(0 47%, 15% 40%, 27% 48%, 48% 24%, 71% 51%, 87% 43%, 100% 55%, 100% 100%, 0 100%);
+    }
+    .range {
+      background: #32726b;
+      clip-path: polygon(0 57%, 21% 68%, 36% 53%, 63% 61%, 88% 38%, 100% 43%, 100% 100%, 0 100%);
+    }
+    figure::after {
+      background: #163e3b;
+      clip-path: polygon(0 58%, 32% 71%, 55% 79%, 80% 65%, 100% 61%, 100% 100%, 0 100%);
+    }
+    figcaption { position: absolute; left: 24px; bottom: 24px; color: white; font: 14px/20px monospace; z-index: 1 }
+
+    h1 { font: var(--title); letter-spacing: -2px; margin: 12px 0 16px }
+    p, dd { margin: 0 }
+    dl { display: flex; gap: 36px; border-block: var(--rule); padding-block: 16px; margin: 24px 0 }
+    dt { font-size: 14px }
+    dd { font: 600 20px/28px system-ui }
+    summary { color: var(--link); font-weight: 600; cursor: pointer }
+    details p { margin-top: 8px }
+
+    @media (max-width: 850px) {
+      :root { --section: 24px; --title: 44px/48px Georgia, serif; --ratio: 2 / 1 }
+      main { grid-template-columns: 1fr }
+    }
+    @media (max-width: 520px) {
+      :root { --gutter: 16px; --title: 36px/40px Georgia, serif; --ratio: 6 / 5 }
+      header { height: 68px }
+      strong { font-size: 22px }
+      small { font-size: 11px }
+      dl { gap: 24px }
+    }
+  </style>
+</head>
+<body>
+  <header><strong>Ridge Journal</strong><small>FIELD NOTES / 01</small></header>
+  <main>
+    <figure aria-label="Three mountain ridges at sunrise">
+      <div class="range"></div>
+      <figcaption>North Fork · 06:12</figcaption>
+    </figure>
+    <section>
+      <small>FIRST SUMMIT</small>
+      <h1>Above the pines</h1>
+      <p>We reached the ridge just as the light broke over the eastern peaks. For a minute, the whole valley was gold.</p>
+      <dl>
+        <div><dt>Distance</dt><dd>8.4 km</dd></div>
+        <div><dt>Ascent</dt><dd>620 m</dd></div>
+        <div><dt>Time</dt><dd>3h 20m</dd></div>
+      </dl>
+      <details>
+        <summary>Read the trail note</summary>
+        <p>The best view came a little past the summit, where the trees opened up beside a shelf of silver rock.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

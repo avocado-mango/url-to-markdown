@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Guest preview fixture</title>
+<button id="open">Guest access</button>
+<main>
+  <h1>Public preview</h1>
+  <p>Full article unavailable to guests.</p>
+  <details><summary>Topics</summary><p>Nature, photography and travel</p></details>
+</main>
+<dialog aria-label="Guest information"><p>Guest view</p><button autofocus>Close</button></dialog>
+<script>
+const dialog = document.querySelector('dialog');
+document.querySelector('#open').onclick = () => dialog.showModal();
+dialog.querySelector('button').onclick = () => dialog.close();
+document.querySelector('#open').focus();
+dialog.showModal();
+</script>
