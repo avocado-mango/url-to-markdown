@@ -12,26 +12,20 @@ Give a coding agent a public webpage. Get a compact Markdown design brief and a 
 
 The agent chooses components, records recurring CSS values as tokens, and measures the same page at 1440, 768 and 390 pixels. It saves **page.md** first, uses that brief to build **index.html**, and checks the result against the original measurements. The agent writes the summary and HTML. The included Node scripts handle browser measurements and comparisons.
 
-## Install the local skill
+## Install for Codex
 
-Use Node.js 24 with npm and a local Codex environment that can run shell commands. The first setup needs network access for the pinned packages and Chromium. The local release was tested on Apple silicon macOS. Linux verification is configured in CI.
-
-From the project where you want to use the skill, copy the **entire** skill directory. Substitute the location of your checkout for the first path. This example stops if a skill with that name is already installed.
+Use Node.js 24 with npm in a project where Codex can run local commands. The first command installs the skill in this project. The second installs its pinned dependencies and Chromium in a separate cache.
 
 ```sh
-source_skill="/absolute/path/to/url-to-markdown/skills/url-to-markdown"
-skill="$PWD/.agents/skills/url-to-markdown"
-mkdir -p "$PWD/.agents/skills"
-mkdir "$skill" && cp -R "$source_skill/." "$skill/"
-```
-
-Run browser setup from the same project after the copy succeeds.
-
-```sh
+npx skills add avocado-mango/url-to-markdown --skill url-to-markdown -a codex
 node .agents/skills/url-to-markdown/scripts/setup.mjs
 ```
 
-Reopen the project in Codex. Invoke the skill by name with a public link. For an offline demonstration, supply the absolute path to the trusted `tests/fixtures/milestone/index.html` file and ask for a fresh output directory.
+The [Skills CLI](https://skills.sh/docs/cli) reports installation telemetry by default. Set `DISABLE_TELEMETRY=1` before installation to opt out. The skill itself has no telemetry.
+
+For a manual installation, download the [v0.1.0 skill ZIP](https://github.com/avocado-mango/url-to-markdown/releases/download/v0.1.0/url-to-markdown-v0.1.0.zip). Extract the included `url-to-markdown` directory into your project's `.agents/skills/` folder and run the setup command above. For a local checkout, copy the entire `skills/url-to-markdown` directory there instead. Review any existing installation before replacing it.
+
+Reopen the project in Codex. Invoke the skill by name with a public link. For an offline demonstration from a repository checkout, supply the absolute path to the trusted `tests/fixtures/milestone/index.html` file and ask for a fresh output directory.
 
 The installer uses a lockfile-specific folder inside `~/.cache/url-to-markdown`. Set `URL_TO_MARKDOWN_CACHE` to an absolute directory before setup and keep it set for subsequent runs to choose another location. Dependencies and the headless browser live there. The host project's npm files stay untouched.
 
