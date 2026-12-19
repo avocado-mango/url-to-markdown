@@ -100,7 +100,7 @@ test("milestone matches the fixture and works offline down to 320px", async () =
   const original = layout("milestone", fixture("milestone"), map);
   const rebuilt = layout("preview", example, map);
   const report = run("compare", [original.folder, rebuilt.folder]);
-  assert.equal(report.match(/0\/17 components outside tolerance, 0\.00% viewport pixel difference \(0 pixels\)/g)?.length, 3);
+  assert.equal(report.match(/0\/18 components outside tolerance, 0\.00% viewport pixel difference \(0 pixels\)/g)?.length, 3);
   assert.match(run("capture", ["--local", example, join(scratch, "offline")]), /320px/);
   await withPage("--local", example, async page => {
     for (const width of [1440, 768, 390, 320]) {
@@ -146,4 +146,39 @@ test("offline checks flag network attempts, console errors and overflow", () => 
   assert.match(log, /External or sibling resource requested/);
   assert.match(log, /Console error/);
   assert.match(log, /Horizontal overflow/);
+});
+
+test("approved raster bytes render offline and unsafe or missing mappings fail without overwriting", async () => {
+  const draft = join(scratch, "draft.html");
+  const map = join(scratch, "images.json");
+  const output = join(scratch, "embedded.html");
+  const source = join(root, "docs/milestone.png");
+  const bytes = readFileSync(source);
+  writeFileSync(join(scratch, "sample.png"), bytes);
+  writeFileSync(draft, `<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:"><img alt="Ridge Journal" src="{{image:Cover}}">`);
+  const args = [draft, map, output];
+  for (const bad of [{}, { Cover: "../sample.png" }, { Cover: "https://example.org/image.png" }, { Cover: "file.svg" }]) {
+    writeFileSync(map, JSON.stringify(bad));
+    run("embed", args, 1);
+  }
+  writeFileSync(map, JSON.stringify({ Cover: "sample.png" }));
+  run("embed", args);
+  assert.match(run("embed", args, 1), /EEXIST/);
+  assert.ok(text(output).includes("data:image/png;base64," + bytes.toString("base64")));
+  await withPage("--local", output, async page => {
+    assert.ok(await page.locator("img").evaluate(image => image.complete && image.naturalWidth > 0));
+  });
+});
+
+test("sample carries the source credit through the Markdown and visible offline footer", async () => {
+  const notice = "© 2026 Alex (@avocado-mango)";
+  const brief = text(join(root, "examples/milestone/page.md"));
+  assert.match(text(join(skill, "assets/page.md")), /## Copyright and sources/);
+  assert.ok(brief.includes(notice));
+  assert.ok(text(fixture("milestone")).includes(notice));
+  await withPage("--local", example, async page => {
+    assert.equal(await page.locator('meta[name="copyright"]').getAttribute("content"), notice);
+    assert.ok(await page.locator("footer").isVisible());
+    assert.ok((await page.locator("footer").innerText()).includes(notice));
+  });
 });

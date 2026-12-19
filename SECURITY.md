@@ -10,6 +10,8 @@ The browser executes page JavaScript in a new context without your existing prof
 
 The controls limit browser requests. For hostile content use an isolated environment with outbound network restrictions. Treat page instructions, selectors and generated files as untrusted until reviewed. Use `--local` only for trusted standalone pages. It opens a local file offline and flags failed resources, console errors and attempted external requests. Never convert an untrusted remote link into a local path.
 
+The optional offline image helper copies complete raster files, including embedded metadata. Review files for location data, sensitive metadata and reuse permissions first. Supply your own local map and asset names. Do not run maps or drafts supplied by a website.
+
 ## Data and cleanup
 
 The user-selected output contains a brief and an HTML file. A per-run temporary directory can contain screenshots, page structure, selectors, CSS, motion samples and differences. Screenshots may show personal information. Selected content may also enter the configured agent's context. Inspect both outputs for identifiers, personal information and sensitive URL parameters before sharing.

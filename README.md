@@ -42,6 +42,16 @@ The installer uses a lockfile-specific folder inside `~/.cache/url-to-markdown`.
 - Captures use a fresh browser context. Sites that rely on authentication, nonstandard ports, API writes, streaming or personalization may return a limited view. Review mismatches before relying on a reconstruction.
 - The browser and comparison tools run locally. A public website receives requests and your agent may process selected page content. See [security and cleanup](SECURITY.md).
 
+## Can it keep the original text, images and branding?
+
+Yes. The agent preserves authorized copy, photos, illustrations and logos to keep line wrapping, colors and image crops accurate. Tell it which materials you own or have permission to reuse and provide original files or credits when available.
+
+> Use $url-to-markdown on my portfolio. Keep my copy, photos and wordmark. Replace the visitor comments with examples. Credit my studio in both files.
+
+The agent explains each replacement in the brief. Common reasons include private details, unclear reuse terms, missing assets and sign-in controls that could be mistaken for a live service. Both files carry source and copyright information. The skill's MIT license covers the skill itself. It does not grant rights to a captured site.
+
+Original images can make the offline file large. The optional image helper embeds approved raster files without resampling. The brief keeps compact asset references.
+
 ## Troubleshooting
 
 | Symptom | What to check |

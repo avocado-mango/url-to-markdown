@@ -17,12 +17,17 @@
 
 Masthead and issue number. Sunrise scene with a location and time. One story with a category, h1, introduction, distance, elevation gain, elapsed time and a disclosure for the trail note.
 
+## Copyright and sources
+
+Ridge Journal · © 2026 Alex (@avocado-mango). Original demo under the MIT license. The prototype retains the original wordmark, story, captions and CSS artwork. No substitutions.
+
 ## Components
 
 - Header uses a centered flex row with the brand and issue at opposite ends. Italic bold Georgia brand 26/32. Bottom rule.
 - Main centers Art and Story vertically in a 5∶4 grid. Gap and vertical padding 48. Caption sits 24 from bottom left in white monospace 14/20.
 - Title margins 12 above and 16 below. Stats use a flex row with gap 36, two horizontal rules, padding 16 vertically and margins 24 vertically. Labels 14/24, values 600 20/28.
 - Note uses a native disclosure with a semibold link-colored toggle. Leave 8 above expanded text.
+- Credit shows the publication, offline status and copyright below a rule. Type 12/18, padding 16 above and 24 below.
 
 ## Responsive design
 
@@ -51,6 +56,7 @@ Document x,y,w,h in rounded CSS px. Parent and visible sibling order use desktop
 |Note|Story|5|799,497,441,24|24,774,720,24|16,712,358,24|
 |Toggle|Note|1|799,497,441,24|24,774,720,24|16,712,358,24|
 |Detail|Note|—|H799,529,441,48|H24,806,720,48|H16,744,358,72|
+|Credit|document|3|200,639,1040,59|24,822,720,59|16,760,358,77|
 
 ## Interactions
 
@@ -60,4 +66,4 @@ The note starts closed. Clicking the summary or pressing Enter or Space while it
 
 The implementation uses the authored sample copy and a CSS illustration. The table records the source before reconstruction.
 
-All 17 components passed at every sampled width on macOS. Header and Main use a centered parent, and Caption has an explicit stacking order. The screenshot comparison reported 0.00% difference at each width. Offline checks passed down to 320 px.
+All 18 components passed at every sampled width on macOS. Header and Main use a centered parent, and Caption has an explicit stacking order. The screenshot comparison reported 0.00% difference at each width. Offline checks passed down to 320 px.

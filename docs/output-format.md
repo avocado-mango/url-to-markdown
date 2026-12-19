@@ -13,9 +13,13 @@ Start with a sanitized source, date, guest state and viewport heights. Group rec
 
 Each box is the document-relative left edge, top edge, width and height in rounded CSS pixels. The parent is the nearest measured ancestor. The order is one-based among visible siblings, grouped by approximate visual row and then left edge. Slash-separated values are desktop/tablet/phone. H means hidden, A absent, — unavailable, and = the same box as the previous width. An H prefix before coordinates preserves a hidden box. Below-fold or occluded elements can count as visible. Review unusual stacking and reading directions manually.
 
+### Copyright and sources
+
+Record the page credit as observed, the reuse basis for retained copy, images and branding, and a separate credit for new work when known. Mark unknowns explicitly. Explain each substitution and its visual effect. If all assets were retained, say so. Keep image bytes and sensitive URLs out of the brief.
+
 ## index.html
 
-Use local semantic markup, inline styles and embedded assets. Keep interactive demos self-contained. Open the saved file directly. The example uses a native disclosure with keyboard support.
+Use local semantic markup, inline styles and embedded assets. Keep interactive demos self-contained. Open the saved file directly. Preserve required source credits and show the offline status and attribution in a visible footer. Mirror copyright in head metadata. The optional `scripts/embed.mjs` fills named image placeholders from a trusted local map. Include the finished image data when counting HTML tokens. Compare text wrapping, image fit and credit placement as well as boxes.
 
 ## Scratch files
 

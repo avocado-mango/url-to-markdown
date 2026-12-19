@@ -17,7 +17,14 @@
 
 ## Content structure
 
-{{Reading order, heading levels, purpose, text slots, media and actions. Use the component names below.}}
+{{Reading order, heading levels, purpose, exact reusable copy, local asset names, responsive crops and actions. Use the component names below.}}
+
+## Copyright and sources
+
+{{Source title or clean URL, observed copyright notice, author and required credits. Mark unknown rights explicitly. Separate prototype credit.}}
+
+- Preserved — {{Text, images and branding kept, with the basis for reuse.}}
+- Changed — {{Substitutions or omissions, reason for each and effect on fidelity, or none.}}
 
 ## Components
 

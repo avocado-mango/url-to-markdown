@@ -3,5 +3,6 @@
   "Main": "main", "Art": "figure", "Caption": "figcaption", "Story": "section",
   "Category": "section small", "Title": "h1", "Lead": "section > p",
   "Stats": "dl", "Distance": "dl div:first-child", "Ascent": "dl div:nth-child(2)",
-  "Time": "dl div:last-child", "Note": "details", "Toggle": "summary", "Detail": "details p"
+  "Time": "dl div:last-child", "Note": "details", "Toggle": "summary", "Detail": "details p",
+  "Credit": "footer"
 }
