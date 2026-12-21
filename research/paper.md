@@ -218,3 +218,525 @@ uv run --no-project --with numpy --with scipy --with matplotlib research/scripts
 15. Agafonkin, V. (2024). *pixelmatch: The smallest, simplest and fastest JavaScript pixel-level image comparison library*. https://github.com/mapbox/pixelmatch
 16. W3C CSS Working Group. (2024). *CSSOM View Module*. World Wide Web Consortium. https://www.w3.org/TR/cssom-view-1/
 17. W3C Design Tokens Community Group. (2024). *Design Tokens Format Module*. https://tr.designtokens.org/format/
+
+---
+
+## Appendix A: Structured Templates and Exact Prompt Contracts
+
+### A.1 `url-to-markdown` Webpage Template (`skills/url-to-markdown/assets/page.md`)
+
+```markdown
+# {{Page title}}
+
+[Source]({{public URL}}) · {{inspection date}} · {{page state and viewport sizes}}
+
+## Design tokens
+
+<!-- Replace braces with observed values. Merge duplicates, omit unused rows, and name tokens by role. -->
+|Group|Names and values|
+|---|---|
+|Color|{{ink, muted, surface, accent, divider, state colors, opacity}}|
+|Type|{{family, size/line-height, weight, tracking, alignment}}|
+|Size|{{container max-width, control heights, icon sizes, aspect ratios}}|
+|Space|{{gutters, padding, margins, gaps}}|
+|Border|{{width, style, color per edge and corner radii}}|
+|Effects|{{shadows, gradients, overlays}}|
+|Motion|{{property, duration, delay, easing, reduced motion}}|
+
+## Content structure
+
+{{Reading order, heading levels, purpose, exact reusable copy, local asset names, responsive crops and actions. Use the component names below.}}
+
+## Copyright and sources
+
+{{Source title or clean URL, observed copyright notice, author and required credits. Mark unknown rights explicitly. Separate prototype credit.}}
+
+- Preserved — {{Text, images and branding kept, with the basis for reuse.}}
+- Changed — {{Substitutions or omissions, reason for each and effect on fidelity, or none.}}
+
+## Components
+
+<!-- Write one short rule per component or group of identical components. Reuse tokens. Include responsive changes only where values differ. -->
+|Component|Layout and size|Spacing|Border and surface|Type or media|Tablet / mobile changes|
+|---|---|---|---|---|---|
+|{{Name or group}}|{{grid/flex, alignment, constraints, position}}|{{margin, padding, gap}}|{{edges, radius, fill, shadow}}|{{type token or fit and crop}}|{{changed properties only}}|
+
+## Responsive design
+
+{{Verified breakpoints and layout rules. Mark deductions and unknowns.}}
+
+{{Insert the generated component layout table and its legend here.}}
+
+## Interactions
+
+{{Component · trigger → state change · motion · focus and keyboard behavior · observed or inferred}}
+
+## Verification
+
+{{Measured differences by viewport, unverified behavior and intentional prototype changes.}}
+```
+
+### A.2 Study 2 Reconstruction Prompt Contract (Identical Across Conditions)
+
+```text
+You are an expert front-end engineer.
+Reconstruct the target webpage as a single, self-contained, offline HTML5 document (`<!doctype html>`) with inline `<style>` and inline `<script>` (if needed).
+
+Strict requirements:
+1. ZERO external URLs, fonts, scripts, stylesheets, or network requests. Use system fonts and inline CSS only.
+2. Every CSS selector in `components.json` below MUST match **exactly one** element in your HTML (no missing selectors, no duplicate matches, and no two component names matching the same DOM element).
+3. Match the measured layout geometry (x, y, width, height within 2 CSS px), parent-child hierarchy, sibling order, visibility, font sizes (within 1 px), colors, borders, and responsive behavior across all three sampled viewports: 1440×900, 768×900, and 390×900 CSS px.
+4. Output ONLY the complete standalone HTML document inside a single ```html ... ``` code block, with no extra commentary before or after.
+```
+
+- **Raw Baseline (`baseline_raw`):** Appends `components.json`, `text-outline.json`, and raw 3-viewport `measurements.json`.
+
+- **Structured Template (`structured_template`):** Appends `components.json` and the compact `page.md` brief (containing deduplicated design tokens + `layout.md`).
+
+### A.3 Study 3 Fine-Art Template (`research/templates/paintings_template.md`)
+
+```markdown
+# {{Painting title}}
+
+## Metadata
+|Field|Value|
+|---|---|
+|Painter|{{Artist full name}}|
+|Created in|{{Year or date range, location}}|
+|Orientation|{{Portrait / Landscape / Square; aspect ratio e.g. 2:3}}|
+|Materials|{{Medium and support, e.g. Oil on poplar panel}}|
+
+## Compositional geometry
+|Axis|Observed structure|
+|---|---|
+|Perspective|{{Linear one-point / atmospheric / isometric / flat; vanishing point location}}|
+|Eye-level (ellipses)|{{Horizon height % from bottom; curvature of circular rims, arches, vessels, halos}}|
+|Box & table alignment|{{Dominant planes, tables, walls, frames, floors, and orthogonal convergence}}|
+|Shared staging|{{Foreground / midground / background planes; figure grouping, gaze lines, lighting direction}}|
+
+## Palette & brushwork
+- **Palette:** {{4–6 dominant pigments / color values}}
+- **Lighting & surface:** {{Key light direction, chiaroscuro/sfumato/impasto brushwork}}
+```
+
+### A.4 Study 3 Painting Recreation Prompt Contract
+
+```text
+You are an expert fine-art illustrator and SVG/CSS artist. Create a single self-contained offline HTML5 file (`<!doctype html>`) whose viewport (`{w}x{h}px`, zero body margin, overflow hidden) renders a rich, layered SVG + CSS painting faithfully mimicking the artwork described below. Use rich SVG gradients, shapes, paths, lighting, shadows, and composition matching the exact perspective, horizon, staging, and color palette. Output ONLY the raw HTML inside a single ```html ... ``` code block.
+```
+
+---
+
+## Appendix B: Visual Comparison Plates
+
+### B.1 Study 2 MIT Control Page Across All 4 Frontier Models
+
+![Appendix Figure A1: Study 2 Milestone Visual Comparison](figures/figA1_study2_milestone_visual.png)
+
+*Appendix Figure A1: Ground-truth 1440 px capture of `milestone-control` (left) vs. single-shot Raw Baseline (center) and Structured Template (right) across `claude-opus-5-5`, `claude-sonnet-5-5`, `gemini-neon-medium`, and `gemini-helium-medium`. Every model achieved higher visual pixel similarity under the structured brief at ~1/10th the token budget.*
+
+### B.2 Study 3 Nano Banana Raster Case Study (*Mona Lisa*)
+
+![Appendix Figure A2: Study 3 Nano Banana Mona Lisa Case Study](figures/figA2_study3_mona_lisa_nanobanana.png)
+
+*Appendix Figure A2: Public-domain Louvre reference (left) vs. Nano Banana generation from unstructured Wikipedia prose (center, 800 brief tokens, SSIM 0.450) and `paintings_template.md` (right, 302 brief tokens, SSIM 0.490).*
+
+### B.3 Study 3 Complete 10-Painting Visual Contact Sheet
+
+![Appendix Figure A3: Study 3 Complete 10-Painting Grid](figures/figA3_study3_paintings_grid.png)
+
+*Appendix Figure A3: Side-by-side comparison of all 10 world-famous paintings (Public-Domain Wikimedia Reference | Unstructured Prose HTML/SVG | `paintings_template.md` HTML/SVG).*
+
+---
+
+## Appendix C: Study 3 Full Per-Painting Results and All 10 Filled Templates
+
+| Painting | Painter | Condition | Prompt Tok (`o200k`) | Time (s) | SSIM | Palette Corr. | Comp. Cosine (32×32) |
+|---|---|---|---:|---:|---:|---:|---:|
+| Mona Lisa | Leonardo da Vinci | Unstructured Prose | 903 | 40.2 | 0.361 | 0.362 | 0.878 |
+| Mona Lisa | Leonardo da Vinci | `paintings_template.md` | 405 | 33.6 | 0.339 | 0.229 | 0.856 |
+| The Starry Night | Vincent van Gogh | Unstructured Prose | 861 | 29.5 | 0.072 | 0.664 | 0.909 |
+| The Starry Night | Vincent van Gogh | `paintings_template.md` | 415 | 28.4 | 0.071 | 0.668 | 0.908 |
+| The Night Watch | Rembrandt van Rijn | Unstructured Prose | 935 | 32.6 | 0.355 | 0.853 | 0.740 |
+| The Night Watch | Rembrandt van Rijn | `paintings_template.md` | 448 | 28.9 | 0.311 | 0.894 | 0.693 |
+| The Last Supper | Leonardo da Vinci | Unstructured Prose | 865 | 36.4 | 0.251 | 0.905 | 0.901 |
+| The Last Supper | Leonardo da Vinci | `paintings_template.md` | 445 | 27.8 | 0.235 | 0.430 | 0.903 |
+| Girl with a Pearl Earring | Johannes Vermeer | Unstructured Prose | 882 | 36.6 | 0.482 | 0.859 | 0.828 |
+| Girl with a Pearl Earring | Johannes Vermeer | `paintings_template.md` | 405 | 27.0 | 0.436 | 0.613 | 0.765 |
+| The School of Athens | Raphael | Unstructured Prose | 847 | 22.1 | 0.141 | 0.378 | 0.955 |
+| The School of Athens | Raphael | `paintings_template.md` | 454 | 29.5 | 0.119 | 0.204 | 0.942 |
+| Las Meninas | Diego Velázquez | Unstructured Prose | 735 | 27.1 | 0.454 | 0.915 | 0.716 |
+| Las Meninas | Diego Velázquez | `paintings_template.md` | 436 | 32.6 | 0.365 | 0.612 | 0.750 |
+| The Milkmaid | Johannes Vermeer | Unstructured Prose | 800 | 36.0 | 0.441 | 0.163 | 0.802 |
+| The Milkmaid | Johannes Vermeer | `paintings_template.md` | 434 | 34.5 | 0.432 | -0.276 | 0.855 |
+| The Great Wave off Kanagawa | Katsushika Hokusai | Unstructured Prose | 703 | 30.3 | 0.285 | 0.024 | 0.920 |
+| The Great Wave off Kanagawa | Katsushika Hokusai | `paintings_template.md` | 450 | 23.4 | 0.286 | 0.012 | 0.914 |
+| Café Terrace at Night | Vincent van Gogh | Unstructured Prose | 916 | 27.3 | 0.214 | 0.237 | 0.826 |
+| Café Terrace at Night | Vincent van Gogh | `paintings_template.md` | 436 | 25.6 | 0.183 | 0.076 | 0.731 |
+
+### C.1 All 10 Filled `paintings_template.md` Briefs
+
+<details>
+<summary><strong>Mona Lisa</strong> (<code>research/paintings/briefs/mona-lisa.md</code>)</summary>
+
+```markdown
+# Mona Lisa
+
+## Metadata
+|Field|Value|
+|---|---|
+|Painter|Leonardo da Vinci|
+|Created in|c. 1503–1519, Florence / France|
+|Orientation|Portrait (2:3, 77 × 53 cm)|
+|Materials|Oil on poplar panel|
+
+## Compositional geometry
+|Axis|Observed structure|
+|---|---|
+|Perspective|Atmospheric aerial perspective; distant winding rivers and misty crags dissolve into blue-grey haze behind sitter|
+|Eye-level (ellipses)|Horizon ~62% up canvas (slightly mismatched left/right bridge & mountain lines); subtle arched loggia parapet behind torso|
+|Box & table alignment|Sitter seated in three-quarter turn beside wooden chair arm resting parallel to lower-right frame; stone balustrade edge horizontally aligns lower midground|
+|Shared staging|Pyramidal half-length foreground figure centered with folded hands; dark veil and bodice anchor lower triangle; winding valley & stone bridge recede in background; soft frontal-left sfumato light|
+
+## Palette & brushwork
+- **Palette:** Warm ochre, umber, olive-brown, muted slate blue-green, ivory skin tones
+- **Lighting & surface:** Soft diffused frontal-left sfumato; imperceptible tonal transitions, no harsh outlines
+```
+
+</details>
+
+<details>
+<summary><strong>The Starry Night</strong> (<code>research/paintings/briefs/starry-night.md</code>)</summary>
+
+```markdown
+# The Starry Night
+
+## Metadata
+|Field|Value|
+|---|---|
+|Painter|Vincent van Gogh|
+|Created in|June 1889, Saint-Rémy-de-Provence, France|
+|Orientation|Landscape (5:4, 73.7 × 92.1 cm)|
+|Materials|Oil on canvas (heavy impasto)|
+
+## Compositional geometry
+|Axis|Observed structure|
+|---|---|
+|Perspective|Elevated hillside vantage overlooking village; expressive curvilinear sky vortex rather than strict linear perspective|
+|Eye-level (ellipses)|Horizon ~32% from bottom along rolling Alpilles ridge; glowing circular halos/ellipses around 11 stars and crescent moon|
+|Box & table alignment|Small rectilinear village cottages cluster along lower third; vertical church steeple bisects horizon and anchors horizontal roof planes|
+|Shared staging|Dark flame-like cypress tree anchors left foreground vertically; quiet village and rolling hills occupy lower midground; vast swirling cobalt night sky and luminous yellow crescent moon dominate upper two-thirds|
+
+## Palette & brushwork
+- **Palette:** Ultramarine, cobalt blue, cadmium yellow, ochre, deep cypress green-black, warm white
+- **Lighting & surface:** Radiant nocturnal glow from moon, Venus, and swirling celestial bands; thick rhythmic directional impasto strokes
+```
+
+</details>
+
+<details>
+<summary><strong>The Night Watch</strong> (<code>research/paintings/briefs/night-watch.md</code>)</summary>
+
+```markdown
+# The Night Watch
+
+## Metadata
+|Field|Value|
+|---|---|
+|Painter|Rembrandt van Rijn|
+|Created in|1642, Amsterdam, Dutch Republic|
+|Orientation|Landscape (6:5, 363 × 437 cm)|
+|Materials|Oil on canvas|
+
+## Compositional geometry
+|Axis|Observed structure|
+|---|---|
+|Perspective|Dynamic baroque depth with diagonal foreshortening (captain's outstretched hand and lieutenant's partisan); dark stone archway recedes behind|
+|Eye-level (ellipses)|Eye-level ~48% from bottom at center figures' chests/waists; circular drum head (right) and hat brims show tilted elliptical foreshortening|
+|Box & table alignment|Stone bridge parapet and monumental arched gateway frame background orthogonal planes; diagonal pikes and halberds establish converging rhythmic vectors|
+|Shared staging|Captain Frans Banninck Cocq (black & red sash) and Lieutenant Willem van Ruytenburch (golden yellow) stride forward center-foreground; illuminated young girl in gold stands midground-left; militia pikemen, drummer, and standard-bearer form layered semicircle behind|
+
+## Palette & brushwork
+- **Palette:** Deep umber, jet black, luminous ochre-gold, vermilion sash, warm ivory, muted olive
+- **Lighting & surface:** Theatrical upper-left chiaroscuro spotlight illuminating the captain's hand, lieutenant, and girl in gold against dark architectural shadows
+```
+
+</details>
+
+<details>
+<summary><strong>The Last Supper</strong> (<code>research/paintings/briefs/last-supper.md</code>)</summary>
+
+```markdown
+# The Last Supper
+
+## Metadata
+|Field|Value|
+|---|---|
+|Painter|Leonardo da Vinci|
+|Created in|c. 1495–1498, Santa Maria delle Grazie, Milan|
+|Orientation|Wide landscape (2:1, 460 × 880 cm)|
+|Materials|Tempera and oil on gesso/pitch/mastic over stone wall|
+
+## Compositional geometry
+|Axis|Observed structure|
+|---|---|
+|Perspective|Strict linear one-point perspective; all ceiling coffers and wall tapestry orthogonals converge at Christ's right temple (exact center)|
+|Eye-level (ellipses)|Horizon ~58% from bottom aligned with Christ's eyes; pewter plates, bread bowls, and glass tumblers on table show shallow horizontal ellipses|
+|Box & table alignment|Long rectangular white-draped banquet table spans full foreground parallel to picture plane; recessed box-like refectory room with coffered ceiling and three back windows|
+|Shared staging|Christ forms calm central equilateral triangle framed by bright central window; twelve apostles arranged in four expressive triads (two left, two right) behind the single long table; light enters from upper left and rear windows|
+
+## Palette & brushwork
+- **Palette:** Muted terracotta, faded lapis blue, ochre, chalky plaster white, warm umber, pale sky blue
+- **Lighting & surface:** Natural left-hand illumination plus backlit central landscape window creating a natural halo around Christ
+```
+
+</details>
+
+<details>
+<summary><strong>Girl with a Pearl Earring</strong> (<code>research/paintings/briefs/girl-pearl-earring.md</code>)</summary>
+
+```markdown
+# Girl with a Pearl Earring
+
+## Metadata
+|Field|Value|
+|---|---|
+|Painter|Johannes Vermeer|
+|Created in|c. 1665, Delft, Dutch Republic|
+|Orientation|Portrait (4:5, 44.5 × 39 cm)|
+|Materials|Oil on canvas|
+
+## Compositional geometry
+|Axis|Observed structure|
+|---|---|
+|Perspective|Close-up tronie portrait with no architectural depth; pure dark void isolates three-quarter turning head|
+|Eye-level (ellipses)|Eye-level ~58% from bottom directly meeting sitter's gaze; spherical pearl earring and wrapped turban folds form crisp curved highlights|
+|Box & table alignment|No furniture or room planes; diagonal shoulder line and crisp white collar edge provide geometric counterbalance to dark rectangular ground|
+|Shared staging|Single half-bust young woman turned left looking over left shoulder toward viewer; ultramarine and ochre headscarf drapes down right; luminous teardrop pearl anchors focal center|
+
+## Palette & brushwork
+- **Palette:** Deep dark background black-green, ultramarine blue, warm ochre-gold, ivory collar, soft rose skin
+- **Lighting & surface:** Soft raking upper-left window light modeling cheek, nose, parted lips, and specular highlight on pearl
+```
+
+</details>
+
+<details>
+<summary><strong>The School of Athens</strong> (<code>research/paintings/briefs/school-of-athens.md</code>)</summary>
+
+```markdown
+# The School of Athens
+
+## Metadata
+|Field|Value|
+|---|---|
+|Painter|Raphael|
+|Created in|1509–1511, Apostolic Palace, Vatican City|
+|Orientation|Wide lunette landscape (3:2, 500 × 770 cm)|
+|Materials|Fresco on wet plaster|
+
+## Compositional geometry
+|Axis|Observed structure|
+|---|---|
+|Perspective|Monumental linear one-point perspective through successive coffered barrel vaults converging between Plato and Aristotle at center|
+|Eye-level (ellipses)|Horizon ~46% from bottom between central philosophers' shoulders; grand semicircular arches, celestial/terrestrial globes (right), and vault medallions show strict elliptical foreshortening|
+|Box & table alignment|Geometric marble floor grid, broad stepped podium spanning midground, and cubic marble block (center-left foreground) align squarely with architectural orthogonals|
+|Shared staging|Plato (red/purple, pointing up) and Aristotle (blue/ochre, hand horizontal) anchor center beneath open sky arch; philosophers cluster symmetrically on upper steps and lower foreground left (Pythagoras, Heraclitus) and right (Euclid, Ptolemy, Zoroaster)|
+
+## Palette & brushwork
+- **Palette:** Warm travertine ochre, fresco terracotta, ultramarine, sage green, ivory marble, cerulean sky
+- **Lighting & surface:** Even, luminous classical daylight entering from upper right and rear open arches
+```
+
+</details>
+
+<details>
+<summary><strong>Las Meninas</strong> (<code>research/paintings/briefs/las-meninas.md</code>)</summary>
+
+```markdown
+# Las Meninas
+
+## Metadata
+|Field|Value|
+|---|---|
+|Painter|Diego Velázquez|
+|Created in|1656, Royal Alcázar, Madrid|
+|Orientation|Portrait (7:8, 318 × 276 cm)|
+|Materials|Oil on canvas|
+
+## Compositional geometry
+|Axis|Observed structure|
+|---|---|
+|Perspective|Deep one-point interior perspective converging near the open sunlit rear doorway on the right; layered planes create trompe-l'oeil spatial recession|
+|Eye-level (ellipses)|Eye-level ~42% from bottom aligned with Infanta Margarita and rear doorway silhouette; silver salver and wide guardainfante skirt hoops show shallow ellipses|
+|Box & table alignment|Tall rectilinear studio walls, dark framed paintings, rear rectangular mirror reflecting King & Queen, and towering reverse-facing canvas stretcher (left) lock into crisp box orthogonals|
+|Shared staging|Infanta Margarita in luminous ivory dress stands center-foreground flanked by kneeling maids of honor, dwarf, and resting mastiff (right); Velázquez stands left-midground holding brush behind giant easel; courtier stands in bright back doorway|
+
+## Palette & brushwork
+- **Palette:** Warm umber, charcoal grey, luminous pearl white, muted crimson, olive-black, gold accents
+- **Lighting & surface:** Bright natural window light from foreground right illuminating the Infanta, balanced by sunlit rear doorway
+```
+
+</details>
+
+<details>
+<summary><strong>The Milkmaid</strong> (<code>research/paintings/briefs/the-milkmaid.md</code>)</summary>
+
+```markdown
+# The Milkmaid
+
+## Metadata
+|Field|Value|
+|---|---|
+|Painter|Johannes Vermeer|
+|Created in|c. 1658, Delft, Dutch Republic|
+|Orientation|Portrait (9:10, 45.5 × 41 cm)|
+|Materials|Oil on canvas|
+
+## Compositional geometry
+|Axis|Observed structure|
+|---|---|
+|Perspective|Intimate low-vantage interior corner perspective; leaded side window recedes diagonally left-to-center|
+|Eye-level (ellipses)|Low horizon ~42% from bottom giving the figure monumental stature; circular earthenware pitcher rim, wide bowl, and woven bread basket show clear horizontal ellipses|
+|Box & table alignment|Square cloth-draped table anchors lower-left foreground; whitewashed plaster corner wall, leaded glass casement panes, and wooden foot-warmer box on floor establish crisp rectilinear planes|
+|Shared staging|Single robust maid stands center-right pouring thin stream of milk into earthenware bowl on left table; rustic bread loaves and blue pitcher occupy foreground tabletop; bare plaster wall with hanging brass basket frames calm background|
+
+## Palette & brushwork
+- **Palette:** Lead-tin yellow bodice, ultramarine apron, terracotta earthenware, warm chalky white plaster, ochre bread
+- **Lighting & surface:** Crisp directional daylight streaming from upper-left leaded window with pointillé specular highlights on bread and pottery
+```
+
+</details>
+
+<details>
+<summary><strong>The Great Wave off Kanagawa</strong> (<code>research/paintings/briefs/great-wave.md</code>)</summary>
+
+```markdown
+# The Great Wave off Kanagawa
+
+## Metadata
+|Field|Value|
+|---|---|
+|Painter|Katsushika Hokusai|
+|Created in|c. 1831, Edo (Tokyo), Japan|
+|Orientation|Landscape (3:2, 25.7 × 37.9 cm)|
+|Materials|Polychrome woodblock print (ukiyo-e), Prussian blue & organic inks on washi paper|
+
+## Compositional geometry
+|Axis|Observed structure|
+|---|---|
+|Perspective|Layered spatial depth combining European low-horizon foreshortening with flattened woodblock graphic contours|
+|Eye-level (ellipses)|Low sea-level horizon ~28% from bottom; sweeping circular C-curve arc of the cresting rogue wave frames distant Mount Fuji|
+|Box & table alignment|No architectural boxes; three sleek curved wooden oshiokuri-bune fishing boats slice diagonally through wave troughs, countering the giant curling crest|
+|Shared staging|Colossal claw-frothed blue wave rises from left foreground arching right; three narrow boats with crouched rowers ride foreground and midground swells; snow-capped Mount Fuji sits small and calm in lower-center background under warm pale sky|
+
+## Palette & brushwork
+- **Palette:** Prussian blue, indigo, pale ivory foam, warm cream-ochre sky, muted slate grey
+- **Lighting & surface:** Flat, high-contrast woodblock graphic tonal blocks with crisp dark keyblock outlines and subtle bokashi sky gradation
+```
+
+</details>
+
+<details>
+<summary><strong>Café Terrace at Night</strong> (<code>research/paintings/briefs/cafe-terrace-at-night.md</code>)</summary>
+
+```markdown
+# Café Terrace at Night
+
+## Metadata
+|Field|Value|
+|---|---|
+|Painter|Vincent van Gogh|
+|Created in|September 1888, Arles, France|
+|Orientation|Portrait (4:5, 80.7 × 65.3 cm)|
+|Materials|Oil on canvas|
+
+## Compositional geometry
+|Axis|Observed structure|
+|---|---|
+|Perspective|Strong one-point receding cobblestone street perspective converging left-of-center down a narrow nocturnal lane|
+|Eye-level (ellipses)|Eye-level ~36% from bottom along seated patrons' shoulders; round bistro tabletops and starry halos display tilted ellipses|
+|Box & table alignment|Illuminated café awning, tall shuttered facade windows (left), dark opposite building walls (right), and cobblestone paving lines converge sharply toward center-background vanishing point|
+|Shared staging|Warm golden-yellow lantern-lit café terrace with round tables, seated diners, and white-aproned waiter fills left midground; cobblestone street with strolling figures and distant carriage recedes center; deep indigo starry sky fills upper-right wedge|
+
+## Palette & brushwork
+- **Palette:** Cadmium yellow, warm orange, cobalt & Prussian blue, emerald accents, warm violet-grey cobblestones
+- **Lighting & surface:** Warm gas-lantern glow radiating outward from café awning contrasting sharply against cool deep-blue starlit night sky
+```
+
+</details>
+
+---
+
+## Appendix D: Complete Study 2 68-Run Experimental Matrix
+
+| Model | Page | Condition | Time (s) | Payload Tok (`o200k`) | Valid HTML | $\le 2\text{ px}$ Pass | Mean Pixel Sim. |
+|---|---|---|---:|---:|:---:|---:|---:|
+| `claude-opus-5-5` | `example-com` | Raw Baseline | 29.4 | 12,256 | Yes | 18/18 (100.0%) | 98.77% |
+| `claude-opus-5-5` | `example-com` | Structured | 26.4 | 1,921 | Yes | 18/18 (100.0%) | 95.17% |
+| `claude-opus-5-5` | `milestone-control` | Raw Baseline | 44.6 | 33,453 | Yes | 48/54 (88.89%) | 81.4% |
+| `claude-opus-5-5` | `milestone-control` | Structured | 46.1 | 3,324 | Yes | 36/54 (66.67%) | 86.62% |
+| `claude-opus-5-5` | `python-docs` | Raw Baseline | 137.1 | 56,440 | Yes | 81/81 (100.0%) | 94.93% |
+| `claude-opus-5-5` | `python-docs` | Structured | 129.1 | 6,718 | Yes | 53/81 (65.43%) | 93.99% |
+| `claude-sonnet-5-5` | `example-com` | Raw Baseline | 12.3 | 11,783 | Yes | 14/18 (77.78%) | 98.58% |
+| `claude-sonnet-5-5` | `example-com` | Structured | 13.8 | 1,520 | Yes | 0/18 (0.0%) | 94.63% |
+| `claude-sonnet-5-5` | `milestone-control` | Raw Baseline | 35.1 | 33,348 | Yes | 50/54 (92.59%) | 81.42% |
+| `claude-sonnet-5-5` | `milestone-control` | Structured | 35.9 | 2,850 | Yes | 35/54 (64.81%) | 86.22% |
+| `claude-sonnet-5-5` | `python-docs` | Raw Baseline | 82.6 | 54,374 | Yes | 63/81 (77.78%) | 95.98% |
+| `claude-sonnet-5-5` | `python-docs` | Structured | 70.2 | 5,538 | Yes | 31/81 (38.27%) | 93.79% |
+| `gemini-neon` | `example-com` | Raw Baseline | 74.0 | 12,033 | Yes | 18/18 (100.0%) | 99.22% |
+| `gemini-neon` | `example-com` | Structured | 84.0 | 2,057 | Yes | 18/18 (100.0%) | 94.85% |
+| `gemini-neon` | `milestone-control` | Raw Baseline | 108.0 | 33,933 | Yes | 47/54 (87.04%) | 85.78% |
+| `gemini-neon` | `milestone-control` | Structured | 102.0 | 3,341 | Yes | 42/54 (77.78%) | 91.47% |
+| `gemini-neon` | `python-docs` | Raw Baseline | 195.0 | 60,609 | Yes | 65/81 (80.25%) | 94.46% |
+| `gemini-neon` | `python-docs` | Structured | 192.0 | 11,841 | Yes | 74/81 (91.36%) | 94.72% |
+| `gemini-helium` | `example-com` | Raw Baseline | 23.0 | 11,850 | Yes | 18/18 (100.0%) | 99.2% |
+| `gemini-helium` | `example-com` | Structured | 29.0 | 1,622 | Yes | 11/18 (61.11%) | 95.08% |
+| `gemini-helium` | `milestone-control` | Raw Baseline | 34.0 | 33,691 | Yes | 43/54 (79.63%) | 81.42% |
+| `gemini-helium` | `milestone-control` | Structured | 33.0 | 3,530 | Yes | 22/54 (40.74%) | 92.3% |
+| `gemini-helium` | `python-docs` | Raw Baseline | 70.0 | 62,235 | Yes | 77/81 (95.06%) | 93.25% |
+| `gemini-helium` | `python-docs` | Structured | 48.0 | 11,236 | Yes | 47/81 (58.02%) | 93.85% |
+| `claude-opus-5-5` | `circleci` | Raw Baseline | 190.2 | 70,260 | Yes | 79/96 (82.29%) | 68.33% |
+| `claude-opus-5-5` | `slack` | Structured | 198.3 | 10,710 | Yes | 92/96 (95.83%) | 59.98% |
+| `claude-opus-5-5` | `slack` | Raw Baseline | 234.4 | 70,782 | Yes | 94/96 (97.92%) | 56.73% |
+| `claude-opus-5-5` | `circleci` | Structured | 250.5 | 11,531 | Yes | 88/96 (91.67%) | 47.3% |
+| `claude-opus-5-5` | `monday` | Raw Baseline | 289.8 | 66,361 | No | — | — |
+| `claude-opus-5-5` | `framer` | Raw Baseline | 250.2 | 67,877 | Yes | 96/96 (100.0%) | 75.95% |
+| `claude-opus-5-5` | `monday` | Structured | 304.2 | 14,102 | Yes | 60/96 (62.5%) | 88.71% |
+| `claude-opus-5-5` | `framer` | Structured | 298.6 | 9,585 | Yes | 88/96 (91.67%) | 77.6% |
+| `claude-opus-5-5` | `lockheed` | Structured | 143.4 | 8,168 | No | — | — |
+| `claude-opus-5-5` | `broadcom` | Raw Baseline | 210.1 | 63,659 | Yes | 90/96 (93.75%) | 77.52% |
+| `claude-opus-5-5` | `broadcom` | Structured | 164.2 | 8,682 | Yes | 90/96 (93.75%) | 81.7% |
+| `claude-opus-5-5` | `lockheed` | Raw Baseline | 315.1 | 65,615 | No | — | — |
+| `gemini-helium` | `slack` | Raw Baseline | 102.0 | 80,255 | Yes | 88/96 (91.67%) | 80.66% |
+| `gemini-helium` | `slack` | Structured | 113.0 | 26,441 | Yes | 92/96 (95.83%) | 81.12% |
+| `gemini-helium` | `circleci` | Raw Baseline | 99.0 | 81,347 | No | — | — |
+| `gemini-helium` | `circleci` | Structured | 87.0 | 20,979 | Yes | 82/96 (85.42%) | 43.53% |
+| `gemini-helium` | `monday` | Raw Baseline | 142.0 | 83,226 | Yes | 93/96 (96.88%) | 86.3% |
+| `gemini-helium` | `monday` | Structured | 84.0 | 19,791 | Yes | 84/96 (87.5%) | 88.94% |
+| `gemini-helium` | `framer` | Raw Baseline | 117.0 | 77,576 | Yes | 49/96 (51.04%) | 79.44% |
+| `gemini-helium` | `framer` | Structured | 115.0 | 23,401 | No | — | — |
+| `gemini-helium` | `lockheed` | Raw Baseline | 93.0 | 74,299 | No | — | — |
+| `gemini-helium` | `lockheed` | Structured | 81.0 | 17,170 | No | — | — |
+| `gemini-helium` | `broadcom` | Raw Baseline | 102.0 | 73,565 | Yes | 92/96 (95.83%) | 78.53% |
+| `gemini-helium` | `broadcom` | Structured | 73.0 | 15,744 | Yes | 86/96 (89.58%) | 81.12% |
+| `gemini-helium` | `microsoft` | Raw Baseline | 99.0 | 74,571 | Yes | 70/96 (72.92%) | 40.92% |
+| `gemini-helium` | `microsoft` | Structured | 85.0 | 20,694 | Yes | 70/96 (72.92%) | 28.67% |
+| `gemini-helium` | `uber` | Raw Baseline | 172.0 | 77,518 | No | — | — |
+| `gemini-helium` | `uber` | Structured | 98.0 | 22,605 | No | — | — |
+| `gemini-neon` | `slack` | Raw Baseline | 199.0 | 80,136 | Yes | 96/96 (100.0%) | 80.51% |
+| `gemini-neon` | `slack` | Structured | 210.0 | 21,319 | Yes | 92/96 (95.83%) | 80.44% |
+| `gemini-neon` | `circleci` | Raw Baseline | 244.0 | 81,898 | Yes | 96/96 (100.0%) | 68.07% |
+| `gemini-neon` | `circleci` | Structured | 216.0 | 24,168 | Yes | 84/96 (87.5%) | 43.52% |
+| `gemini-neon` | `monday` | Raw Baseline | 244.0 | 73,837 | No | — | — |
+| `gemini-neon` | `monday` | Structured | 237.0 | 23,960 | No | — | — |
+| `gemini-neon` | `framer` | Raw Baseline | 263.0 | 79,656 | Yes | 96/96 (100.0%) | 80.99% |
+| `gemini-neon` | `framer` | Structured | 219.0 | 19,812 | Yes | 96/96 (100.0%) | 72.47% |
+| `gemini-neon` | `lockheed` | Raw Baseline | 249.0 | 69,363 | Yes | 90/96 (93.75%) | 26.13% |
+| `gemini-neon` | `lockheed` | Structured | 217.0 | 17,534 | Yes | 74/96 (77.08%) | 29.42% |
+| `gemini-neon` | `broadcom` | Raw Baseline | 212.0 | 71,950 | Yes | 96/96 (100.0%) | 79.42% |
+| `gemini-neon` | `broadcom` | Structured | 205.0 | 18,919 | Yes | 92/96 (95.83%) | 80.77% |
+| `gemini-neon` | `microsoft` | Raw Baseline | 246.0 | 72,888 | Yes | 88/96 (91.67%) | 48.73% |
+| `gemini-neon` | `microsoft` | Structured | 230.0 | 20,809 | Yes | 80/96 (83.33%) | 39.18% |
+| `gemini-neon` | `uber` | Raw Baseline | 223.0 | 73,259 | Yes | 96/96 (100.0%) | 43.8% |
+| `gemini-neon` | `uber` | Structured | 223.0 | 19,621 | Yes | 96/96 (100.0%) | 42.62% |

@@ -146,4 +146,53 @@ Across 100 live enterprise webpages, 68 live multi-model reconstruction runs, an
 \bibliographystyle{plainnat}
 \bibliography{references}
 
+
+\appendix
+\section{Templates, Prompt Contracts, and Visual Appendix}
+Full Markdown templates (\texttt{assets/page.md} and \texttt{research/templates/paintings\_template.md}), exact prompt contracts, all 10 filled painting briefs (\texttt{research/paintings/briefs/*.md}), and the complete 68-run Study~2 matrix are archived in the repository and in \texttt{research/paper.md}. Figures~\ref{fig:a1}--\ref{fig:a3} present visual reconstruction plates for Study~2 and Study~3, and Table~\ref{tab:s3full} reports per-painting quantitative results across all 10 masterpieces.
+
+\begin{table*}[t]
+\centering
+\caption{Appendix Table A1: Study 3 per-painting results (Unstructured Prose / \texttt{paintings\_template.md}).}
+\label{tab:s3full}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Painting & Prompt Tokens & SSIM (Prose/Tmpl) & Palette (Prose/Tmpl) & Comp.\ Cos (Prose/Tmpl) \\
+\midrule
+Mona Lisa & 903 $\rightarrow$ 405 & 0.361 / 0.339 & 0.362 / 0.229 & 0.878 / 0.856 \\
+The Starry Night & 861 $\rightarrow$ 415 & 0.072 / 0.071 & 0.664 / 0.668 & 0.909 / 0.908 \\
+The Night Watch & 935 $\rightarrow$ 448 & 0.355 / 0.311 & 0.853 / 0.894 & 0.740 / 0.693 \\
+The Last Supper & 865 $\rightarrow$ 445 & 0.251 / 0.235 & 0.905 / 0.430 & 0.901 / 0.903 \\
+Girl with a Pearl Earring & 882 $\rightarrow$ 405 & 0.482 / 0.436 & 0.859 / 0.613 & 0.828 / 0.765 \\
+The School of Athens & 847 $\rightarrow$ 454 & 0.141 / 0.119 & 0.378 / 0.204 & 0.955 / 0.942 \\
+Las Meninas & 735 $\rightarrow$ 436 & 0.454 / 0.365 & 0.915 / 0.612 & 0.716 / 0.750 \\
+The Milkmaid & 800 $\rightarrow$ 434 & 0.441 / 0.432 & 0.163 / -0.276 & 0.802 / 0.855 \\
+The Great Wave off Kanagawa & 703 $\rightarrow$ 450 & 0.285 / 0.286 & 0.024 / 0.012 & 0.920 / 0.914 \\
+Café Terrace at Night & 916 $\rightarrow$ 436 & 0.214 / 0.183 & 0.237 / 0.076 & 0.826 / 0.731 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/figA1_study2_milestone_visual.png}
+\caption{Appendix Figure A1: Visual reconstruction on \texttt{milestone-control} across all four frontier models.}
+\label{fig:a1}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/figA2_study3_mona_lisa_nanobanana.png}
+\caption{Appendix Figure A2: Study 3 Nano Banana raster case study (\emph{Mona Lisa}).}
+\label{fig:a2}
+\end{figure*}
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/figA3_study3_paintings_grid.png}
+\caption{Appendix Figure A3: Study 3 complete 10-painting visual comparison grid.}
+\label{fig:a3}
+\end{figure*}
+
 \end{document}
