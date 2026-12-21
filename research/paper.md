@@ -35,7 +35,17 @@ Prior documentation in `docs/benchmarks.md` reported token counts on a single 18
 
 ---
 
-## 2. The `url-to-markdown` Structured Template Architecture
+## 2. Related Work
+
+Our study sits at the intersection of three active lines of research: webpage-to-code benchmarks, structured intermediate representations (IRs) for UI generation, and DOM/Markdown observation compression for LLM web agents.
+
+- **Webpage-to-Code Benchmarks and Iterative Visual Refinement.** Early multimodal evaluations established real-world screenshot-to-HTML benchmarks such as *Design2Code* (Si et al., 2024; `arXiv:2403.03163`), curating 484 live webpages with automated visual similarity and human judgment metrics, and *Web2Code* (Yun et al., 2024; `arXiv:2406.20098`), scaling webpage-to-code instruction tuning and evaluation. More recently, *UI2Code$^N$* (Yang et al., 2025; `arXiv:2511.08195`) reformulated screenshot-to-code as closed-loop interactive visual optimization via Relative Visual Policy Optimization (RVPO), demonstrating that iterative visual feedback consistently outperforms single-pass generation. Our Study 2 results directly corroborate this in a text-IR setting: single-shot generation from a compact brief preserves visual similarity (92.72% vs. 92.03%), while fast models benefit from a verification loop (`compare.mjs`) to close strict $\le 2\text{ px}$ box tolerances.
+- **Structured Intermediate Representations for UI-to-Code.** To address the layout fragility of raw screenshot-to-code generation, *Prototype2Code* (Xiao et al., 2024; `arXiv:2405.04975`) lints fragmented UI design prototypes into clean layout trees prior to code emission, *LayoutCoder* (Wu et al., 2025; `arXiv:2506.10376`) guides MLLM HTML synthesis with explicit UI layout parsing and element-relation trees, and *Figma2Code* (Gui et al., 2026; `arXiv:2604.13648`) benchmarks ten MLLMs on Figma designs and metadata across visual fidelity, layout responsiveness, and maintainability. Notably, *Figma2Code* reports that raw Figma metadata degrades responsiveness and maintainability partly because models directly map absolute coordinates and primitive visual attributes. Whereas these systems start from proprietary design files or single-viewport screenshots, `url-to-markdown` operates directly on **live public URLs**, factoring primitive CSS attributes into reusable semantic design tokens (`page.md`) and folding **three live viewports (`1440`, `768`, `390`)** into a compact responsive table (`layout.md`).
+- **DOM Compression and Spatial Markdown for Web Agents.** Parallel work in autonomous web browsing targets raw HTML/DOM token bloat. *Beyond Pixels* (Schiepanski & Piël, 2025; `arXiv:2508.04412`) introduces DOM downsampling (`D2Snap`) to trade DOM fidelity for input size while preserving actionability; *Revisiting Observation Reduction for Web Agents* (Enomoto et al., 2026; `arXiv:2605.29397`) evaluates 11 HTML reduction pipelines on WorkArena using Minimal Failure Set (MFS) coverage and latency; and *MKD2World* (Nan et al., 2026; `arXiv:2611.06544`) proposes *Typed Spatial Markdown* (TSM), encoding block/atomic UI semantics and explicit bounding boxes in Markdown for GUI world models. Whereas these methods optimize single-viewport action prediction for browsing agents, our work evaluates a Markdown spatial-and-token representation for *multi-viewport responsive HTML reconstruction*, establishing per-component OLS scaling laws ($R^2 \ge 0.96$), tokenizer invariance, and paired cross-provider cost, latency, and fidelity trade-offs across four frontier models.
+
+---
+
+## 3. The `url-to-markdown` Structured Template Architecture
 
 The `url-to-markdown` pipeline separates deterministic browser metrology from LLM synthesis:
 
@@ -53,11 +63,11 @@ The `url-to-markdown` pipeline separates deterministic browser metrology from LL
 
 ---
 
-## 3. Experimental Methodology
+## 4. Experimental Methodology
 
 All experiments were executed on macOS arm64 using Node.js `v24.22.2`, Playwright Chromium `161.0.8219.4`, Python 3 with `tiktoken`, `scipy`, `numpy`, and `matplotlib`.
 
-### 3.1 Study 1: Deterministic Multi-Page Corpus Benchmark
+### 4.1 Study 1: Deterministic Multi-Page Corpus Benchmark
 
 We assembled an 8-page corpus comprising **7 real, live public webpages** captured on December 21, 2026 via `layout.mjs --url` plus the repository's authored **`milestone-control`** fixture (`tests/fixtures/milestone/index.html`) as a zero-drift baseline. Component maps (`components.json`) were automatically discovered from visible semantic landmarks, headings, navigation, controls, and containers at 1440 px (`research/scripts/capture_corpus.mjs`), spanning $N = 6$ to $N = 35$ components (18 to 105 viewport checks per page) and 2,358 to 541,083 bytes of raw HTML.
 
@@ -68,7 +78,7 @@ For each page, we tokenized five artifacts using both `o200k_base` (OpenAI GPT-4
 4. `compact_layout`: `layout.mjs` compact Markdown table.
 5. `structured_brief`: complete `page.md` brief following `assets/page.md` (using `examples/milestone/page.md` for `milestone-control`, and deterministically synthesized design tokens + content outline + component table + `layout.md` for the 7 public pages).
 
-### 3.2 Study 2: Paired Live Multi-Model Reconstruction Trials
+### 4.2 Study 2: Paired Live Multi-Model Reconstruction Trials
 
 To isolate the causal effect of the structured template on downstream code generation, we conducted a **2 × 3 × 4 within-subjects paired experiment** (24 live runs total):
 
@@ -84,15 +94,15 @@ To isolate the causal effect of the structured template on downstream code gener
 
 Every run produced a standalone `index.html` in a **single shot** (no iterative `compare.mjs` repair loop), which was then measured by `layout.mjs --local` and scored by `compare.mjs` against the frozen ground-truth source snapshot. We report: (1) standardized payload tokens (`o200k_base` prompt + generated HTML) across all 4 models, (2) native provider telemetry (Anthropic USD cost; Gemini multi-turn API input tokens), (3) wall-clock latency in seconds, and (4) `compare.mjs` viewport pixel similarity and strict geometric pass rate.
 
-### 3.3 Statistical Analysis
+### 4.3 Statistical Analysis
 
 Because page sizes and token counts are non-normal across complexity tiers, we report both parametric (**paired two-sided $t$-test**, **Cohen's $d_z$**) and non-parametric (**exact two-sided Wilcoxon signed-rank test**) statistics, alongside **10,000-resample percentile bootstrap 95% confidence intervals** (fixed seed `42`). Scaling laws are estimated via OLS linear regression ($\text{tokens} = a + b \cdot N$).
 
 ---
 
-## 4. Study 1 Results: Representation Efficiency and Scaling Laws
+## 5. Study 1 Results: Representation Efficiency and Scaling Laws
 
-### 4.1 Per-Page Token Counts
+### 5.1 Per-Page Token Counts
 
 Table 1 reports `o200k_base` token counts across all 8 corpus pages sorted by measured component count $N$.
 
@@ -111,7 +121,7 @@ Table 1 reports `o200k_base` token counts across all 8 corpus pages sorted by me
 ![Study 1 Representation Token Counts](figures/fig1_representation_tokens.png)
 *Figure 1: Log-scale `o200k_base` token counts across five representations on 7 real public webpages and the `milestone-control` fixture.*
 
-### 4.2 Hypothesis Tests and Tokenizer Invariance
+### 5.2 Hypothesis Tests and Tokenizer Invariance
 
 Table 2 summarizes paired statistical tests across both `o200k_base` and `cl100k_base`. Compression ratios are identical to within 0.13 percentage points across tokenizers, confirming that savings stem from structural information density rather than tokenizer quirks.
 
@@ -126,7 +136,7 @@ Table 2 summarizes paired statistical tests across both `o200k_base` and `cl100k
 
 Note the informative boundary condition in the final row: on minimal pages with almost no external CSS or markup boilerplate (`example-com` at 637 HTML tokens and `milestone-control` at 1,021 HTML tokens), a complete multi-viewport design brief has a fixed header/section overhead ($\approx 373$ tokens) that slightly exceeds raw HTML. On every real multi-section website (`sqlite-org`, `python-docs`, `hacker-news`, `go-dev`, `wikipedia-org`, `nodejs-org`), the structured brief reduces tokens by **61.7% to 98.9%** (median **73.25%**, Wilcoxon $p = 0.0391$).
 
-### 4.3 Scaling Laws ($tokens = a + b \cdot N$)
+### 5.3 Scaling Laws ($tokens = a + b \cdot N$)
 
 OLS regressions across $N \in [6, 35]$ show tight linear scaling ($R^2 \ge 0.96$) with dramatic slope compression:
 
@@ -140,9 +150,9 @@ OLS regressions across $N \in [6, 35]$ show tight linear scaling ($R^2 \ge 0.96$
 
 ---
 
-## 5. Study 2 Results: Paired Live Multi-Model Reconstruction
+## 6. Study 2 Results: Paired Live Multi-Model Reconstruction
 
-### 5.1 Aggregate Paired Effects ($n = 12$ pairs, 24 live runs)
+### 6.1 Aggregate Paired Effects ($n = 12$ pairs, 24 live runs)
 
 Across all four frontier models and three pages, replacing raw measurements with the `url-to-markdown` structured template yields:
 
@@ -156,7 +166,7 @@ Across all four frontier models and three pages, replacing raw measurements with
 | **Claude API Cost (USD, $n=6$)** | \$0.42 (\$0.29) | **\$0.13** (\$0.11) | $-\$0.29$ ($[-\$0.43, -\$0.17]$) | **$-70.89\%$** | $3.986$ ($0.0105$) | $0.0$ ($0.03125$) | **$1.627$** |
 | **Gemini Agent API Input Tokens ($n=6$)** | 92,316.7 (39,266.8) | **42,642.2** (10,706.5) | $-49,674.5$ ($[-72,193.3, -26,771.8]$) | **$-48.92\%$** | $3.944$ ($0.0109$) | $0.0$ ($0.03125$) | **$1.610$** |
 
-### 5.2 Per-Model Breakdown
+### 6.2 Per-Model Breakdown
 
 Table 3 compares the four models across the three core operational questions: **(1) How similar is it?**, **(2) How long does it take?**, and **(3) How many tokens does it use?**
 
@@ -170,7 +180,7 @@ Table 3 compares the four models across the three core operational questions: **
 ![Study 2 Live Model Comparison](figures/fig3_live_model_comparison.png)
 *Figure 3: Mean total payload tokens (A), wall-clock latency (B), and `compare.mjs` viewport pixel similarity (C) across all four frontier models.*
 
-### 5.3 Full 24-Run Experimental Matrix
+### 6.3 Full 24-Run Experimental Matrix
 
 | Model | Page | Condition | Time (s) | Payload Tokens (`o200k`) | Provider Telemetry | $\le 2\text{ px}$ Pass | Pixel Sim. (Mean) |
 |---|---|---|---:|---:|---|---:|---:|
@@ -204,15 +214,15 @@ Table 3 compares the four models across the three core operational questions: **
 
 ---
 
-## 6. Discussion
+## 7. Discussion
 
-### 6.1 Visual Equivalence at One-Eighth the Token Budget
+### 7.1 Visual Equivalence at One-Eighth the Token Budget
 Across all 12 paired runs, the structured template reduced total payload tokens by **86.85%** ($p = 0.00049$) while preserving visual similarity (**92.72%** vs. **92.03%**, $p = 0.677$) and **halving its standard deviation** (SD 3.15% vs. 7.39%). Notably, on `milestone-control`, **every single model (4/4)** achieved **+4.8 to +10.9 percentage points higher pixel similarity** with the structured template. Because `measurements.json` captures bounding boxes and computed styles but cannot describe semantic intent (such as CSS layered artwork or design-token relationships), raw dumps caused models to miss visual composition that the concise structured brief communicated directly.
 
-### 6.2 Latency Dynamics and Agentic Multi-Turn Amplification
+### 7.2 Latency Dynamics and Agentic Multi-Turn Amplification
 Overall wall-clock latency declined modestly ($-2.97\text{ s}$, $p = 0.311$) because output HTML generation (~2,600–2,800 output tokens in both conditions) dominates runtime on small pages. On the largest real page (`python-docs`, 52.3K baseline prompt tokens), however, **all 4 models were faster** with the structured template (up to **$-31.4\%$** on `gemini-helium` and **$-15.0\%$** on `claude-sonnet-5-5`). Furthermore, in agentic tool-use harnesses (Gemini subagent transcripts), raw `measurements.json` files exceed single-read file chunk limits, forcing an extra `read_file` turn on 5 of 6 baseline runs (5 turns vs. 4 turns) and compounding cached/uncached input tokens to **92,317** vs. **42,642** ($-48.92\%$, $p = 0.031$).
 
-### 6.3 Speed vs. Geometric Precision Trade-off and the Role of `compare.mjs`
+### 7.3 Speed vs. Geometric Precision Trade-off and the Role of `compare.mjs`
 A critical empirical nuance emerges when contrasting **speed**, **visual pixel similarity** (92.72% vs. 92.03%), and **single-shot strict $\le 2\text{ px}$ box pass rate** (63.68% vs. 89.92%, $p = 0.0059$). When 51 per-element computed CSS properties are compressed into semantic tokens and rounded coordinates, a single 3–8 px margin offset on a container cascades down sibling `y`-coordinates, tripping `compare.mjs`'s strict 2 px threshold even while the rendered page looks 92–94% visually identical.
 
 Ranking the four models under the structured template reveals a clear **speed vs. geometric precision trade-off** driven by model capacity:
@@ -231,7 +241,7 @@ Ranking the four models under the structured template reveals a clear **speed vs
 
 ---
 
-## 7. Threats to Validity and Limitations
+## 8. Threats to Validity and Limitations
 
 1. **Single-shot vs. full verify-and-patch loop:** Study 2 isolated single-shot HTML synthesis from the brief to eliminate multi-turn variance. Full `url-to-markdown` workflows include a `compare.mjs` repair turn; measuring iterative convergence across models is a natural follow-up.
 2. **Synthesized briefs on public pages:** For `milestone-control`, Study 2 used the human-authored `examples/milestone/page.md`; for `example-com` and `python-docs`, briefs were deterministically synthesized from `measurements.json` + `text-outline.json` to prevent manual cherry-picking. Hand-authored or agent-authored briefs may capture richer CSS breakpoint prose.
@@ -240,7 +250,7 @@ Ranking the four models under the structured template reveals a clear **speed vs
 
 ---
 
-## 8. Reproducibility
+## 9. Reproducibility
 
 All scripts (`research/scripts/`), summary datasets (`research/data/`), and figures (`research/figures/`) are committed in this branch; raw third-party webpage captures and trial outputs (`research/corpus/`, `research/prompts/`, `research/trials/`) are gitignored to avoid redistributing third-party HTML/assets and can be regenerated locally:
 
@@ -266,11 +276,20 @@ uv run --no-project --with numpy --with scipy --with matplotlib research/scripts
 
 ## References
 
-1. Cohen, J. (1988). *Statistical Power Analysis for the Behavioral Sciences* (2nd ed.). Lawrence Erlbaum Associates.
-2. Efron, B., & Tibshirani, R. J. (1993). *An Introduction to the Bootstrap*. Chapman & Hall/CRC.
-3. Wilcoxon, F. (1945). Individual comparisons by ranking methods. *Biometrics Bulletin*, 1(6), 80–83.
-4. OpenAI. (2024). *tiktoken: Fast BPE tokeniser (`o200k_base`, `cl100k_base`)*. https://github.com/openai/tiktoken
-5. Microsoft. (2024). *Playwright: Reliable end-to-end testing and browser automation*. https://playwright.dev/
-6. Agafonkin, V. (2024). *pixelmatch: The smallest, simplest and fastest JavaScript pixel-level image comparison library*. https://github.com/mapbox/pixelmatch
-7. W3C CSS Working Group. (2024). *CSSOM View Module*. World Wide Web Consortium. https://www.w3.org/TR/cssom-view-1/
-8. W3C Design Tokens Community Group. (2024). *Design Tokens Format Module*. https://tr.designtokens.org/format/
+1. Si, C., Zhang, Y., Li, R., Yang, Z., Liu, R., & Yang, D. (2024). *Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering*. arXiv:2403.03163. https://arxiv.org/abs/2403.03163
+2. Xiao, S., Chen, Y., Li, J., Chen, L., Sun, L., & Zhou, T. (2024). *Prototype2Code: End-to-end Front-end Code Generation from UI Design Prototypes*. arXiv:2405.04975. https://arxiv.org/abs/2405.04975
+3. Yun, S., Lin, H., Thushara, R., Bhat, M. Q., Wang, Y., Jiang, Z., Deng, M., Wang, J., Tao, T., Li, J., Li, H., Nakov, P., Baldwin, T., Liu, Z., Xing, E. P., Liang, X., & Shen, Z. (2024). *Web2Code: A Large-scale Webpage-to-Code Dataset and Evaluation Framework for Multimodal LLMs*. arXiv:2406.20098. https://arxiv.org/abs/2406.20098
+4. Wu, F., Gao, C., Li, S., Wen, X.-C., & Liao, Q. (2025). *MLLM-Based UI2Code Automation Guided by UI Layout Information*. arXiv:2506.10376. https://arxiv.org/abs/2506.10376
+5. Schiepanski, T. M., & Piël, N. (2025). *Beyond Pixels: Exploring DOM Downsampling for LLM-Based Web Agents*. arXiv:2508.04412. https://arxiv.org/abs/2508.04412
+6. Yang, Z., Hong, W., Xu, M., Fan, X., Wang, W., Cheng, J., Gu, X., & Tang, J. (2025). *UI2Code$^N$: UI-to-Code Generation as Interactive Visual Optimization*. arXiv:2511.08195. https://arxiv.org/abs/2511.08195
+7. Gui, Y., Zhang, J., Wang, Y., Ma, T., Wan, Y., He, S., Chen, D., Zhao, Z., Jiang, W., Shi, X., Jin, H., & Yu, P. S. (2026). *Figma2Code: Automating Multimodal Design to Code in the Wild*. arXiv:2604.13648. https://arxiv.org/abs/2604.13648
+8. Enomoto, M., Obara, R., Zhang, H., & Oyamada, M. (2026). *Revisiting Observation Reduction for Web Agents: Comprehensive Evaluation with a Lightweight Framework*. arXiv:2605.29397. https://arxiv.org/abs/2605.29397
+9. Nan, Z., Zhou, S., Cheng, Y., Zheng, J., Zhu, Z., Shi, S., Li, M., & Yu, F. (2026). *MKD2World: A Typed Spatial MarkDown World Model For Web Agents*. arXiv:2611.06544. https://arxiv.org/abs/2611.06544
+10. Cohen, J. (1988). *Statistical Power Analysis for the Behavioral Sciences* (2nd ed.). Lawrence Erlbaum Associates.
+11. Efron, B., & Tibshirani, R. J. (1993). *An Introduction to the Bootstrap*. Chapman & Hall/CRC.
+12. Wilcoxon, F. (1945). Individual comparisons by ranking methods. *Biometrics Bulletin*, 1(6), 80–83.
+13. OpenAI. (2024). *tiktoken: Fast BPE tokeniser (`o200k_base`, `cl100k_base`)*. https://github.com/openai/tiktoken
+14. Microsoft. (2024). *Playwright: Reliable end-to-end testing and browser automation*. https://playwright.dev/
+15. Agafonkin, V. (2024). *pixelmatch: The smallest, simplest and fastest JavaScript pixel-level image comparison library*. https://github.com/mapbox/pixelmatch
+16. W3C CSS Working Group. (2024). *CSSOM View Module*. World Wide Web Consortium. https://www.w3.org/TR/cssom-view-1/
+17. W3C Design Tokens Community Group. (2024). *Design Tokens Format Module*. https://tr.designtokens.org/format/

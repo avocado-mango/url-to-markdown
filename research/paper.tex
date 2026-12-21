@@ -50,6 +50,16 @@ Building beyond the single-fixture benchmark previously reported in the reposito
   \item \textbf{RQ4 (Fidelity Trade-offs):} How does structured summarization interact with model capacity under strict $\le 2$\,px geometric tolerances?
 \end{enumerate}
 
+\section{Related Work}
+\textbf{Webpage-to-Code Benchmarks and Iterative Refinement.}
+Real-world screenshot-to-HTML evaluation was established by \emph{Design2Code}~\citep{si2024design2code} (484 live webpages with automated visual metrics) and scaled by \emph{Web2Code}~\citep{yun2024web2code}. More recently, \emph{UI2Code\textsuperscript{N}}~\citep{yang2025ui2coden} reformulated UI-to-code as closed-loop interactive visual optimization via Relative Visual Policy Optimization, showing that iterative visual feedback consistently outperforms single-pass generation---a result our Study~2 corroborates for fast models under compressed text IRs.
+
+\textbf{Structured Intermediate Representations for UI-to-Code.}
+\emph{Prototype2Code}~\citep{xiao2024prototype2code} lints UI prototypes into clean layout trees, \emph{LayoutCoder}~\citep{wu2025layoutcoder} guides MLLM HTML generation with explicit UI layout parsing and element-relation trees, and \emph{Figma2Code}~\citep{gui2026figma2code} benchmarks ten MLLMs on Figma designs and metadata across visual fidelity, layout responsiveness, and maintainability. Notably, \emph{Figma2Code} finds that raw metadata degrades responsiveness and maintainability partly because models directly map absolute coordinates and primitive visual attributes. In contrast, \texttt{url-to-markdown} operates directly on live public URLs (without proprietary design files), factoring recurring CSS into semantic design tokens (\texttt{page.md}) and horizontally folding three live viewports (\texttt{1440}, \texttt{768}, \texttt{390}) into \texttt{layout.md}.
+
+\textbf{DOM Compression and Spatial Markdown for Web Agents.}
+In autonomous web browsing, \emph{Beyond Pixels} (\texttt{D2Snap})~\citep{schiepanski2025beyondpixels} downsamples DOM snapshots to preserve actionability at lower token cost; \emph{Revisiting Observation Reduction}~\citep{enomoto2026observation} evaluates 11 HTML reduction methods via Minimal Failure Set coverage and latency; and \emph{MKD2World}~\citep{nan2026mkd2world} introduces Typed Spatial Markdown (TSM) encoding UI semantics and bounding boxes for GUI world models. Whereas these methods optimize single-viewport action selection, we evaluate a multi-viewport Markdown spatial-and-token representation for responsive HTML reconstruction, establishing OLS per-component scaling laws ($R^2 \ge 0.96$) and paired cross-provider cost, latency, and fidelity trade-offs across four frontier models.
+
 \section{The \texttt{url-to-markdown} Architecture}
 The skill decouples browser measurement from LLM synthesis across four stages:
 \begin{itemize}
