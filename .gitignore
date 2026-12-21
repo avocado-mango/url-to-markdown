@@ -17,11 +17,14 @@ research/prompts/
 research/prompts_study2/
 research/trials/
 research/trials_study2/
+research/trials_study4/
 research/paintings/references/
 research/paintings/generated_svg/
 research/paintings/generated_gemini/
 research/paintings/generated_openai/
 research/paintings/prompts/
 research/paintings/prompts_hex/
+research/paintings/prompts_color_disentangle/
+research/paintings/generated_color_disentangle/
 research/paintings/wiki_research.json
 research/paintings/hex_experiment_manifest.json

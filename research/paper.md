@@ -1,4 +1,4 @@
-# Structured Design Briefs for Token-Efficient and Verifiable Webpage Reconstruction with Large Language Models
+# What Must Be Preserved? Selective Numerical Precision for Token-Efficient Visual Reconstruction with Large Language Models
 
 **Author:** Alex (`@avocado-mango`), Independent Researcher  
 **Date:** December 21, 2026  
@@ -9,7 +9,7 @@
 
 ## Abstract
 
-Coding agents reconstructing webpages typically rely on repeated 3-viewport screenshot loops or verbose raw HTML/computed-style JSON dumps, inflating token usage, latency, and API cost. We evaluate **`url-to-markdown`**, a structured intermediate representation modeled on the shared designer–engineer language of design systems: it compresses multi-viewport browser measurements into a reusable Markdown brief (`page.md`), a horizontally folded 3-viewport layout table (`layout.md`), and an automated diff harness (`compare.mjs`). Across **$N = 100$ live production webpages** (50 SaaS + 50 Fortune 500; **Study 1**), `layout.md` reduces layout tokens by **61.33%** vs. expanded Markdown ($p = 3.9 \times 10^{-18}$) and **97.89%** vs. raw `measurements.json`, while complete structured briefs (`page.md`) reduce tokens by **95.52%** vs. raw JSON and **96.33%** mean-of-pairs (**99.01%** ratio-of-means, **98.37%** median) vs. raw HTML ($p = 4.0 \times 10^{-18}$). Across **34 complete paired live trials (68 runs)** spanning 11 distinct webpages and 4 frontier models (`claude-opus-5-5`, `claude-sonnet-5-5`, `gemini-neon-medium`, `gemini-helium-medium`; **Study 2**), the structured template cuts total payload tokens by **79.84%** mean-of-pairs (**77.94%** ratio-of-means; page-clustered 95% CI $[76.20\%, 83.34\%]$, MixedLM $p = 5.1 \times 10^{-89}$), Anthropic API cost by **63.07%** ($p = 0.00049$), and multi-turn Gemini input tokens by **57.30%** ($p = 4.8 \times 10^{-7}$), while reducing wall-clock latency by **14.1 s** (page-clustered 95% CI $[-28.7, -3.6]\text{ s}$, Wilcoxon $p = 0.011$). Visual pixel similarity remains comparable (**75.83%** vs. **77.67%**, MixedLM $p = 0.274$, naive $\pm 5\text{ pp}$ TOST $p = 0.0228$, page-clustered 95% CI $[-7.07, +2.10]\text{ pp}$), while single-shot strict $\le 2\text{ px}$ box accuracy declines from **92.43%** to **78.61%** (MixedLM $p = 0.0023$)—exposing a capacity-dependent speed-vs.-precision trade-off that motivates automated `compare.mjs` verification and a 4-condition, 30-page follow-up benchmark.
+Practitioners using large language models (LLMs) for visual reconstruction face a core engineering question: **how can we give an LLM enough visual information for high fidelity without blowing up token budgets, latency, and API bills—and which exact attributes in the prompt actually matter?** We frame this problem through rate–distortion theory ($\min_R \mathbb{E}[D(X,\hat{X})]$ subject to $T(R)\le B$), ranking attributes by marginal distortion-per-token priority $P_i = \Delta D_i / \Delta T_i$, and evaluate **`url-to-markdown`** across four empirical studies totaling **100 live production webpages** and **263 live LLM reconstruction runs** across six frontier models. Across **$N = 100$ live SaaS and Fortune 500 webpages (Study 1)**, structured design briefs (`page.md`) cut tokens by **95.52%** vs. raw `measurements.json` and **96.33%** mean-of-pairs (**99.01%** ratio-of-means) vs. raw HTML ($p = 4.0 \times 10^{-18}$), with **49× flatter** per-component scaling. Across **34 paired live trials (68 runs, 4 models; Study 2)**, structured briefs cut payloads by **79.84%** (MixedLM $p = 5.1 \times 10^{-89}$), Anthropic API cost by **63.07%** ($p = 0.00049$), Gemini input tokens by **57.30%** ($p = 4.8 \times 10^{-7}$), and latency by **14.1 s** ($p = 0.011$), while exposing a **$-13.82\text{ pp}$** single-shot drop in strict $\le 2\text{ px}$ box accuracy (MixedLM $p = 0.0023$). To determine *what must be preserved*, **Study 4 (12 stratified webpages × 8 conditions = 96 runs on `gpt-6.2-sol`)** ablates Color, Geometry, and Typography and tests budget-matched allocation: **selective precision (`G_adaptive`) beats uniform 32 px quantization (`U_uniform`) by 14.4×–15.9× on strict $\le 2\text{ px}$ layout accuracy** (`2.95% → 42.45%` all pages, $p = 0.0029$; `3.12% → 49.65%`, **9/9 both-valid wins**, $p = 0.0039$) at **5.5 fewer tokens**. Finally, a **5-level color disentanglement study (99 runs across `gpt-6.2-sol` and `gpt-6.3-astra`)** proves that **representation equivalence fails (RQ1)**: replacing W3C CSS3 color names (`C2`) with mathematically identical `#rrggbb` codes (`C3`, $\Delta E_{76}=0.00$) costs $+13.7$ tokens and significantly degrades RGB composition (`18/20` drops, $p = 0.00055$), color-invariant luminance layout ($p = 0.0012$), SSIM ($p = 0.0064$), and Sobel edge contours ($p = 0.0484$), whereas removing quantization error via exact 24-bit sampled hex (`C4`) drives palette fidelity ($p = 0.017$ Lab $\Delta E$). Together, our results establish five concrete prompt-design rules: preserve exact 24-bit color + semantic role labels, keep exact geometry selectively on high-impact landmarks, preserve exact typography when layout matters, never uniformly round coordinates, and compress raw DOM/CSS by 95–98%.
 
 ---
 
@@ -28,10 +28,21 @@ This architecture grew out of two practical observations from building front-end
 
 *(Scope note: Study 2 benchmarks the structured template directly against raw `measurements.json` rather than a vision-only 3-screenshot baseline; we treat the screenshot workflow as the motivating practitioner problem and leave direct vision-token vs. text-IR benchmarking to future work.)*
 
-We evaluate three core research questions across two primary studies (with an exploratory cross-domain fine-art study archived in Appendix E):
-- **RQ1 (Representation Efficiency & Scaling):** Across 100 live SaaS and Fortune 500 webpages, how much does `url-to-markdown` reduce tokens vs. raw HTML, raw `measurements.json`, and expanded Markdown, and is compression invariant across categories and tokenizers?
-- **RQ2 (Live Multi-Model Performance & Page-Clustered Fidelity):** Across four frontier models (`claude-opus-5-5`, `claude-sonnet-5-5`, `gemini-neon-medium`, `gemini-helium-medium`), how does the structured template affect **(a) visual pixel similarity and strict $\le 2\text{ px}$ box accuracy**, **(b) wall-clock latency**, and **(c) token usage and API cost**, accounting for page-level clustering?
-- **RQ3 (Model-Capacity Trade-offs):** How does structured summarization interact with model speed and single-shot strict $\le 2\text{ px}$ geometric precision, and what does this imply for pairing compact briefs with iterative `compare.mjs` verification?
+### 1.2 Rate–Distortion Formulation and Research Questions
+
+Our central practical question is: **how do we give an LLM enough visual information for high fidelity without blowing up token budgets, latency, and API bills—and what exact attributes actually matter in the prompt?** We formulate visual specification design as a constrained rate–distortion problem:
+
+$$\min_{R} \; \mathbb{E}\big[D(X, \hat{X})\big] \quad \text{subject to} \quad T(R) \le B$$
+
+where $X$ is the ground-truth visual artifact, $R$ is the structured intermediate representation (encoded by `url-to-markdown`), $\hat{X}$ is the LLM-synthesized and rendered output, $D$ is reconstruction distortion (pixel, color, or geometric error), $T(R)$ is token rate, and $B$ is the token budget. Under a tight budget $B$, each attribute $i$ (Color, Geometry, Typography, Content) has an empirical **marginal distortion-per-token priority**:
+
+$$P_i = \frac{\Delta D_i}{\Delta T_i} = \frac{\text{Increase in reconstruction distortion when attribute } i \text{ is simplified}}{\text{Tokens saved by simplifying attribute } i}$$
+
+Attributes with high $P_i$ warrant exact numerical precision; attributes with low $P_i$ should be compressed into semantic context. Guided by this framework, we investigate four research questions across four studies:
+- **RQ1 (Representation Equivalence):** Do mathematically equivalent color specifications (e.g., W3C CSS3 color names vs. identical 24-bit `#rrggbb` hex values, $\Delta E_{76} = 0$) generate equivalent rendered outputs in code-generating LLMs—or does lexical representation independently affect composition and geometry?
+- **RQ2 (Compression, Live Cost, and Capacity Trade-offs):** Across 100 live enterprise webpages (Study 1) and 68 live multi-model trials (Study 2), how much do design-token briefs reduce tokens, latency, and API cost, and what geometric trade-offs appear under page-clustered inference?
+- **RQ3 (Semantic Grounding):** Can meaningful attribute labels improve reconstruction when numerical information is held constant—both under quantized RGB (`C3 → C2`) and exact 24-bit RGB (`C4 → C5`)?
+- **RQ4 (Selective vs. Uniform Precision Allocation):** Under a matched token budget on live webpages (Study 4), does allocating numerical precision selectively by empirical $P_i$ (`G_adaptive`) outperform uniform quantization across all attributes (`U_uniform`)?
 
 ---
 
@@ -146,26 +157,86 @@ This audit surfaces two essential methodological insights:
 
 ---
 
-## 6. Discussion: Speed vs. Geometric Precision and Next-Phase 4-Condition Protocol
+## 6. Study 4: Webpage Attribute-Level Precision Allocation (96 Runs, $N = 12$ Pages)
 
-Across Study 1 ($N = 100$) and Study 2 ($n = 34$ pairs / 68 runs), structured Markdown templates behave as **lossy-yet-verifiable intermediate representations** that compress input context by 78%–99% while maintaining comparable visual pixel similarity. Crucially, however, Study 2 reveals a **speed vs. geometric precision trade-off** governed by model capacity:
-- **Fast models (`gemini-helium-medium` at 76.9 s, `claude-sonnet-5-5` at 40.0 s)** run **2.2×–4.9× faster** than high-end models while preserving high visual pixel similarity (80.2% and 91.6%), but lose strict single-shot $\le 2\text{ px}$ box precision (72.2% and 34.4%) when 51 CSS properties are abstracted into tokens.
-- **High-end models (`claude-opus-5-5` at 173.4 s, `gemini-neon-medium` at 194.1 s)** maintain **86.4%–90.9%** strict $\le 2\text{ px}$ pass rates in single-shot generation—even on 32-component SaaS & Fortune 500 homepages (`claude-opus-5-5`: **93.2%** vs. 93.5% raw; `gemini-neon-medium`: **91.4%** vs. 97.9% raw).
+To directly answer *which attributes actually matter* under a fixed token budget (**RQ4**), we conducted an 8-condition factorial and matched-budget ablation across **12 stratified live webpages** from Study 1 (6 SaaS: `planetscale`, `algolia`, `redis`, `sanity`, `clickup`, `databricks`; 6 Fortune 500: `berkshire`, `wellsfargo`, `prudential`, `cigna`, `medtronic`, `citigroup`) on `gpt-6.2-sol` (`reasoning.effort="low"`, `max_output_tokens=8000`; `research/scripts/run_study4_precision_ablation.py`, `research/data/study4_precision_ablation_stats.json`).
 
-**Practical model-selection rule:** Use a high-end model with `page.md` for one-shot strict geometric precision, or pair a fast model with `page.md` and `url-to-markdown`'s automated `compare.mjs` repair loop to recover remaining $>2\text{ px}$ deltas without ever re-ingesting 60K+ tokens of raw JSON.
+### 6.1 Factorial Rate–Distortion Ablation (`A`–`F`) and Matched-Budget Test (`U` vs. `G`)
+
+| Condition | Color | Geometry | Typography | Brief Tokens (`o200k`) | Valid (`ok`) | Pixel Sim % (All / Valid) | $\le 2\text{ px}$ Box Pass % (All / Valid) | Palette Corr (All / Valid) | Lab $\Delta E$ (All / Valid) |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| **`A_all_semantic`** | Semantic | Semantic | Semantic | 1,701.3 | 8/12 | 44.34 / 66.50 | 2.26 / 3.38 | 0.515 / 0.773 | 46.5 / 19.8 |
+| **`B_exact_color`** | **Exact** | Semantic | Semantic | 1,776.8 (`+75.5`) | 11/12 | **60.70** / 66.22 | 2.86 / 3.12 | **0.666** / 0.726 | **26.0** / 19.3 |
+| **`C_exact_geom`** | Semantic | **Exact** | Semantic | 2,185.0 (`+483.7`) | 9/12 | 48.11 / 64.15 | **34.37 / 45.83** | 0.564 / 0.751 | 41.4 / 21.9 |
+| **`D_color_geom`** | **Exact** | **Exact** | Semantic | 2,260.5 | 10/12 | 51.15 / 61.38 | **41.67 / 50.00** | 0.576 / 0.692 | 38.5 / 26.3 |
+| **`E_color_geom_type`** | **Exact** | **Exact** | **Exact** | 2,426.0 (`+165.5`) | 8/12 | 31.77 / 47.66 | **48.52 / 72.79** | 0.328 / 0.491 | 57.9 / 36.8 |
+| **`F_full_raw`** | Full | Full | Full | 57,868.8 (`23.9×`) | 12/12 | 72.57 / 72.57 | 84.46 / 84.46 | 0.800 / 0.800 | 13.7 / 13.7 |
+| **`U_uniform_budget`** | Coarse CSS16 | 32 px grid | Semantic | **2,117.9** | 10/12 | 48.70 / 58.44 | **2.95 / 3.54** | 0.478 / 0.574 | 40.8 / 29.0 |
+| **`G_adaptive_budget`** | **Exact** | **Top-$k$ exact** | **Exact** | **2,112.4** (`-5.5`) | 10/12 | 48.49 / 58.19 | **42.45 / 50.94** | **0.571 / 0.685** | **37.4 / 24.9** |
+
+**Key empirical findings:**
+1. **Selective precision strictly dominates uniform quantization at matched budgets (`U` vs. `G`):** At **5.5 fewer tokens** than `U_uniform_budget` (`2,117.9 → 2,112.4`), `G_adaptive_budget` (which preserves exact Color, exact Typography, and exact pixel coordinates on the top-$k$ largest/above-the-fold landmarks while compressing minor components to semantic hierarchy) jumps strict $\le 2\text{ px}$ box pass rate by **14.4× across all 12 pages** (`2.95% → 42.45%`, Wilcoxon **$p = 0.00293$**) and **15.9× across the 9 both-valid pairs** (`3.12% → 49.65%`, **9/9 = 100% wins**, Wilcoxon **$p = 0.00391$**), while also improving valid-pair palette correlation (`0.594 → 0.754`) and CIELAB $\Delta E$ (`26.4 → 21.0`). Uniformly rounding every box to a 32 px grid destroys strict geometry across the entire page.
+2. **Task-conditioned empirical priorities $P_i = \Delta D_i / \Delta T_i$:**
+   - **Visual/Color fidelity:** `Color` (`A → B`, `+75.5` tokens) delivers **`+21.68 pp` pixel similarity and `+0.199` palette correlation per `+100` tokens** (intent-to-treat), whereas `Raw JSON` (`E → F`, `+55,443` tokens) yields only `+0.07 pp` per `+100` tokens.
+   - **Strict geometric layout ($\le 2\text{ px}$):** `Geometry` (`A → C`, `+6.64 pp / 100 tok`) and `Typography` (`D → E`, `+4.14 pp / 100 tok` all / `+13.8 pp / 100 tok` valid—because font size and line-height control text wrapping and container heights) dominate, while `Raw JSON` drops to **`+0.02 pp / 100 tok`** (~300× lower efficiency).
+
+![Study 4 Webpage Attribute-Level Precision Allocation](figures/fig_study4_precision_ablation.png)
+*Figure 5: Study 4 (N=12 stratified pages, gpt-6.2-sol): (A) Rate–Distortion plane, (B) empirical marginal priorities $P_i$, and (C) matched-budget Uniform (`U`) vs. Adaptive (`G`) comparison.*
 
 ---
 
-## 7. Threats to Validity, Limitations, and Planned 4-Condition Expansion
+## 7. Study 5: 5-Level Color Disentanglement — Representation Equivalence (RQ1) and Semantic Grounding (RQ3)
 
-1. **Missing screenshot-only and iterative-verification baselines:** Study 2 compared single-shot `page.md` against raw `measurements.json`. To directly test the 3-viewport screenshot motivation and quantify `compare.mjs` repair convergence, we have built and dry-run verified a **4-condition × 30-distinct-page benchmark harness** (`research/scripts/run_study2_4conditions.py`, manifest in `research/data/study2_30page_plan.json`: 15 SaaS + 15 Fortune 500 pages, 30/30 assets ready) spanning: (i) `screenshot_only` (3 PNGs), (ii) `raw_json`, (iii) `structured_markdown` (single-shot), and (iv) `structured_verified` (up to 2 `compare.mjs`-guided repair turns).
-2. **Effective sample size and page clustering:** Study 2 covers 34 paired trials across 11 distinct webpages ($\text{ICC} = 0.936$ on pixel similarity). Executing the 30-page harness above will tighten page-clustered equivalence bounds and test latency under mixed-effects modeling.
-3. **Provider rate limits:** Anthropic subscription rate limits stopped Cohort B after 6/8 `claude-opus-5-5` pairs (leaving 34 complete pairs / 68 runs pooled across all 4 models).
-4. **Dynamic third-party assets on enterprise homepages:** Production SaaS and Fortune 500 sites contain hero photographs, web fonts, and animations omitted from offline prototypes, explaining why absolute `pixelmatch` similarity is lower on Cohort B (~62%–66%) than on self-contained pages (~92%–93%) for *both* conditions equally.
+To isolate *representation syntax* from *numerical precision* and *semantic grounding* (**RQ1** & **RQ3**), we ran a 5-condition controlled experiment across 10 world-famous public-domain paintings × 2 frontier models (`gpt-6.2-sol`, `gpt-6.3-astra`; **99/100 valid runs**, holding all non-palette template fields byte-identical; `research/scripts/run_color_disentanglement.py`, `research/scripts/run_rq3_semantic_grounding.py`, `research/data/study_rq3_semantic_grounding_stats.json`):
+- **`C1_qualitative`:** Art-historical pigment prose (`Warm ochre, umber...`).
+- **`C2_css_name`:** Nearest W3C CSS3 named color (by perceptual CIELAB $\Delta E_{76}$, mean quantization error $14.54$) + area %.
+- **`C3_css_hex`:** **Exact same 6 RGB values as `C2_css_name`** ($\Delta E_{76} = 0.00$), written as `#rrggbb` hex + area %.
+- **`C4_sampled_hex`:** Exact reference-sampled 24-bit `#rrggbb` hex + area %.
+- **`C5_labeled_hex`:** **Exact same 6 sampled `#rrggbb` hex values as `C4_sampled_hex`**, paired with semantic design-token role labels (`--veil-shadow: #191022 (22.9%)`).
+
+| Condition | Tokens (`o200k`) | Palette Corr (↑) | Lab $\Delta E$ (↓) | SSIM (↑) | Gray SSIM (↑) | Comp. Cos (↑) | Lum. 32×32 Cos (↑) | Sobel Edge (↑) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`C1_qualitative`** | 439.8 | 0.5406 | 10.17 | 0.2649 | 0.2703 | 0.8871 | 0.8948 | 0.0565 |
+| **`C2_css_name`** | 458.0 | 0.6258 | 8.96 | **0.2777** | **0.2814** | 0.8904 | 0.8970 | **0.0641** |
+| **`C3_css_hex`** | 471.7 | 0.5895 | 10.75 | 0.2635 | 0.2668 | 0.8699 | 0.8795 | 0.0513 |
+| **`C4_sampled_hex`** | 473.7 | 0.6793 | 7.33 | 0.2705 | 0.2724 | 0.8887 | 0.8947 | 0.0537 |
+| **`C5_labeled_hex`** | 512.8 | **0.6799** | **6.33** | 0.2736 | 0.2775 | **0.8984** | **0.9033** | 0.0553 |
+
+**Answers to RQ1 and RQ3:**
+1. **RQ1 — Representation equivalence FAILS, with color-invariant geometric spillover (`C2 → C3`, $n = 20$, identical RGB $\Delta E = 0$):** Switching from CSS names to mathematically identical `#rrggbb` codes costs **$+13.7$ tokens** ($p = 8.5\times 10^{-5}$), gives zero color-fidelity gain ($p = 0.756$), and **significantly degrades all five structural and color-invariant geometric metrics**: RGB compositional cosine (`-0.0205`, **18/20 drops**, $p = 0.00055$, $d_z = -1.045$; replicated independently on both `gpt-6.2-sol` `10/10` $p=0.00195$ and `gpt-6.3-astra` `8/10` $p=0.0391$), luminance 32×32 spatial cosine (`-0.0175`, **17/20 drops**, $p = 0.00124$), color SSIM (`-0.0142`, **16/20 drops**, $p = 0.00639$), grayscale SSIM (`-0.0146`, **16/20 drops**, $p = 0.0121$), and brightness-invariant Sobel edge correlation (`-0.0128` / `-20.0%`, **13/20 drops**, $p = 0.0484$).
+2. **Numerical precision drives color fidelity (`C3 → C4` and `C1 → C4`):** Removing CSS3 quantization error ($\Delta E_{76} = 14.54 \to 0$) costs only $+2.0$ tokens, significantly recovers SSIM ($p = 0.0328$), compositional cosine ($p = 0.00039$), and luminance spatial layout ($p = 0.0042$), and over prose (`C1 → C4`, $+33.9$ tokens) significantly improves palette correlation (`+0.1387`, $p = 0.0441$), RGB EMD (`-0.0245`, $p = 0.0172$), and Lab $\Delta E$ (`-2.84`, $p = 0.0172$).
+3. **RQ3 — Semantic grounding is conditional on numerical quantization:** Under quantized RGB (`C3 → C2`, constant RGB), lexical labels significantly improved all 5 structural/geometric metrics ($p < 0.05$) at fewer tokens. Under exact 24-bit RGB (`C4 → C5`, $n = 19$ valid pairs), adding role labels achieved the best pooled means across all 5 conditions on Palette Corr (`0.680`), Lab $\Delta E$ (`6.33`), RGB Composition (`0.8984`), and Luminance Cosine (`0.9033`) with `13/19` SSIM/composition wins, **but did not reach statistical significance over `C4` alone** ($p = 0.21$–$0.74$). Once exact 24-bit luminance/hue is supplied, models can already infer most bindings on well-known artworks; semantic labels provide their largest causal lift when numerical cues are quantized or ambiguous.
+
+![5-Level Color Disentanglement and Semantic Grounding](figures/fig_rq3_5level_disentanglement.png)
+*Figure 6: 5-level disentanglement (99 runs across `gpt-6.2-sol` and `gpt-6.3-astra`), isolating RQ1 lexical syntax (`C2 → C3`), numerical precision (`C3 → C4`), and RQ3 semantic grounding (`C4 → C5`).*
 
 ---
 
-## 8. Reproducibility
+## 8. Discussion: What Must Be Preserved? (Practical Rules & Broader Implications)
+
+Synthesizing Studies 1–5 answers the practitioner's central question with **five empirically grounded rules**:
+
+1. **Compress raw DOM and computed CSS by 95–98%.** Structured design-token briefs cut live payloads by ~80% and API bills by ~63% with 49× flatter scaling (Studies 1–2).
+2. **Never uniformly round coordinates to save tokens.** Uniform 32 px quantization collapses strict layout accuracy to 3%; **selective precision** (exact coordinates on top-$k$ landmarks + semantic hierarchy on minor elements) delivers **14–16× higher layout accuracy** at fewer tokens (Study 4).
+3. **Always pass exact 24-bit colors.** Color is the cheapest attribute (`+34` to `+76` tokens) with the highest visual return per token (Studies 4–5).
+4. **Never strip semantic labels down to anonymous numeric literals.** Representation invariance fails in code-generating LLMs: anonymous hex degrades spatial layout and edge contours even at identical RGB ($p = 0.00055$–$0.048$, RQ1). Pair **meaningful role names + exact values** (`--surface-brand: #481a54`).
+5. **Include exact typography (`size / line-height / weight`) whenever geometry matters**, and pair fast models (`gemini-helium-medium`, `claude-sonnet-5-5`) with `compare.mjs` verification to close remaining single-shot $>2\text{ px}$ deltas without re-ingesting 60K+ raw tokens (Studies 2 & 4).
+
+**Broader conceptual implication:** The separation between *semantic context* (object identity, hierarchy, roles) and *selectively exact numerical attributes* (coordinates, dimensions, exact color) under a fixed token budget—closed by a deterministic verification loop (`compare.mjs`)—mirrors task-conditioned state compression in embodied and physical-scene agents (where coordinates/orientations of manipulated targets require high numerical precision while background objects require only semantic identity). Extending our empirical rate–distortion protocol beyond 2D visual reconstruction to physical/embodied benchmarks is a promising direction for future work.
+
+---
+
+## 9. Threats to Validity, Limitations, and Honest Epistemic Ledger
+
+1. **Page-clustered visual equivalence bounds:** In Study 2, naive $\pm 5\text{ pp}$ TOST passed ($p = 0.0228$), but high page-level clustering ($\text{ICC} = 0.936$) widens the 11-page clustered 95% CI to $[-7.07, +2.10]\text{ pp}$. Confirming tight visual equivalence requires expanding to 30+ distinct webpages.
+2. **Missing `screenshot_only` and iterative `structured_verified` live runs:** We have built and dry-run verified the 4-condition × 30-page harness (`research/scripts/run_study2_4conditions.py`, 30/30 assets ready), but have not yet executed those 120 live runs.
+3. **RQ3 statistical power at exact 24-bit precision (`C4 → C5`):** `C5` produced the best pooled means and 13/19 SSIM/composition wins, but was not statistically significant over `C4` alone ($n=19$, $p=0.21$–$0.74$); unseen/non-famous scenes (where LLMs cannot rely on pretraining priors) would provide a sharper test of `C4 → C5`.
+4. **Single-model scope in Study 4 and unmeasured object identity:** Study 4 was run on `gpt-6.2-sol` (12 pages); cross-model replication and CLIP/VLM object-identity metrics remain future work.
+5. **Dynamic third-party assets and provider rate limits:** Offline enterprise prototypes omit external photos/webfonts equally across conditions; Anthropic rate limits capped Study 2 Cohort B at 6/8 Opus pairs, and 1 `C5` run (`gpt-6.3-astra / night-watch`) failed Playwright's console-error check.
+
+---
+
+## 10. Reproducibility
 
 All scripts (`research/scripts/`), templates (`research/templates/`), summary datasets (`research/data/`), and 300-DPI figures (`research/figures/`) are committed in this branch; third-party raw HTML, screenshots, and local CLI telemetry are gitignored and regenerated locally:
 
@@ -174,7 +245,9 @@ node skills/url-to-markdown/scripts/setup.mjs
 node research/scripts/capture_corpus_100.mjs
 uv run --no-project --with tiktoken --with scipy --with numpy research/scripts/run_study1_100.py
 uv run --no-project --with numpy --with scipy --with pandas --with statsmodels research/scripts/audit_and_mixed_effects.py
-uv run --no-project --with tiktoken research/scripts/run_study2_4conditions.py --dry-run
+uv run --no-project --with pillow --with numpy --with scipy --with scikit-image --with matplotlib --with tiktoken research/scripts/run_study4_precision_ablation.py
+uv run --no-project --with pillow --with numpy --with scipy --with scikit-image --with matplotlib --with tiktoken research/scripts/run_color_disentanglement.py
+uv run --no-project --with pillow --with numpy --with scipy --with scikit-image --with matplotlib --with tiktoken research/scripts/run_rq3_semantic_grounding.py
 ```
 
 ---

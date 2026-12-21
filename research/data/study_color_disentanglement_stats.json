@@ -1,0 +1,1616 @@
+{
+  "n_paintings": 10,
+  "conditions": [
+    "C1_qualitative",
+    "C2_css_name",
+    "C3_css_hex",
+    "C4_sampled_hex"
+  ],
+  "models": [
+    "gpt-6.2-sol",
+    "gpt-6.3-astra"
+  ],
+  "css3_quantization_mean_delta_e76": 14.54,
+  "color_mappings": {
+    "mona-lisa": {
+      "width": 640,
+      "height": 954,
+      "mean_delta_e76": 17.51,
+      "area_weighted_delta_e76": 17.81,
+      "colors": [
+        {
+          "sampled_hex": "#191022",
+          "area_pct": 22.9,
+          "css_name": "black",
+          "css_hex": "#000000",
+          "delta_e76": 15.17
+        },
+        {
+          "sampled_hex": "#675837",
+          "area_pct": 18.7,
+          "css_name": "dimgray",
+          "css_hex": "#696969",
+          "delta_e76": 22.32
+        },
+        {
+          "sampled_hex": "#84834d",
+          "area_pct": 17.2,
+          "css_name": "darkolivegreen",
+          "css_hex": "#556b2f",
+          "delta_e76": 15.72
+        },
+        {
+          "sampled_hex": "#331d25",
+          "area_pct": 15.6,
+          "css_name": "black",
+          "css_hex": "#000000",
+          "delta_e76": 18.52
+        },
+        {
+          "sampled_hex": "#48302b",
+          "area_pct": 14.6,
+          "css_name": "dimgray",
+          "css_hex": "#696969",
+          "delta_e76": 25.3
+        },
+        {
+          "sampled_hex": "#afa35f",
+          "area_pct": 11.1,
+          "css_name": "darkkhaki",
+          "css_hex": "#bdb76b",
+          "delta_e76": 8.03
+        }
+      ],
+      "prompt_tokens_o200k": {
+        "C1_qualitative": 412,
+        "C2_css_name": 434,
+        "C3_css_hex": 444,
+        "C4_sampled_hex": 444
+      }
+    },
+    "starry-night": {
+      "width": 640,
+      "height": 511,
+      "mean_delta_e76": 16.79,
+      "area_weighted_delta_e76": 16.81,
+      "colors": [
+        {
+          "sampled_hex": "#4b6b8a",
+          "area_pct": 22.4,
+          "css_name": "slategray",
+          "css_hex": "#708090",
+          "delta_e76": 13.43
+        },
+        {
+          "sampled_hex": "#112134",
+          "area_pct": 22.2,
+          "css_name": "black",
+          "css_hex": "#000000",
+          "delta_e76": 19.03
+        },
+        {
+          "sampled_hex": "#73939a",
+          "area_pct": 15.4,
+          "css_name": "lightslategray",
+          "css_hex": "#778899",
+          "delta_e76": 8.64
+        },
+        {
+          "sampled_hex": "#254268",
+          "area_pct": 15.2,
+          "css_name": "darkslategray",
+          "css_hex": "#2f4f4f",
+          "delta_e76": 26.12
+        },
+        {
+          "sampled_hex": "#354e6d",
+          "area_pct": 13.8,
+          "css_name": "darkslategray",
+          "css_hex": "#2f4f4f",
+          "delta_e76": 20.8
+        },
+        {
+          "sampled_hex": "#afc5a6",
+          "area_pct": 11.0,
+          "css_name": "darkseagreen",
+          "css_hex": "#8fbc8f",
+          "delta_e76": 12.75
+        }
+      ],
+      "prompt_tokens_o200k": {
+        "C1_qualitative": 422,
+        "C2_css_name": 447,
+        "C3_css_hex": 458,
+        "C4_sampled_hex": 457
+      }
+    },
+    "night-watch": {
+      "width": 640,
+      "height": 520,
+      "mean_delta_e76": 17.38,
+      "area_weighted_delta_e76": 15.28,
+      "colors": [
+        {
+          "sampled_hex": "#0e0d06",
+          "area_pct": 24.2,
+          "css_name": "black",
+          "css_hex": "#000000",
+          "delta_e76": 4.62
+        },
+        {
+          "sampled_hex": "#1b1408",
+          "area_pct": 22.1,
+          "css_name": "black",
+          "css_hex": "#000000",
+          "delta_e76": 9.76
+        },
+        {
+          "sampled_hex": "#251d0c",
+          "area_pct": 15.7,
+          "css_name": "black",
+          "css_hex": "#000000",
+          "delta_e76": 16.37
+        },
+        {
+          "sampled_hex": "#513512",
+          "area_pct": 14.4,
+          "css_name": "saddlebrown",
+          "css_hex": "#8b4513",
+          "delta_e76": 26.24
+        },
+        {
+          "sampled_hex": "#3a230c",
+          "area_pct": 13.3,
+          "css_name": "black",
+          "css_hex": "#000000",
+          "delta_e76": 26.17
+        },
+        {
+          "sampled_hex": "#936f33",
+          "area_pct": 10.3,
+          "css_name": "peru",
+          "css_hex": "#cd853f",
+          "delta_e76": 21.11
+        }
+      ],
+      "prompt_tokens_o200k": {
+        "C1_qualitative": 455,
+        "C2_css_name": 469,
+        "C3_css_hex": 482,
+        "C4_sampled_hex": 489
+      }
+    },
+    "last-supper": {
+      "width": 640,
+      "height": 320,
+      "mean_delta_e76": 15.69,
+      "area_weighted_delta_e76": 16.35,
+      "colors": [
+        {
+          "sampled_hex": "#3a281b",
+          "area_pct": 21.1,
+          "css_name": "black",
+          "css_hex": "#000000",
+          "delta_e76": 22.43
+        },
+        {
+          "sampled_hex": "#756253",
+          "area_pct": 19.9,
+          "css_name": "dimgray",
+          "css_hex": "#696969",
+          "delta_e76": 12.58
+        },
+        {
+          "sampled_hex": "#5f4935",
+          "area_pct": 16.3,
+          "css_name": "dimgray",
+          "css_hex": "#696969",
+          "delta_e76": 20.4
+        },
+        {
+          "sampled_hex": "#998778",
+          "area_pct": 15.8,
+          "css_name": "gray",
+          "css_hex": "#808080",
+          "delta_e76": 12.05
+        },
+        {
+          "sampled_hex": "#4c3f32",
+          "area_pct": 15.7,
+          "css_name": "dimgray",
+          "css_hex": "#696969",
+          "delta_e76": 19.86
+        },
+        {
+          "sampled_hex": "#b8aba3",
+          "area_pct": 11.2,
+          "css_name": "darkgray",
+          "css_hex": "#a9a9a9",
+          "delta_e76": 6.85
+        }
+      ],
+      "prompt_tokens_o200k": {
+        "C1_qualitative": 452,
+        "C2_css_name": 466,
+        "C3_css_hex": 478,
+        "C4_sampled_hex": 483
+      }
+    },
+    "girl-pearl-earring": {
+      "width": 640,
+      "height": 758,
+      "mean_delta_e76": 14.98,
+      "area_weighted_delta_e76": 14.8,
+      "colors": [
+        {
+          "sampled_hex": "#272115",
+          "area_pct": 29.1,
+          "css_name": "black",
+          "css_hex": "#000000",
+          "delta_e76": 15.98
+        },
+        {
+          "sampled_hex": "#21170c",
+          "area_pct": 23.7,
+          "css_name": "black",
+          "css_hex": "#000000",
+          "delta_e76": 12.28
+        },
+        {
+          "sampled_hex": "#524938",
+          "area_pct": 13.3,
+          "css_name": "dimgray",
+          "css_hex": "#696969",
+          "delta_e76": 17.4
+        },
+        {
+          "sampled_hex": "#8a7a60",
+          "area_pct": 12.5,
+          "css_name": "gray",
+          "css_hex": "#808080",
+          "delta_e76": 16.7
+        },
+        {
+          "sampled_hex": "#c6b49a",
+          "area_pct": 11.9,
+          "css_name": "tan",
+          "css_hex": "#d2b48c",
+          "delta_e76": 9.27
+        },
+        {
+          "sampled_hex": "#2d2d27",
+          "area_pct": 9.5,
+          "css_name": "darkslategray",
+          "css_hex": "#2f4f4f",
+          "delta_e76": 18.27
+        }
+      ],
+      "prompt_tokens_o200k": {
+        "C1_qualitative": 412,
+        "C2_css_name": 428,
+        "C3_css_hex": 443,
+        "C4_sampled_hex": 446
+      }
+    },
+    "school-of-athens": {
+      "width": 640,
+      "height": 496,
+      "mean_delta_e76": 15.06,
+      "area_weighted_delta_e76": 16.57,
+      "colors": [
+        {
+          "sampled_hex": "#837155",
+          "area_pct": 26.3,
+          "css_name": "dimgray",
+          "css_hex": "#696969",
+          "delta_e76": 18.83
+        },
+        {
+          "sampled_hex": "#513922",
+          "area_pct": 20.8,
+          "css_name": "dimgray",
+          "css_hex": "#696969",
+          "delta_e76": 27.04
+        },
+        {
+          "sampled_hex": "#978f77",
+          "area_pct": 15.3,
+          "css_name": "gray",
+          "css_hex": "#808080",
+          "delta_e76": 15.11
+        },
+        {
+          "sampled_hex": "#af9c7d",
+          "area_pct": 12.8,
+          "css_name": "tan",
+          "css_hex": "#d2b48c",
+          "delta_e76": 11.59
+        },
+        {
+          "sampled_hex": "#e1d9ba",
+          "area_pct": 12.5,
+          "css_name": "blanchedalmond",
+          "css_hex": "#ffebcd",
+          "delta_e76": 8.6
+        },
+        {
+          "sampled_hex": "#c4b899",
+          "area_pct": 12.4,
+          "css_name": "tan",
+          "css_hex": "#d2b48c",
+          "delta_e76": 9.18
+        }
+      ],
+      "prompt_tokens_o200k": {
+        "C1_qualitative": 461,
+        "C2_css_name": 477,
+        "C3_css_hex": 490,
+        "C4_sampled_hex": 492
+      }
+    },
+    "las-meninas": {
+      "width": 640,
+      "height": 736,
+      "mean_delta_e76": 13.02,
+      "area_weighted_delta_e76": 11.88,
+      "colors": [
+        {
+          "sampled_hex": "#231a0f",
+          "area_pct": 19.9,
+          "css_name": "black",
+          "css_hex": "#000000",
+          "delta_e76": 13.45
+        },
+        {
+          "sampled_hex": "#0a0906",
+          "area_pct": 19.6,
+          "css_name": "black",
+          "css_hex": "#000000",
+          "delta_e76": 2.76
+        },
+        {
+          "sampled_hex": "#19120b",
+          "area_pct": 18.0,
+          "css_name": "black",
+          "css_hex": "#000000",
+          "delta_e76": 7.73
+        },
+        {
+          "sampled_hex": "#120f0a",
+          "area_pct": 16.3,
+          "css_name": "black",
+          "css_hex": "#000000",
+          "delta_e76": 5.14
+        },
+        {
+          "sampled_hex": "#3b2c19",
+          "area_pct": 15.3,
+          "css_name": "black",
+          "css_hex": "#000000",
+          "delta_e76": 24.68
+        },
+        {
+          "sampled_hex": "#7d5f3f",
+          "area_pct": 10.9,
+          "css_name": "dimgray",
+          "css_hex": "#696969",
+          "delta_e76": 24.34
+        }
+      ],
+      "prompt_tokens_o200k": {
+        "C1_qualitative": 443,
+        "C2_css_name": 460,
+        "C3_css_hex": 471,
+        "C4_sampled_hex": 485
+      }
+    },
+    "the-milkmaid": {
+      "width": 640,
+      "height": 719,
+      "mean_delta_e76": 13.49,
+      "area_weighted_delta_e76": 13.62,
+      "colors": [
+        {
+          "sampled_hex": "#373027",
+          "area_pct": 25.6,
+          "css_name": "darkslategray",
+          "css_hex": "#2f4f4f",
+          "delta_e76": 20.11
+        },
+        {
+          "sampled_hex": "#15161a",
+          "area_pct": 25.1,
+          "css_name": "black",
+          "css_hex": "#000000",
+          "delta_e76": 7.9
+        },
+        {
+          "sampled_hex": "#b4b09a",
+          "area_pct": 15.4,
+          "css_name": "darkgray",
+          "css_hex": "#a9a9a9",
+          "delta_e76": 12.26
+        },
+        {
+          "sampled_hex": "#867a63",
+          "area_pct": 11.4,
+          "css_name": "gray",
+          "css_hex": "#808080",
+          "delta_e76": 14.43
+        },
+        {
+          "sampled_hex": "#575143",
+          "area_pct": 11.3,
+          "css_name": "dimgray",
+          "css_hex": "#696969",
+          "delta_e76": 13.39
+        },
+        {
+          "sampled_hex": "#a6a08a",
+          "area_pct": 11.2,
+          "css_name": "darkgray",
+          "css_hex": "#a9a9a9",
+          "delta_e76": 12.84
+        }
+      ],
+      "prompt_tokens_o200k": {
+        "C1_qualitative": 441,
+        "C2_css_name": 455,
+        "C3_css_hex": 473,
+        "C4_sampled_hex": 469
+      }
+    },
+    "great-wave": {
+      "width": 640,
+      "height": 430,
+      "mean_delta_e76": 6.13,
+      "area_weighted_delta_e76": 6.42,
+      "colors": [
+        {
+          "sampled_hex": "#f0e6cb",
+          "area_pct": 23.8,
+          "css_name": "papayawhip",
+          "css_hex": "#ffefd5",
+          "delta_e76": 4.3
+        },
+        {
+          "sampled_hex": "#496379",
+          "area_pct": 20.9,
+          "css_name": "slategray",
+          "css_hex": "#708090",
+          "delta_e76": 13.08
+        },
+        {
+          "sampled_hex": "#f4f0db",
+          "area_pct": 15.4,
+          "css_name": "beige",
+          "css_hex": "#f5f5dc",
+          "delta_e76": 2.81
+        },
+        {
+          "sampled_hex": "#b1b9b3",
+          "area_pct": 14.6,
+          "css_name": "silver",
+          "css_hex": "#c0c0c0",
+          "delta_e76": 5.54
+        },
+        {
+          "sampled_hex": "#e1d4b8",
+          "area_pct": 13.0,
+          "css_name": "bisque",
+          "css_hex": "#ffe4c4",
+          "delta_e76": 8.82
+        },
+        {
+          "sampled_hex": "#fbf6df",
+          "area_pct": 12.3,
+          "css_name": "beige",
+          "css_hex": "#f5f5dc",
+          "delta_e76": 2.23
+        }
+      ],
+      "prompt_tokens_o200k": {
+        "C1_qualitative": 457,
+        "C2_css_name": 476,
+        "C3_css_hex": 496,
+        "C4_sampled_hex": 499
+      }
+    },
+    "cafe-terrace-at-night": {
+      "width": 640,
+      "height": 798,
+      "mean_delta_e76": 15.3,
+      "area_weighted_delta_e76": 15.56,
+      "colors": [
+        {
+          "sampled_hex": "#232a35",
+          "area_pct": 23.8,
+          "css_name": "black",
+          "css_hex": "#000000",
+          "delta_e76": 18.69
+        },
+        {
+          "sampled_hex": "#79632f",
+          "area_pct": 23.0,
+          "css_name": "darkolivegreen",
+          "css_hex": "#556b2f",
+          "delta_e76": 21.06
+        },
+        {
+          "sampled_hex": "#304955",
+          "area_pct": 19.8,
+          "css_name": "darkslategray",
+          "css_hex": "#2f4f4f",
+          "delta_e76": 8.79
+        },
+        {
+          "sampled_hex": "#4c6061",
+          "area_pct": 14.9,
+          "css_name": "darkslategray",
+          "css_hex": "#2f4f4f",
+          "delta_e76": 9.11
+        },
+        {
+          "sampled_hex": "#908848",
+          "area_pct": 9.6,
+          "css_name": "darkkhaki",
+          "css_hex": "#bdb76b",
+          "delta_e76": 17.95
+        },
+        {
+          "sampled_hex": "#75734b",
+          "area_pct": 8.8,
+          "css_name": "darkolivegreen",
+          "css_hex": "#556b2f",
+          "delta_e76": 16.21
+        }
+      ],
+      "prompt_tokens_o200k": {
+        "C1_qualitative": 443,
+        "C2_css_name": 468,
+        "C3_css_hex": 482,
+        "C4_sampled_hex": 473
+      }
+    }
+  },
+  "by_model": {
+    "gpt-6.2-sol": {
+      "condition_means": {
+        "C1_qualitative": {
+          "prompt_tokens_o200k": 439.8,
+          "palette_corr": 0.4599,
+          "palette_emd": 0.0988,
+          "lab_mean_de": 10.487,
+          "ssim": 0.2762,
+          "compositional_cosine": 0.8867,
+          "wall_time_s": 77.192
+        },
+        "C2_css_name": {
+          "prompt_tokens_o200k": 458.0,
+          "palette_corr": 0.6269,
+          "palette_emd": 0.0737,
+          "lab_mean_de": 8.7,
+          "ssim": 0.2927,
+          "compositional_cosine": 0.8882,
+          "wall_time_s": 77.5862
+        },
+        "C3_css_hex": {
+          "prompt_tokens_o200k": 471.7,
+          "palette_corr": 0.5036,
+          "palette_emd": 0.1083,
+          "lab_mean_de": 12.737,
+          "ssim": 0.277,
+          "compositional_cosine": 0.8641,
+          "wall_time_s": 77.863
+        },
+        "C4_sampled_hex": {
+          "prompt_tokens_o200k": 473.7,
+          "palette_corr": 0.751,
+          "palette_emd": 0.065,
+          "lab_mean_de": 6.375,
+          "ssim": 0.2942,
+          "compositional_cosine": 0.8849,
+          "wall_time_s": 76.4419
+        }
+      },
+      "condition_se": {
+        "C1_qualitative": {
+          "prompt_tokens_o200k": 5.7827,
+          "palette_corr": 0.1061,
+          "palette_emd": 0.0178,
+          "lab_mean_de": 1.9752,
+          "ssim": 0.0427,
+          "compositional_cosine": 0.0216,
+          "wall_time_s": 4.0164
+        },
+        "C2_css_name": {
+          "prompt_tokens_o200k": 5.3541,
+          "palette_corr": 0.0822,
+          "palette_emd": 0.0157,
+          "lab_mean_de": 1.5699,
+          "ssim": 0.0453,
+          "compositional_cosine": 0.0271,
+          "wall_time_s": 3.6035
+        },
+        "C3_css_hex": {
+          "prompt_tokens_o200k": 5.733,
+          "palette_corr": 0.1505,
+          "palette_emd": 0.0336,
+          "lab_mean_de": 3.3755,
+          "ssim": 0.0471,
+          "compositional_cosine": 0.0275,
+          "wall_time_s": 3.2453
+        },
+        "C4_sampled_hex": {
+          "prompt_tokens_o200k": 6.1229,
+          "palette_corr": 0.0394,
+          "palette_emd": 0.0089,
+          "lab_mean_de": 1.1536,
+          "ssim": 0.048,
+          "compositional_cosine": 0.0259,
+          "wall_time_s": 4.945
+        }
+      },
+      "contrasts": {
+        "C1_to_C2_discrete_name": {
+          "prompt_tokens_o200k": {
+            "n": 10,
+            "mean_a": 439.8,
+            "mean_b": 458.0,
+            "delta": 18.2,
+            "wins_b": 10,
+            "paired_t_p": 3.44903e-07,
+            "wilcoxon_p": 0.00195312,
+            "cohens_dz": 4.168
+          },
+          "palette_corr": {
+            "n": 10,
+            "mean_a": 0.4599,
+            "mean_b": 0.6269,
+            "delta": 0.167,
+            "wins_b": 8,
+            "paired_t_p": 0.0979036,
+            "wilcoxon_p": 0.0488281,
+            "cohens_dz": 0.584
+          },
+          "palette_emd": {
+            "n": 10,
+            "mean_a": 0.0988,
+            "mean_b": 0.0737,
+            "delta": -0.0252,
+            "wins_b": 3,
+            "paired_t_p": 0.0759001,
+            "wilcoxon_p": 0.130859,
+            "cohens_dz": -0.634
+          },
+          "lab_mean_de": {
+            "n": 10,
+            "mean_a": 10.487,
+            "mean_b": 8.7,
+            "delta": -1.787,
+            "wins_b": 4,
+            "paired_t_p": 0.241703,
+            "wilcoxon_p": 0.375,
+            "cohens_dz": -0.396
+          },
+          "ssim": {
+            "n": 10,
+            "mean_a": 0.2762,
+            "mean_b": 0.2927,
+            "delta": 0.0165,
+            "wins_b": 7,
+            "paired_t_p": 0.101759,
+            "wilcoxon_p": 0.105469,
+            "cohens_dz": 0.576
+          },
+          "compositional_cosine": {
+            "n": 10,
+            "mean_a": 0.8867,
+            "mean_b": 0.8882,
+            "delta": 0.0015,
+            "wins_b": 5,
+            "paired_t_p": 0.86732,
+            "wilcoxon_p": 1.0,
+            "cohens_dz": 0.054
+          },
+          "wall_time_s": {
+            "n": 10,
+            "mean_a": 77.192,
+            "mean_b": 77.5862,
+            "delta": 0.3942,
+            "wins_b": 5,
+            "paired_t_p": 0.878322,
+            "wilcoxon_p": 0.921875,
+            "cohens_dz": 0.05
+          }
+        },
+        "C2_to_C3_pure_syntax": {
+          "prompt_tokens_o200k": {
+            "n": 10,
+            "mean_a": 458.0,
+            "mean_b": 471.7,
+            "delta": 13.7,
+            "wins_b": 10,
+            "paired_t_p": 2.73102e-07,
+            "wilcoxon_p": 0.00195312,
+            "cohens_dz": 4.283
+          },
+          "palette_corr": {
+            "n": 10,
+            "mean_a": 0.6269,
+            "mean_b": 0.5036,
+            "delta": -0.1233,
+            "wins_b": 2,
+            "paired_t_p": 0.44559,
+            "wilcoxon_p": 0.322266,
+            "cohens_dz": -0.252
+          },
+          "palette_emd": {
+            "n": 10,
+            "mean_a": 0.0737,
+            "mean_b": 0.1083,
+            "delta": 0.0346,
+            "wins_b": 6,
+            "paired_t_p": 0.349435,
+            "wilcoxon_p": 0.695312,
+            "cohens_dz": 0.312
+          },
+          "lab_mean_de": {
+            "n": 10,
+            "mean_a": 8.7,
+            "mean_b": 12.737,
+            "delta": 4.037,
+            "wins_b": 5,
+            "paired_t_p": 0.296482,
+            "wilcoxon_p": 0.625,
+            "cohens_dz": 0.35
+          },
+          "ssim": {
+            "n": 10,
+            "mean_a": 0.2927,
+            "mean_b": 0.277,
+            "delta": -0.0157,
+            "wins_b": 2,
+            "paired_t_p": 0.0626982,
+            "wilcoxon_p": 0.0839844,
+            "cohens_dz": -0.671
+          },
+          "compositional_cosine": {
+            "n": 10,
+            "mean_a": 0.8882,
+            "mean_b": 0.8641,
+            "delta": -0.0241,
+            "wins_b": 0,
+            "paired_t_p": 0.000356253,
+            "wilcoxon_p": 0.00195312,
+            "cohens_dz": -1.755
+          },
+          "wall_time_s": {
+            "n": 10,
+            "mean_a": 77.5862,
+            "mean_b": 77.863,
+            "delta": 0.2768,
+            "wins_b": 4,
+            "paired_t_p": 0.93613,
+            "wilcoxon_p": 1.0,
+            "cohens_dz": 0.026
+          }
+        },
+        "C3_to_C4_pure_precision": {
+          "prompt_tokens_o200k": {
+            "n": 10,
+            "mean_a": 471.7,
+            "mean_b": 473.7,
+            "delta": 2.0,
+            "wins_b": 6,
+            "paired_t_p": 0.336982,
+            "wilcoxon_p": 0.347656,
+            "cohens_dz": 0.321
+          },
+          "palette_corr": {
+            "n": 10,
+            "mean_a": 0.5036,
+            "mean_b": 0.751,
+            "delta": 0.2474,
+            "wins_b": 8,
+            "paired_t_p": 0.128967,
+            "wilcoxon_p": 0.105469,
+            "cohens_dz": 0.529
+          },
+          "palette_emd": {
+            "n": 10,
+            "mean_a": 0.1083,
+            "mean_b": 0.065,
+            "delta": -0.0432,
+            "wins_b": 2,
+            "paired_t_p": 0.207208,
+            "wilcoxon_p": 0.0273438,
+            "cohens_dz": -0.43
+          },
+          "lab_mean_de": {
+            "n": 10,
+            "mean_a": 12.737,
+            "mean_b": 6.375,
+            "delta": -6.362,
+            "wins_b": 1,
+            "paired_t_p": 0.100847,
+            "wilcoxon_p": 0.00585938,
+            "cohens_dz": -0.578
+          },
+          "ssim": {
+            "n": 10,
+            "mean_a": 0.277,
+            "mean_b": 0.2942,
+            "delta": 0.0171,
+            "wins_b": 9,
+            "paired_t_p": 0.0095321,
+            "wilcoxon_p": 0.0195312,
+            "cohens_dz": 1.037
+          },
+          "compositional_cosine": {
+            "n": 10,
+            "mean_a": 0.8641,
+            "mean_b": 0.8849,
+            "delta": 0.0208,
+            "wins_b": 10,
+            "paired_t_p": 0.00128468,
+            "wilcoxon_p": 0.00195312,
+            "cohens_dz": 1.456
+          },
+          "wall_time_s": {
+            "n": 10,
+            "mean_a": 77.863,
+            "mean_b": 76.4419,
+            "delta": -1.4211,
+            "wins_b": 3,
+            "paired_t_p": 0.708805,
+            "wilcoxon_p": 0.695312,
+            "cohens_dz": -0.122
+          }
+        },
+        "C1_to_C4_total": {
+          "prompt_tokens_o200k": {
+            "n": 10,
+            "mean_a": 439.8,
+            "mean_b": 473.7,
+            "delta": 33.9,
+            "wins_b": 10,
+            "paired_t_p": 3.10923e-09,
+            "wilcoxon_p": 0.00195312,
+            "cohens_dz": 7.14
+          },
+          "palette_corr": {
+            "n": 10,
+            "mean_a": 0.4599,
+            "mean_b": 0.751,
+            "delta": 0.2912,
+            "wins_b": 9,
+            "paired_t_p": 0.0120409,
+            "wilcoxon_p": 0.00976562,
+            "cohens_dz": 0.991
+          },
+          "palette_emd": {
+            "n": 10,
+            "mean_a": 0.0988,
+            "mean_b": 0.065,
+            "delta": -0.0338,
+            "wins_b": 2,
+            "paired_t_p": 0.0246316,
+            "wilcoxon_p": 0.0195312,
+            "cohens_dz": -0.852
+          },
+          "lab_mean_de": {
+            "n": 10,
+            "mean_a": 10.487,
+            "mean_b": 6.375,
+            "delta": -4.112,
+            "wins_b": 0,
+            "paired_t_p": 0.00564471,
+            "wilcoxon_p": 0.00195312,
+            "cohens_dz": -1.142
+          },
+          "ssim": {
+            "n": 10,
+            "mean_a": 0.2762,
+            "mean_b": 0.2942,
+            "delta": 0.0179,
+            "wins_b": 7,
+            "paired_t_p": 0.152255,
+            "wilcoxon_p": 0.130859,
+            "cohens_dz": 0.495
+          },
+          "compositional_cosine": {
+            "n": 10,
+            "mean_a": 0.8867,
+            "mean_b": 0.8849,
+            "delta": -0.0018,
+            "wins_b": 5,
+            "paired_t_p": 0.75957,
+            "wilcoxon_p": 0.845703,
+            "cohens_dz": -0.1
+          },
+          "wall_time_s": {
+            "n": 10,
+            "mean_a": 77.192,
+            "mean_b": 76.4419,
+            "delta": -0.7501,
+            "wins_b": 6,
+            "paired_t_p": 0.81123,
+            "wilcoxon_p": 1.0,
+            "cohens_dz": -0.078
+          }
+        }
+      },
+      "rate_distortion_P_color_per_100tok": {
+        "delta_tokens_C1_to_C4": 33.9,
+        "delta_palette_corr_per_100tok": 0.8587,
+        "delta_emd_reduction_per_100tok": 0.0997
+      }
+    },
+    "gpt-6.3-astra": {
+      "condition_means": {
+        "C1_qualitative": {
+          "prompt_tokens_o200k": 439.8,
+          "palette_corr": 0.6213,
+          "palette_emd": 0.0905,
+          "lab_mean_de": 9.849,
+          "ssim": 0.2536,
+          "compositional_cosine": 0.8875,
+          "wall_time_s": 110.4769
+        },
+        "C2_css_name": {
+          "prompt_tokens_o200k": 458.0,
+          "palette_corr": 0.6248,
+          "palette_emd": 0.0769,
+          "lab_mean_de": 9.221,
+          "ssim": 0.2626,
+          "compositional_cosine": 0.8925,
+          "wall_time_s": 113.3769
+        },
+        "C3_css_hex": {
+          "prompt_tokens_o200k": 471.7,
+          "palette_corr": 0.6754,
+          "palette_emd": 0.071,
+          "lab_mean_de": 8.763,
+          "ssim": 0.2499,
+          "compositional_cosine": 0.8757,
+          "wall_time_s": 112.375
+        },
+        "C4_sampled_hex": {
+          "prompt_tokens_o200k": 473.7,
+          "palette_corr": 0.6076,
+          "palette_emd": 0.0753,
+          "lab_mean_de": 8.281,
+          "ssim": 0.2468,
+          "compositional_cosine": 0.8924,
+          "wall_time_s": 114.3796
+        }
+      },
+      "condition_se": {
+        "C1_qualitative": {
+          "prompt_tokens_o200k": 5.7827,
+          "palette_corr": 0.0513,
+          "palette_emd": 0.0134,
+          "lab_mean_de": 1.5952,
+          "ssim": 0.0462,
+          "compositional_cosine": 0.0215,
+          "wall_time_s": 3.8251
+        },
+        "C2_css_name": {
+          "prompt_tokens_o200k": 5.3541,
+          "palette_corr": 0.0517,
+          "palette_emd": 0.0079,
+          "lab_mean_de": 1.0301,
+          "ssim": 0.0452,
+          "compositional_cosine": 0.0225,
+          "wall_time_s": 3.5857
+        },
+        "C3_css_hex": {
+          "prompt_tokens_o200k": 5.733,
+          "palette_corr": 0.0624,
+          "palette_emd": 0.0117,
+          "lab_mean_de": 1.306,
+          "ssim": 0.0443,
+          "compositional_cosine": 0.0264,
+          "wall_time_s": 3.6114
+        },
+        "C4_sampled_hex": {
+          "prompt_tokens_o200k": 6.1229,
+          "palette_corr": 0.1004,
+          "palette_emd": 0.0146,
+          "lab_mean_de": 1.721,
+          "ssim": 0.0503,
+          "compositional_cosine": 0.0222,
+          "wall_time_s": 4.7758
+        }
+      },
+      "contrasts": {
+        "C1_to_C2_discrete_name": {
+          "prompt_tokens_o200k": {
+            "n": 10,
+            "mean_a": 439.8,
+            "mean_b": 458.0,
+            "delta": 18.2,
+            "wins_b": 10,
+            "paired_t_p": 3.44903e-07,
+            "wilcoxon_p": 0.00195312,
+            "cohens_dz": 4.168
+          },
+          "palette_corr": {
+            "n": 10,
+            "mean_a": 0.6213,
+            "mean_b": 0.6248,
+            "delta": 0.0035,
+            "wins_b": 5,
+            "paired_t_p": 0.941935,
+            "wilcoxon_p": 1.0,
+            "cohens_dz": 0.024
+          },
+          "palette_emd": {
+            "n": 10,
+            "mean_a": 0.0905,
+            "mean_b": 0.0769,
+            "delta": -0.0136,
+            "wins_b": 4,
+            "paired_t_p": 0.194264,
+            "wilcoxon_p": 0.193359,
+            "cohens_dz": -0.444
+          },
+          "lab_mean_de": {
+            "n": 10,
+            "mean_a": 9.849,
+            "mean_b": 9.221,
+            "delta": -0.628,
+            "wins_b": 4,
+            "paired_t_p": 0.631326,
+            "wilcoxon_p": 0.492188,
+            "cohens_dz": -0.157
+          },
+          "ssim": {
+            "n": 10,
+            "mean_a": 0.2536,
+            "mean_b": 0.2626,
+            "delta": 0.0091,
+            "wins_b": 7,
+            "paired_t_p": 0.136989,
+            "wilcoxon_p": 0.232422,
+            "cohens_dz": 0.516
+          },
+          "compositional_cosine": {
+            "n": 10,
+            "mean_a": 0.8875,
+            "mean_b": 0.8925,
+            "delta": 0.005,
+            "wins_b": 6,
+            "paired_t_p": 0.358663,
+            "wilcoxon_p": 0.556641,
+            "cohens_dz": 0.306
+          },
+          "wall_time_s": {
+            "n": 10,
+            "mean_a": 110.4769,
+            "mean_b": 113.3769,
+            "delta": 2.9,
+            "wins_b": 7,
+            "paired_t_p": 0.104439,
+            "wilcoxon_p": 0.130859,
+            "cohens_dz": 0.571
+          }
+        },
+        "C2_to_C3_pure_syntax": {
+          "prompt_tokens_o200k": {
+            "n": 10,
+            "mean_a": 458.0,
+            "mean_b": 471.7,
+            "delta": 13.7,
+            "wins_b": 10,
+            "paired_t_p": 2.73102e-07,
+            "wilcoxon_p": 0.00195312,
+            "cohens_dz": 4.283
+          },
+          "palette_corr": {
+            "n": 10,
+            "mean_a": 0.6248,
+            "mean_b": 0.6754,
+            "delta": 0.0506,
+            "wins_b": 7,
+            "paired_t_p": 0.144589,
+            "wilcoxon_p": 0.193359,
+            "cohens_dz": 0.505
+          },
+          "palette_emd": {
+            "n": 10,
+            "mean_a": 0.0769,
+            "mean_b": 0.071,
+            "delta": -0.0059,
+            "wins_b": 5,
+            "paired_t_p": 0.415121,
+            "wilcoxon_p": 0.431641,
+            "cohens_dz": -0.27
+          },
+          "lab_mean_de": {
+            "n": 10,
+            "mean_a": 9.221,
+            "mean_b": 8.763,
+            "delta": -0.458,
+            "wins_b": 4,
+            "paired_t_p": 0.593001,
+            "wilcoxon_p": 0.431641,
+            "cohens_dz": -0.175
+          },
+          "ssim": {
+            "n": 10,
+            "mean_a": 0.2626,
+            "mean_b": 0.2499,
+            "delta": -0.0127,
+            "wins_b": 2,
+            "paired_t_p": 0.0239715,
+            "wilcoxon_p": 0.0644531,
+            "cohens_dz": -0.857
+          },
+          "compositional_cosine": {
+            "n": 10,
+            "mean_a": 0.8925,
+            "mean_b": 0.8757,
+            "delta": -0.0168,
+            "wins_b": 2,
+            "paired_t_p": 0.0565054,
+            "wilcoxon_p": 0.0390625,
+            "cohens_dz": -0.692
+          },
+          "wall_time_s": {
+            "n": 10,
+            "mean_a": 113.3769,
+            "mean_b": 112.375,
+            "delta": -1.0019,
+            "wins_b": 5,
+            "paired_t_p": 0.626255,
+            "wilcoxon_p": 0.921875,
+            "cohens_dz": -0.159
+          }
+        },
+        "C3_to_C4_pure_precision": {
+          "prompt_tokens_o200k": {
+            "n": 10,
+            "mean_a": 471.7,
+            "mean_b": 473.7,
+            "delta": 2.0,
+            "wins_b": 6,
+            "paired_t_p": 0.336982,
+            "wilcoxon_p": 0.347656,
+            "cohens_dz": 0.321
+          },
+          "palette_corr": {
+            "n": 10,
+            "mean_a": 0.6754,
+            "mean_b": 0.6076,
+            "delta": -0.0678,
+            "wins_b": 6,
+            "paired_t_p": 0.598309,
+            "wilcoxon_p": 1.0,
+            "cohens_dz": -0.173
+          },
+          "palette_emd": {
+            "n": 10,
+            "mean_a": 0.071,
+            "mean_b": 0.0753,
+            "delta": 0.0043,
+            "wins_b": 5,
+            "paired_t_p": 0.808847,
+            "wilcoxon_p": 0.845703,
+            "cohens_dz": 0.079
+          },
+          "lab_mean_de": {
+            "n": 10,
+            "mean_a": 8.763,
+            "mean_b": 8.281,
+            "delta": -0.482,
+            "wins_b": 5,
+            "paired_t_p": 0.801845,
+            "wilcoxon_p": 0.921875,
+            "cohens_dz": -0.082
+          },
+          "ssim": {
+            "n": 10,
+            "mean_a": 0.2499,
+            "mean_b": 0.2468,
+            "delta": -0.0031,
+            "wins_b": 6,
+            "paired_t_p": 0.845743,
+            "wilcoxon_p": 0.556641,
+            "cohens_dz": -0.063
+          },
+          "compositional_cosine": {
+            "n": 10,
+            "mean_a": 0.8757,
+            "mean_b": 0.8924,
+            "delta": 0.0167,
+            "wins_b": 6,
+            "paired_t_p": 0.0451639,
+            "wilcoxon_p": 0.130859,
+            "cohens_dz": 0.735
+          },
+          "wall_time_s": {
+            "n": 10,
+            "mean_a": 112.375,
+            "mean_b": 114.3796,
+            "delta": 2.0046,
+            "wins_b": 7,
+            "paired_t_p": 0.449043,
+            "wilcoxon_p": 0.375,
+            "cohens_dz": 0.25
+          }
+        },
+        "C1_to_C4_total": {
+          "prompt_tokens_o200k": {
+            "n": 10,
+            "mean_a": 439.8,
+            "mean_b": 473.7,
+            "delta": 33.9,
+            "wins_b": 10,
+            "paired_t_p": 3.10923e-09,
+            "wilcoxon_p": 0.00195312,
+            "cohens_dz": 7.14
+          },
+          "palette_corr": {
+            "n": 10,
+            "mean_a": 0.6213,
+            "mean_b": 0.6076,
+            "delta": -0.0137,
+            "wins_b": 6,
+            "paired_t_p": 0.913666,
+            "wilcoxon_p": 0.695312,
+            "cohens_dz": -0.035
+          },
+          "palette_emd": {
+            "n": 10,
+            "mean_a": 0.0905,
+            "mean_b": 0.0753,
+            "delta": -0.0152,
+            "wins_b": 3,
+            "paired_t_p": 0.42832,
+            "wilcoxon_p": 0.431641,
+            "cohens_dz": -0.262
+          },
+          "lab_mean_de": {
+            "n": 10,
+            "mean_a": 9.849,
+            "mean_b": 8.281,
+            "delta": -1.568,
+            "wins_b": 4,
+            "paired_t_p": 0.474444,
+            "wilcoxon_p": 0.431641,
+            "cohens_dz": -0.236
+          },
+          "ssim": {
+            "n": 10,
+            "mean_a": 0.2536,
+            "mean_b": 0.2468,
+            "delta": -0.0068,
+            "wins_b": 5,
+            "paired_t_p": 0.633867,
+            "wilcoxon_p": 0.921875,
+            "cohens_dz": -0.156
+          },
+          "compositional_cosine": {
+            "n": 10,
+            "mean_a": 0.8875,
+            "mean_b": 0.8924,
+            "delta": 0.0049,
+            "wins_b": 6,
+            "paired_t_p": 0.310705,
+            "wilcoxon_p": 0.431641,
+            "cohens_dz": 0.34
+          },
+          "wall_time_s": {
+            "n": 10,
+            "mean_a": 110.4769,
+            "mean_b": 114.3796,
+            "delta": 3.9027,
+            "wins_b": 7,
+            "paired_t_p": 0.256807,
+            "wilcoxon_p": 0.275391,
+            "cohens_dz": 0.383
+          }
+        }
+      },
+      "rate_distortion_P_color_per_100tok": {
+        "delta_tokens_C1_to_C4": 33.9,
+        "delta_palette_corr_per_100tok": -0.0404,
+        "delta_emd_reduction_per_100tok": 0.0448
+      }
+    }
+  },
+  "pooled": {
+    "contrasts": {
+      "C1_to_C2_discrete_name": {
+        "prompt_tokens_o200k": {
+          "n": 20,
+          "mean_a": 439.8,
+          "mean_b": 458.0,
+          "delta": 18.2,
+          "wins_b": 20,
+          "paired_t_p": 6.99722e-14,
+          "wilcoxon_p": 8.15203e-05,
+          "cohens_dz": 4.282
+        },
+        "palette_corr": {
+          "n": 20,
+          "mean_a": 0.5406,
+          "mean_b": 0.6258,
+          "delta": 0.0852,
+          "wins_b": 13,
+          "paired_t_p": 0.123398,
+          "wilcoxon_p": 0.142906,
+          "cohens_dz": 0.361
+        },
+        "palette_emd": {
+          "n": 20,
+          "mean_a": 0.0947,
+          "mean_b": 0.0753,
+          "delta": -0.0194,
+          "wins_b": 7,
+          "paired_t_p": 0.0229038,
+          "wilcoxon_p": 0.0295753,
+          "cohens_dz": -0.553
+        },
+        "lab_mean_de": {
+          "n": 20,
+          "mean_a": 10.168,
+          "mean_b": 8.9605,
+          "delta": -1.2075,
+          "wins_b": 8,
+          "paired_t_p": 0.212958,
+          "wilcoxon_p": 0.261099,
+          "cohens_dz": -0.288
+        },
+        "ssim": {
+          "n": 20,
+          "mean_a": 0.2649,
+          "mean_b": 0.2777,
+          "delta": 0.0128,
+          "wins_b": 14,
+          "paired_t_p": 0.0246539,
+          "wilcoxon_p": 0.0327682,
+          "cohens_dz": 0.546
+        },
+        "compositional_cosine": {
+          "n": 20,
+          "mean_a": 0.8871,
+          "mean_b": 0.8904,
+          "delta": 0.0033,
+          "wins_b": 11,
+          "paired_t_p": 0.517859,
+          "wilcoxon_p": 0.550257,
+          "cohens_dz": 0.147
+        },
+        "wall_time_s": {
+          "n": 20,
+          "mean_a": 93.8344,
+          "mean_b": 95.4816,
+          "delta": 1.6471,
+          "wins_b": 12,
+          "paired_t_p": 0.278202,
+          "wilcoxon_p": 0.388376,
+          "cohens_dz": 0.25
+        }
+      },
+      "C2_to_C3_pure_syntax": {
+        "prompt_tokens_o200k": {
+          "n": 20,
+          "mean_a": 458.0,
+          "mean_b": 471.7,
+          "delta": 13.7,
+          "wins_b": 20,
+          "paired_t_p": 4.27934e-14,
+          "wilcoxon_p": 8.53571e-05,
+          "cohens_dz": 4.4
+        },
+        "palette_corr": {
+          "n": 20,
+          "mean_a": 0.6258,
+          "mean_b": 0.5895,
+          "delta": -0.0363,
+          "wins_b": 9,
+          "paired_t_p": 0.652007,
+          "wilcoxon_p": 0.756166,
+          "cohens_dz": -0.102
+        },
+        "palette_emd": {
+          "n": 20,
+          "mean_a": 0.0753,
+          "mean_b": 0.0896,
+          "delta": 0.0144,
+          "wins_b": 11,
+          "paired_t_p": 0.43513,
+          "wilcoxon_p": 0.898317,
+          "cohens_dz": 0.178
+        },
+        "lab_mean_de": {
+          "n": 20,
+          "mean_a": 8.9605,
+          "mean_b": 10.75,
+          "delta": 1.7895,
+          "wins_b": 9,
+          "paired_t_p": 0.355492,
+          "wilcoxon_p": 1.0,
+          "cohens_dz": 0.212
+        },
+        "ssim": {
+          "n": 20,
+          "mean_a": 0.2777,
+          "mean_b": 0.2635,
+          "delta": -0.0142,
+          "wins_b": 4,
+          "paired_t_p": 0.0035694,
+          "wilcoxon_p": 0.00638962,
+          "cohens_dz": -0.743
+        },
+        "compositional_cosine": {
+          "n": 20,
+          "mean_a": 0.8904,
+          "mean_b": 0.8699,
+          "delta": -0.0205,
+          "wins_b": 2,
+          "paired_t_p": 0.000165583,
+          "wilcoxon_p": 0.000553213,
+          "cohens_dz": -1.045
+        },
+        "wall_time_s": {
+          "n": 20,
+          "mean_a": 95.4816,
+          "mean_b": 95.119,
+          "delta": -0.3625,
+          "wins_b": 9,
+          "paired_t_p": 0.851087,
+          "wilcoxon_p": 0.701181,
+          "cohens_dz": -0.043
+        }
+      },
+      "C3_to_C4_pure_precision": {
+        "prompt_tokens_o200k": {
+          "n": 20,
+          "mean_a": 471.7,
+          "mean_b": 473.7,
+          "delta": 2.0,
+          "wins_b": 12,
+          "paired_t_p": 0.156971,
+          "wilcoxon_p": 0.156119,
+          "cohens_dz": 0.33
+        },
+        "palette_corr": {
+          "n": 20,
+          "mean_a": 0.5895,
+          "mean_b": 0.6793,
+          "delta": 0.0898,
+          "wins_b": 14,
+          "paired_t_p": 0.383749,
+          "wilcoxon_p": 0.176853,
+          "cohens_dz": 0.199
+        },
+        "palette_emd": {
+          "n": 20,
+          "mean_a": 0.0896,
+          "mean_b": 0.0702,
+          "delta": -0.0195,
+          "wins_b": 7,
+          "paired_t_p": 0.30428,
+          "wilcoxon_p": 0.113987,
+          "cohens_dz": -0.236
+        },
+        "lab_mean_de": {
+          "n": 20,
+          "mean_a": 10.75,
+          "mean_b": 7.328,
+          "delta": -3.422,
+          "wins_b": 6,
+          "paired_t_p": 0.109279,
+          "wilcoxon_p": 0.0582581,
+          "cohens_dz": -0.376
+        },
+        "ssim": {
+          "n": 20,
+          "mean_a": 0.2635,
+          "mean_b": 0.2705,
+          "delta": 0.007,
+          "wins_b": 15,
+          "paired_t_p": 0.41073,
+          "wilcoxon_p": 0.0327682,
+          "cohens_dz": 0.188
+        },
+        "compositional_cosine": {
+          "n": 20,
+          "mean_a": 0.8699,
+          "mean_b": 0.8887,
+          "delta": 0.0187,
+          "wins_b": 16,
+          "paired_t_p": 0.000237897,
+          "wilcoxon_p": 0.000394821,
+          "cohens_dz": 1.009
+        },
+        "wall_time_s": {
+          "n": 20,
+          "mean_a": 95.119,
+          "mean_b": 95.4107,
+          "delta": 0.2917,
+          "wins_b": 10,
+          "paired_t_p": 0.896445,
+          "wilcoxon_p": 0.898317,
+          "cohens_dz": 0.029
+        }
+      },
+      "C1_to_C4_total": {
+        "prompt_tokens_o200k": {
+          "n": 20,
+          "mean_a": 439.8,
+          "mean_b": 473.7,
+          "delta": 33.9,
+          "wins_b": 20,
+          "paired_t_p": 3.41558e-18,
+          "wilcoxon_p": 8.43853e-05,
+          "cohens_dz": 7.335
+        },
+        "palette_corr": {
+          "n": 20,
+          "mean_a": 0.5406,
+          "mean_b": 0.6793,
+          "delta": 0.1387,
+          "wins_b": 15,
+          "paired_t_p": 0.110463,
+          "wilcoxon_p": 0.044054,
+          "cohens_dz": 0.374
+        },
+        "palette_emd": {
+          "n": 20,
+          "mean_a": 0.0947,
+          "mean_b": 0.0702,
+          "delta": -0.0245,
+          "wins_b": 5,
+          "paired_t_p": 0.0385909,
+          "wilcoxon_p": 0.0171814,
+          "cohens_dz": -0.497
+        },
+        "lab_mean_de": {
+          "n": 20,
+          "mean_a": 10.168,
+          "mean_b": 7.328,
+          "delta": -2.84,
+          "wins_b": 4,
+          "paired_t_p": 0.0285906,
+          "wilcoxon_p": 0.0171814,
+          "cohens_dz": -0.53
+        },
+        "ssim": {
+          "n": 20,
+          "mean_a": 0.2649,
+          "mean_b": 0.2705,
+          "delta": 0.0056,
+          "wins_b": 12,
+          "paired_t_p": 0.548769,
+          "wilcoxon_p": 0.294252,
+          "cohens_dz": 0.137
+        },
+        "compositional_cosine": {
+          "n": 20,
+          "mean_a": 0.8871,
+          "mean_b": 0.8887,
+          "delta": 0.0015,
+          "wins_b": 11,
+          "paired_t_p": 0.676975,
+          "wilcoxon_p": 0.313421,
+          "cohens_dz": 0.095
+        },
+        "wall_time_s": {
+          "n": 20,
+          "mean_a": 93.8344,
+          "mean_b": 95.4107,
+          "delta": 1.5763,
+          "wins_b": 13,
+          "paired_t_p": 0.487163,
+          "wilcoxon_p": 0.388376,
+          "cohens_dz": 0.158
+        }
+      }
+    }
+  }
+}
