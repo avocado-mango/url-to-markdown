@@ -1,0 +1,146 @@
+{
+  "gpt-6.3-astra": {
+    "n_pairs": 10,
+    "prompt_tokens_o200k": {
+      "n_pairs": 10,
+      "baseline_mean": 846.7,
+      "structured_mean": 504.3,
+      "delta": -342.4,
+      "paired_t_p": 5.61674e-07,
+      "wilcoxon_p": 0.00195312,
+      "cohens_dz": -3.938
+    },
+    "wall_time_s": {
+      "n_pairs": 10,
+      "baseline_mean": 109.5436,
+      "structured_mean": 105.5747,
+      "delta": -3.9689,
+      "paired_t_p": 0.110852,
+      "wilcoxon_p": 0.193359,
+      "cohens_dz": -0.559
+    },
+    "ssim": {
+      "n_pairs": 10,
+      "baseline_mean": 0.25,
+      "structured_mean": 0.2774,
+      "delta": 0.0274,
+      "paired_t_p": 0.00346506,
+      "wilcoxon_p": 0.00390625,
+      "cohens_dz": 1.242
+    },
+    "palette_corr": {
+      "n_pairs": 10,
+      "baseline_mean": 0.5676,
+      "structured_mean": 0.7575,
+      "delta": 0.1899,
+      "paired_t_p": 0.0499188,
+      "wilcoxon_p": 0.0488281,
+      "cohens_dz": 0.716
+    },
+    "compositional_cosine": {
+      "n_pairs": 10,
+      "baseline_mean": 0.8898,
+      "structured_mean": 0.883,
+      "delta": -0.0067,
+      "paired_t_p": 0.497792,
+      "wilcoxon_p": 0.865234,
+      "cohens_dz": -0.223
+    }
+  },
+  "gpt-6.2-sol": {
+    "n_pairs": 10,
+    "prompt_tokens_o200k": {
+      "n_pairs": 10,
+      "baseline_mean": 846.7,
+      "structured_mean": 504.3,
+      "delta": -342.4,
+      "paired_t_p": 5.61674e-07,
+      "wilcoxon_p": 0.00195312,
+      "cohens_dz": -3.938
+    },
+    "wall_time_s": {
+      "n_pairs": 10,
+      "baseline_mean": 85.7223,
+      "structured_mean": 74.6606,
+      "delta": -11.0617,
+      "paired_t_p": 0.00945098,
+      "wilcoxon_p": 0.00585938,
+      "cohens_dz": -1.039
+    },
+    "ssim": {
+      "n_pairs": 10,
+      "baseline_mean": 0.2827,
+      "structured_mean": 0.2969,
+      "delta": 0.0142,
+      "paired_t_p": 0.18092,
+      "wilcoxon_p": 0.275391,
+      "cohens_dz": 0.459
+    },
+    "palette_corr": {
+      "n_pairs": 10,
+      "baseline_mean": 0.5218,
+      "structured_mean": 0.7483,
+      "delta": 0.2265,
+      "paired_t_p": 0.04078,
+      "wilcoxon_p": 0.0371094,
+      "cohens_dz": 0.755
+    },
+    "compositional_cosine": {
+      "n_pairs": 10,
+      "baseline_mean": 0.8937,
+      "structured_mean": 0.8781,
+      "delta": -0.0156,
+      "paired_t_p": 0.262687,
+      "wilcoxon_p": 0.625,
+      "cohens_dz": -0.378
+    }
+  },
+  "gpt-image-2.6-sunburst": {
+    "n_pairs": 9,
+    "prompt_tokens_o200k": {
+      "n_pairs": 9,
+      "baseline_mean": 741.4444,
+      "structured_mean": 394.0,
+      "delta": -347.4444,
+      "paired_t_p": 3.31151e-06,
+      "wilcoxon_p": 0.00390625,
+      "cohens_dz": -3.778
+    },
+    "wall_time_s": {
+      "n_pairs": 9,
+      "baseline_mean": 24.3118,
+      "structured_mean": 27.6086,
+      "delta": 3.2968,
+      "paired_t_p": 0.0121994,
+      "wilcoxon_p": 0.0117188,
+      "cohens_dz": 1.074
+    },
+    "ssim": {
+      "n_pairs": 9,
+      "baseline_mean": 0.3194,
+      "structured_mean": 0.3179,
+      "delta": -0.0014,
+      "paired_t_p": 0.92,
+      "wilcoxon_p": 0.910156,
+      "cohens_dz": -0.035
+    },
+    "palette_corr": {
+      "n_pairs": 9,
+      "baseline_mean": 0.628,
+      "structured_mean": 0.6523,
+      "delta": 0.0243,
+      "paired_t_p": 0.495731,
+      "wilcoxon_p": 0.496094,
+      "cohens_dz": 0.238
+    },
+    "compositional_cosine": {
+      "n_pairs": 9,
+      "baseline_mean": 0.9334,
+      "structured_mean": 0.9388,
+      "delta": 0.0054,
+      "paired_t_p": 0.619082,
+      "wilcoxon_p": 0.820312,
+      "cohens_dz": 0.172
+    }
+  }
+}

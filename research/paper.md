@@ -348,6 +348,19 @@ This directly confirms the core design principle of `url-to-markdown`: **pairing
 
 ![Appendix Figure A4: Gemini Helium Hex-Token Causal Ablation](figures/figA4_study3_gemini_hex_ablation.png)
 
+### C.0b OpenAI 3-Model Painting Benchmark (`gpt-6.3-astra`, `gpt-6.2-sol`, `gpt-image-2.6-sunburst`)
+We evaluated the hex-enriched template (`paintings_template_v2_hex.md`) directly against unstructured Wikipedia prose across three OpenAI models (`research/data/study3_openai_stats.json`): two frontier coding/reasoning models rendering HTML/SVG (`gpt-6.3-astra`, `gpt-6.2-sol`; $n = 10$ pairs each) and OpenAI's raster image generator (`gpt-image-2.6-sunburst`; $n = 9$ complete pairs, as one Wikipedia prose prompt returned HTTP 400 while all 10 structured templates succeeded):
+
+| Model (Modality) | Pairs | Prompt Tok (Prose → Hex Tmpl) | Time (Prose → Hex Tmpl) | SSIM (Prose → Hex Tmpl) | Palette Corr. (Prose → Hex Tmpl) | Comp. Cosine (Prose → Hex Tmpl) |
+|---|---:|---:|---:|---:|---:|---:|
+| `gpt-6.3-astra` (HTML/SVG) | 10 | 847 → **504** ($-40.4\%$, $p=0.002$) | 109.5 → **105.6 s** | 0.250 → **0.277** (**$p=0.0039$**) | 0.568 → **0.758** (**$p=0.049$**) | 0.890 → 0.883 ($p=0.865$) |
+| `gpt-6.2-sol` (HTML/SVG) | 10 | 847 → **504** ($-40.4\%$, $p=0.002$) | 85.7 → **74.7 s** (**$p=0.0059$**) | 0.283 → **0.297** ($p=0.275$) | 0.522 → **0.748** (**$p=0.037$**) | 0.894 → 0.878 ($p=0.625$) |
+| `gpt-image-2.6-sunburst` (Raster) | 9 | 741 → **394** ($-46.9\%$, $p=0.004$) | 24.3 → 27.6 s ($p=0.012$) | 0.319 → 0.318 ($p=0.910$) | 0.628 → **0.652** ($p=0.496$) | 0.933 → **0.939** ($p=0.820$) |
+
+Across **both** OpenAI coding models, adding exact hex color tokens turned the earlier v1 palette drop into **statistically significant improvements** (`gpt-6.3-astra`: **+0.190 palette correlation** $p=0.049$ and **+11.0% SSIM** $p=0.0039$; `gpt-6.2-sol`: **+0.227 palette correlation** $p=0.037$ and **$-12.9\%$ faster latency** $p=0.0059$), while `gpt-image-2.6-sunburst` matched or slightly exceeded prose across SSIM (0.318 vs. 0.319), palette correlation (0.652 vs. 0.628), and compositional cosine (0.939 vs. 0.933) at **$-46.9\%$ fewer prompt tokens**.
+
+![Appendix Figure A5: OpenAI 3-Model Painting Benchmark](figures/figA5_study3_openai_paintings.png)
+
 | Painting | Painter | Condition | Prompt Tok (`o200k`) | Time (s) | SSIM | Palette Corr. | Comp. Cosine (32×32) |
 |---|---|---|---:|---:|---:|---:|---:|
 | Mona Lisa | Leonardo da Vinci | Unstructured Prose | 903 | 40.2 | 0.361 | 0.362 | 0.878 |
