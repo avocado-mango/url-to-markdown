@@ -11,3 +11,6 @@ scratch/
 captures/
 playwright-report/
 test-results/
+research/corpus/
+research/prompts/
+research/trials/

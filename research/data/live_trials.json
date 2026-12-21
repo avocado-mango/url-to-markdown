@@ -1,0 +1,1430 @@
+[
+  {
+    "model": "claude-opus-5-5",
+    "canonical_model": "claude-opus-5-5",
+    "provider": "Anthropic (Claude Code CLI)",
+    "page": "example-com",
+    "components": 6,
+    "condition": "baseline_raw",
+    "wall_time_s": 29.44,
+    "api_duration_ms": 25703,
+    "prompt_tokens_o200k": 11361,
+    "output_tokens_o200k": 895,
+    "total_tokens_o200k": 12256,
+    "prompt_tokens_cl100k": 11413,
+    "output_tokens_cl100k": 1024,
+    "total_tokens_cl100k": 12437,
+    "api_input_tokens": 2,
+    "api_cache_creation_tokens": 37231,
+    "api_cache_read_tokens": 0,
+    "api_output_tokens": 3029,
+    "api_thinking_tokens": 1699,
+    "api_cost_usd": 0.358436,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 0,
+      "components_passed": 18,
+      "components_total": 18,
+      "component_pass_rate_pct": 100.0,
+      "viewports": {
+        "1440": {
+          "passed": 6,
+          "failed": 0,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 0.63,
+          "pixel_similarity_pct": 99.37,
+          "diff_pixels": 8150
+        },
+        "768": {
+          "passed": 6,
+          "failed": 0,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 1.18,
+          "pixel_similarity_pct": 98.82,
+          "diff_pixels": 8150
+        },
+        "390": {
+          "passed": 6,
+          "failed": 0,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 1.88,
+          "pixel_similarity_pct": 98.12,
+          "diff_pixels": 6614
+        }
+      },
+      "mean_pixel_diff_pct": 1.23,
+      "mean_pixel_similarity_pct": 98.77
+    }
+  },
+  {
+    "model": "claude-opus-5-5",
+    "canonical_model": "claude-opus-5-5",
+    "provider": "Anthropic (Claude Code CLI)",
+    "page": "example-com",
+    "components": 6,
+    "condition": "structured_template",
+    "wall_time_s": 26.398,
+    "api_duration_ms": 23568,
+    "prompt_tokens_o200k": 1097,
+    "output_tokens_o200k": 824,
+    "total_tokens_o200k": 1921,
+    "prompt_tokens_cl100k": 1165,
+    "output_tokens_cl100k": 930,
+    "total_tokens_cl100k": 2095,
+    "api_input_tokens": 2,
+    "api_cache_creation_tokens": 4123,
+    "api_cache_read_tokens": 18551,
+    "api_output_tokens": 2645,
+    "api_thinking_tokens": 1428,
+    "api_cost_usd": 0.0896022,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 0,
+      "components_passed": 18,
+      "components_total": 18,
+      "component_pass_rate_pct": 100.0,
+      "viewports": {
+        "1440": {
+          "passed": 6,
+          "failed": 0,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 2.17,
+          "pixel_similarity_pct": 97.83,
+          "diff_pixels": 28138
+        },
+        "768": {
+          "passed": 6,
+          "failed": 0,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 4.07,
+          "pixel_similarity_pct": 95.93,
+          "diff_pixels": 28138
+        },
+        "390": {
+          "passed": 6,
+          "failed": 0,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 8.25,
+          "pixel_similarity_pct": 91.75,
+          "diff_pixels": 28950
+        }
+      },
+      "mean_pixel_diff_pct": 4.83,
+      "mean_pixel_similarity_pct": 95.17
+    }
+  },
+  {
+    "model": "claude-opus-5-5",
+    "canonical_model": "claude-opus-5-5",
+    "provider": "Anthropic (Claude Code CLI)",
+    "page": "milestone-control",
+    "components": 18,
+    "condition": "baseline_raw",
+    "wall_time_s": 44.593,
+    "api_duration_ms": 43315,
+    "prompt_tokens_o200k": 31994,
+    "output_tokens_o200k": 1459,
+    "total_tokens_o200k": 33453,
+    "prompt_tokens_cl100k": 31822,
+    "output_tokens_cl100k": 1455,
+    "total_tokens_cl100k": 33277,
+    "api_input_tokens": 2,
+    "api_cache_creation_tokens": 49834,
+    "api_cache_read_tokens": 0,
+    "api_output_tokens": 4861,
+    "api_thinking_tokens": 2829,
+    "api_cost_usd": 0.4959,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 1,
+      "components_passed": 48,
+      "components_total": 54,
+      "component_pass_rate_pct": 88.89,
+      "viewports": {
+        "1440": {
+          "passed": 16,
+          "failed": 2,
+          "total": 18,
+          "pass_rate_pct": 88.89,
+          "pixel_diff_pct": 12.23,
+          "pixel_similarity_pct": 87.77,
+          "diff_pixels": 158494
+        },
+        "768": {
+          "passed": 16,
+          "failed": 2,
+          "total": 18,
+          "pass_rate_pct": 88.89,
+          "pixel_diff_pct": 23.11,
+          "pixel_similarity_pct": 76.89,
+          "diff_pixels": 159719
+        },
+        "390": {
+          "passed": 16,
+          "failed": 2,
+          "total": 18,
+          "pass_rate_pct": 88.89,
+          "pixel_diff_pct": 20.46,
+          "pixel_similarity_pct": 79.54,
+          "diff_pixels": 71804
+        }
+      },
+      "mean_pixel_diff_pct": 18.6,
+      "mean_pixel_similarity_pct": 81.4
+    }
+  },
+  {
+    "model": "claude-opus-5-5",
+    "canonical_model": "claude-opus-5-5",
+    "provider": "Anthropic (Claude Code CLI)",
+    "page": "milestone-control",
+    "components": 18,
+    "condition": "structured_template",
+    "wall_time_s": 46.109,
+    "api_duration_ms": 43515,
+    "prompt_tokens_o200k": 1674,
+    "output_tokens_o200k": 1650,
+    "total_tokens_o200k": 3324,
+    "prompt_tokens_cl100k": 1672,
+    "output_tokens_cl100k": 1638,
+    "total_tokens_cl100k": 3310,
+    "api_input_tokens": 2,
+    "api_cache_creation_tokens": 4900,
+    "api_cache_read_tokens": 18551,
+    "api_output_tokens": 5131,
+    "api_thinking_tokens": 2854,
+    "api_cost_usd": 0.1455382,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 1,
+      "components_passed": 36,
+      "components_total": 54,
+      "component_pass_rate_pct": 66.67,
+      "viewports": {
+        "1440": {
+          "passed": 12,
+          "failed": 6,
+          "total": 18,
+          "pass_rate_pct": 66.67,
+          "pixel_diff_pct": 8.71,
+          "pixel_similarity_pct": 91.29,
+          "diff_pixels": 112825
+        },
+        "768": {
+          "passed": 12,
+          "failed": 6,
+          "total": 18,
+          "pass_rate_pct": 66.67,
+          "pixel_diff_pct": 16.61,
+          "pixel_similarity_pct": 83.39,
+          "diff_pixels": 114835
+        },
+        "390": {
+          "passed": 12,
+          "failed": 6,
+          "total": 18,
+          "pass_rate_pct": 66.67,
+          "pixel_diff_pct": 14.83,
+          "pixel_similarity_pct": 85.17,
+          "diff_pixels": 52047
+        }
+      },
+      "mean_pixel_diff_pct": 13.38,
+      "mean_pixel_similarity_pct": 86.62
+    }
+  },
+  {
+    "model": "claude-opus-5-5",
+    "canonical_model": "claude-opus-5-5",
+    "provider": "Anthropic (Claude Code CLI)",
+    "page": "python-docs",
+    "components": 27,
+    "condition": "baseline_raw",
+    "wall_time_s": 137.12,
+    "api_duration_ms": 135632,
+    "prompt_tokens_o200k": 52260,
+    "output_tokens_o200k": 4180,
+    "total_tokens_o200k": 56440,
+    "prompt_tokens_cl100k": 52283,
+    "output_tokens_cl100k": 4213,
+    "total_tokens_cl100k": 56496,
+    "api_input_tokens": 2,
+    "api_cache_creation_tokens": 77052,
+    "api_cache_read_tokens": 2999,
+    "api_output_tokens": 16023,
+    "api_thinking_tokens": 10380,
+    "api_cost_usd": 0.9374837999999999,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 0,
+      "components_passed": 81,
+      "components_total": 81,
+      "component_pass_rate_pct": 100.0,
+      "viewports": {
+        "1440": {
+          "passed": 27,
+          "failed": 0,
+          "total": 27,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 3.65,
+          "pixel_similarity_pct": 96.35,
+          "diff_pixels": 47315
+        },
+        "768": {
+          "passed": 27,
+          "failed": 0,
+          "total": 27,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 5.36,
+          "pixel_similarity_pct": 94.64,
+          "diff_pixels": 37056
+        },
+        "390": {
+          "passed": 27,
+          "failed": 0,
+          "total": 27,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 6.2,
+          "pixel_similarity_pct": 93.8,
+          "diff_pixels": 21771
+        }
+      },
+      "mean_pixel_diff_pct": 5.07,
+      "mean_pixel_similarity_pct": 94.93
+    }
+  },
+  {
+    "model": "claude-opus-5-5",
+    "canonical_model": "claude-opus-5-5",
+    "provider": "Anthropic (Claude Code CLI)",
+    "page": "python-docs",
+    "components": 27,
+    "condition": "structured_template",
+    "wall_time_s": 129.053,
+    "api_duration_ms": 125615,
+    "prompt_tokens_o200k": 3311,
+    "output_tokens_o200k": 3407,
+    "total_tokens_o200k": 6718,
+    "prompt_tokens_cl100k": 3322,
+    "output_tokens_cl100k": 3386,
+    "total_tokens_cl100k": 6708,
+    "api_input_tokens": 2,
+    "api_cache_creation_tokens": 6909,
+    "api_cache_read_tokens": 18551,
+    "api_output_tokens": 14100,
+    "api_thinking_tokens": 9192,
+    "api_cost_usd": 0.34099019999999997,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 1,
+      "components_passed": 53,
+      "components_total": 81,
+      "component_pass_rate_pct": 65.43,
+      "viewports": {
+        "1440": {
+          "passed": 27,
+          "failed": 0,
+          "total": 27,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 3.96,
+          "pixel_similarity_pct": 96.04,
+          "diff_pixels": 51318
+        },
+        "768": {
+          "passed": 13,
+          "failed": 14,
+          "total": 27,
+          "pass_rate_pct": 48.15,
+          "pixel_diff_pct": 6.28,
+          "pixel_similarity_pct": 93.72,
+          "diff_pixels": 43383
+        },
+        "390": {
+          "passed": 13,
+          "failed": 14,
+          "total": 27,
+          "pass_rate_pct": 48.15,
+          "pixel_diff_pct": 7.8,
+          "pixel_similarity_pct": 92.2,
+          "diff_pixels": 27393
+        }
+      },
+      "mean_pixel_diff_pct": 6.01,
+      "mean_pixel_similarity_pct": 93.99
+    }
+  },
+  {
+    "model": "claude-sonnet-5-5",
+    "canonical_model": "claude-sonnet-5-5",
+    "provider": "Anthropic (Claude Code CLI)",
+    "page": "example-com",
+    "components": 6,
+    "condition": "baseline_raw",
+    "wall_time_s": 12.35,
+    "api_duration_ms": 10959,
+    "prompt_tokens_o200k": 11361,
+    "output_tokens_o200k": 422,
+    "total_tokens_o200k": 11783,
+    "prompt_tokens_cl100k": 11413,
+    "output_tokens_cl100k": 539,
+    "total_tokens_cl100k": 11952,
+    "api_input_tokens": 2,
+    "api_cache_creation_tokens": 20502,
+    "api_cache_read_tokens": 0,
+    "api_output_tokens": 1520,
+    "api_thinking_tokens": 807,
+    "api_cost_usd": 0.09721199999999999,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 1,
+      "components_passed": 14,
+      "components_total": 18,
+      "component_pass_rate_pct": 77.78,
+      "viewports": {
+        "1440": {
+          "passed": 4,
+          "failed": 2,
+          "total": 6,
+          "pass_rate_pct": 66.67,
+          "pixel_diff_pct": 0.91,
+          "pixel_similarity_pct": 99.09,
+          "diff_pixels": 11832
+        },
+        "768": {
+          "passed": 4,
+          "failed": 2,
+          "total": 6,
+          "pass_rate_pct": 66.67,
+          "pixel_diff_pct": 1.71,
+          "pixel_similarity_pct": 98.29,
+          "diff_pixels": 11832
+        },
+        "390": {
+          "passed": 6,
+          "failed": 0,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 1.63,
+          "pixel_similarity_pct": 98.37,
+          "diff_pixels": 5708
+        }
+      },
+      "mean_pixel_diff_pct": 1.42,
+      "mean_pixel_similarity_pct": 98.58
+    }
+  },
+  {
+    "model": "claude-sonnet-5-5",
+    "canonical_model": "claude-sonnet-5-5",
+    "provider": "Anthropic (Claude Code CLI)",
+    "page": "example-com",
+    "components": 6,
+    "condition": "structured_template",
+    "wall_time_s": 13.819,
+    "api_duration_ms": 12405,
+    "prompt_tokens_o200k": 1097,
+    "output_tokens_o200k": 423,
+    "total_tokens_o200k": 1520,
+    "prompt_tokens_cl100k": 1165,
+    "output_tokens_cl100k": 526,
+    "total_tokens_cl100k": 1691,
+    "api_input_tokens": 2,
+    "api_cache_creation_tokens": 3022,
+    "api_cache_read_tokens": 2923,
+    "api_output_tokens": 1664,
+    "api_thinking_tokens": 949,
+    "api_cost_usd": 0.029024299999999996,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 1,
+      "components_passed": 0,
+      "components_total": 18,
+      "component_pass_rate_pct": 0.0,
+      "viewports": {
+        "1440": {
+          "passed": 0,
+          "failed": 6,
+          "total": 6,
+          "pass_rate_pct": 0.0,
+          "pixel_diff_pct": 2.45,
+          "pixel_similarity_pct": 97.55,
+          "diff_pixels": 31791
+        },
+        "768": {
+          "passed": 0,
+          "failed": 6,
+          "total": 6,
+          "pass_rate_pct": 0.0,
+          "pixel_diff_pct": 4.6,
+          "pixel_similarity_pct": 95.4,
+          "diff_pixels": 31791
+        },
+        "390": {
+          "passed": 0,
+          "failed": 6,
+          "total": 6,
+          "pass_rate_pct": 0.0,
+          "pixel_diff_pct": 9.07,
+          "pixel_similarity_pct": 90.93,
+          "diff_pixels": 31826
+        }
+      },
+      "mean_pixel_diff_pct": 5.37,
+      "mean_pixel_similarity_pct": 94.63
+    }
+  },
+  {
+    "model": "claude-sonnet-5-5",
+    "canonical_model": "claude-sonnet-5-5",
+    "provider": "Anthropic (Claude Code CLI)",
+    "page": "milestone-control",
+    "components": 18,
+    "condition": "baseline_raw",
+    "wall_time_s": 35.062,
+    "api_duration_ms": 33807,
+    "prompt_tokens_o200k": 31994,
+    "output_tokens_o200k": 1354,
+    "total_tokens_o200k": 33348,
+    "prompt_tokens_cl100k": 31822,
+    "output_tokens_cl100k": 1352,
+    "total_tokens_cl100k": 33174,
+    "api_input_tokens": 2,
+    "api_cache_creation_tokens": 46839,
+    "api_cache_read_tokens": 2923,
+    "api_output_tokens": 4488,
+    "api_thinking_tokens": 2666,
+    "api_cost_usd": 0.2325323,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 1,
+      "components_passed": 50,
+      "components_total": 54,
+      "component_pass_rate_pct": 92.59,
+      "viewports": {
+        "1440": {
+          "passed": 16,
+          "failed": 2,
+          "total": 18,
+          "pass_rate_pct": 88.89,
+          "pixel_diff_pct": 12.26,
+          "pixel_similarity_pct": 87.74,
+          "diff_pixels": 158831
+        },
+        "768": {
+          "passed": 17,
+          "failed": 1,
+          "total": 18,
+          "pass_rate_pct": 94.44,
+          "pixel_diff_pct": 23.13,
+          "pixel_similarity_pct": 76.87,
+          "diff_pixels": 159853
+        },
+        "390": {
+          "passed": 17,
+          "failed": 1,
+          "total": 18,
+          "pass_rate_pct": 94.44,
+          "pixel_diff_pct": 20.36,
+          "pixel_similarity_pct": 79.64,
+          "diff_pixels": 71457
+        }
+      },
+      "mean_pixel_diff_pct": 18.58,
+      "mean_pixel_similarity_pct": 81.42
+    }
+  },
+  {
+    "model": "claude-sonnet-5-5",
+    "canonical_model": "claude-sonnet-5-5",
+    "provider": "Anthropic (Claude Code CLI)",
+    "page": "milestone-control",
+    "components": 18,
+    "condition": "structured_template",
+    "wall_time_s": 35.902,
+    "api_duration_ms": 34597,
+    "prompt_tokens_o200k": 1674,
+    "output_tokens_o200k": 1176,
+    "total_tokens_o200k": 2850,
+    "prompt_tokens_cl100k": 1672,
+    "output_tokens_cl100k": 1141,
+    "total_tokens_cl100k": 2813,
+    "api_input_tokens": 2,
+    "api_cache_creation_tokens": 3799,
+    "api_cache_read_tokens": 2923,
+    "api_output_tokens": 4514,
+    "api_thinking_tokens": 2827,
+    "api_cost_usd": 0.0606323,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 1,
+      "components_passed": 35,
+      "components_total": 54,
+      "component_pass_rate_pct": 64.81,
+      "viewports": {
+        "1440": {
+          "passed": 7,
+          "failed": 11,
+          "total": 18,
+          "pass_rate_pct": 38.89,
+          "pixel_diff_pct": 9.31,
+          "pixel_similarity_pct": 90.69,
+          "diff_pixels": 120633
+        },
+        "768": {
+          "passed": 14,
+          "failed": 4,
+          "total": 18,
+          "pass_rate_pct": 77.78,
+          "pixel_diff_pct": 17.26,
+          "pixel_similarity_pct": 82.74,
+          "diff_pixels": 119277
+        },
+        "390": {
+          "passed": 14,
+          "failed": 4,
+          "total": 18,
+          "pass_rate_pct": 77.78,
+          "pixel_diff_pct": 14.77,
+          "pixel_similarity_pct": 85.23,
+          "diff_pixels": 51839
+        }
+      },
+      "mean_pixel_diff_pct": 13.78,
+      "mean_pixel_similarity_pct": 86.22
+    }
+  },
+  {
+    "model": "claude-sonnet-5-5",
+    "canonical_model": "claude-sonnet-5-5",
+    "provider": "Anthropic (Claude Code CLI)",
+    "page": "python-docs",
+    "components": 27,
+    "condition": "baseline_raw",
+    "wall_time_s": 82.574,
+    "api_duration_ms": 81172,
+    "prompt_tokens_o200k": 52260,
+    "output_tokens_o200k": 2114,
+    "total_tokens_o200k": 54374,
+    "prompt_tokens_cl100k": 52283,
+    "output_tokens_cl100k": 2098,
+    "total_tokens_cl100k": 54381,
+    "api_input_tokens": 2,
+    "api_cache_creation_tokens": 77056,
+    "api_cache_read_tokens": 2923,
+    "api_output_tokens": 10444,
+    "api_thinking_tokens": 7297,
+    "api_cost_usd": 0.4129603,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 1,
+      "components_passed": 63,
+      "components_total": 81,
+      "component_pass_rate_pct": 77.78,
+      "viewports": {
+        "1440": {
+          "passed": 25,
+          "failed": 2,
+          "total": 27,
+          "pass_rate_pct": 92.59,
+          "pixel_diff_pct": 2.77,
+          "pixel_similarity_pct": 97.23,
+          "diff_pixels": 35842
+        },
+        "768": {
+          "passed": 25,
+          "failed": 2,
+          "total": 27,
+          "pass_rate_pct": 92.59,
+          "pixel_diff_pct": 3.76,
+          "pixel_similarity_pct": 96.24,
+          "diff_pixels": 26006
+        },
+        "390": {
+          "passed": 13,
+          "failed": 14,
+          "total": 27,
+          "pass_rate_pct": 48.15,
+          "pixel_diff_pct": 5.53,
+          "pixel_similarity_pct": 94.47,
+          "diff_pixels": 19405
+        }
+      },
+      "mean_pixel_diff_pct": 4.02,
+      "mean_pixel_similarity_pct": 95.98
+    }
+  },
+  {
+    "model": "claude-sonnet-5-5",
+    "canonical_model": "claude-sonnet-5-5",
+    "provider": "Anthropic (Claude Code CLI)",
+    "page": "python-docs",
+    "components": 27,
+    "condition": "structured_template",
+    "wall_time_s": 70.239,
+    "api_duration_ms": 69015,
+    "prompt_tokens_o200k": 3311,
+    "output_tokens_o200k": 2227,
+    "total_tokens_o200k": 5538,
+    "prompt_tokens_cl100k": 3322,
+    "output_tokens_cl100k": 2207,
+    "total_tokens_cl100k": 5529,
+    "api_input_tokens": 2,
+    "api_cache_creation_tokens": 5808,
+    "api_cache_read_tokens": 2923,
+    "api_output_tokens": 9214,
+    "api_thinking_tokens": 6007,
+    "api_cost_usd": 0.1156683,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 1,
+      "components_passed": 31,
+      "components_total": 81,
+      "component_pass_rate_pct": 38.27,
+      "viewports": {
+        "1440": {
+          "passed": 6,
+          "failed": 21,
+          "total": 27,
+          "pass_rate_pct": 22.22,
+          "pixel_diff_pct": 5.84,
+          "pixel_similarity_pct": 94.16,
+          "diff_pixels": 75627
+        },
+        "768": {
+          "passed": 12,
+          "failed": 15,
+          "total": 27,
+          "pass_rate_pct": 44.44,
+          "pixel_diff_pct": 5.74,
+          "pixel_similarity_pct": 94.26,
+          "diff_pixels": 39697
+        },
+        "390": {
+          "passed": 13,
+          "failed": 14,
+          "total": 27,
+          "pass_rate_pct": 48.15,
+          "pixel_diff_pct": 7.04,
+          "pixel_similarity_pct": 92.96,
+          "diff_pixels": 24724
+        }
+      },
+      "mean_pixel_diff_pct": 6.21,
+      "mean_pixel_similarity_pct": 93.79
+    }
+  },
+  {
+    "model": "gemini-neon",
+    "canonical_model": "gemini-4-neon-medium",
+    "provider": "Google DeepMind (Antigravity Subagent)",
+    "page": "example-com",
+    "components": 6,
+    "condition": "baseline_raw",
+    "wall_time_s": 74.0,
+    "total_session_time_s": 79.0,
+    "agent_turns": 5,
+    "prompt_tokens_o200k": 11361,
+    "output_tokens_o200k": 672,
+    "total_tokens_o200k": 12033,
+    "prompt_tokens_cl100k": 11413,
+    "output_tokens_cl100k": 796,
+    "total_tokens_cl100k": 12209,
+    "api_input_tokens": 52185,
+    "api_cache_read_tokens": 140826,
+    "api_output_tokens": 10794,
+    "api_cost_usd": null,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 0,
+      "components_passed": 18,
+      "components_total": 18,
+      "component_pass_rate_pct": 100.0,
+      "viewports": {
+        "1440": {
+          "passed": 6,
+          "failed": 0,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 0.44,
+          "pixel_similarity_pct": 99.56,
+          "diff_pixels": 5722
+        },
+        "768": {
+          "passed": 6,
+          "failed": 0,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 0.83,
+          "pixel_similarity_pct": 99.17,
+          "diff_pixels": 5722
+        },
+        "390": {
+          "passed": 6,
+          "failed": 0,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 1.08,
+          "pixel_similarity_pct": 98.92,
+          "diff_pixels": 3779
+        }
+      },
+      "mean_pixel_diff_pct": 0.78,
+      "mean_pixel_similarity_pct": 99.22
+    }
+  },
+  {
+    "model": "gemini-neon",
+    "canonical_model": "gemini-4-neon-medium",
+    "provider": "Google DeepMind (Antigravity Subagent)",
+    "page": "example-com",
+    "components": 6,
+    "condition": "structured_template",
+    "wall_time_s": 84.0,
+    "total_session_time_s": 92.0,
+    "agent_turns": 4,
+    "prompt_tokens_o200k": 1097,
+    "output_tokens_o200k": 960,
+    "total_tokens_o200k": 2057,
+    "prompt_tokens_cl100k": 1165,
+    "output_tokens_cl100k": 1079,
+    "total_tokens_cl100k": 2244,
+    "api_input_tokens": 38251,
+    "api_cache_read_tokens": 77047,
+    "api_output_tokens": 13417,
+    "api_cost_usd": null,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 0,
+      "components_passed": 18,
+      "components_total": 18,
+      "component_pass_rate_pct": 100.0,
+      "viewports": {
+        "1440": {
+          "passed": 6,
+          "failed": 0,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 2.33,
+          "pixel_similarity_pct": 97.67,
+          "diff_pixels": 30179
+        },
+        "768": {
+          "passed": 6,
+          "failed": 0,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 4.37,
+          "pixel_similarity_pct": 95.63,
+          "diff_pixels": 30179
+        },
+        "390": {
+          "passed": 6,
+          "failed": 0,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 8.75,
+          "pixel_similarity_pct": 91.25,
+          "diff_pixels": 30727
+        }
+      },
+      "mean_pixel_diff_pct": 5.15,
+      "mean_pixel_similarity_pct": 94.85
+    }
+  },
+  {
+    "model": "gemini-neon",
+    "canonical_model": "gemini-4-neon-medium",
+    "provider": "Google DeepMind (Antigravity Subagent)",
+    "page": "milestone-control",
+    "components": 18,
+    "condition": "baseline_raw",
+    "wall_time_s": 108.0,
+    "total_session_time_s": 114.0,
+    "agent_turns": 5,
+    "prompt_tokens_o200k": 31994,
+    "output_tokens_o200k": 1939,
+    "total_tokens_o200k": 33933,
+    "prompt_tokens_cl100k": 31822,
+    "output_tokens_cl100k": 1942,
+    "total_tokens_cl100k": 33764,
+    "api_input_tokens": 95438,
+    "api_cache_read_tokens": 220905,
+    "api_output_tokens": 17381,
+    "api_cost_usd": null,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 1,
+      "components_passed": 47,
+      "components_total": 54,
+      "component_pass_rate_pct": 87.04,
+      "viewports": {
+        "1440": {
+          "passed": 16,
+          "failed": 2,
+          "total": 18,
+          "pass_rate_pct": 88.89,
+          "pixel_diff_pct": 9.51,
+          "pixel_similarity_pct": 90.49,
+          "diff_pixels": 123210
+        },
+        "768": {
+          "passed": 15,
+          "failed": 3,
+          "total": 18,
+          "pass_rate_pct": 83.33,
+          "pixel_diff_pct": 16.95,
+          "pixel_similarity_pct": 83.05,
+          "diff_pixels": 117141
+        },
+        "390": {
+          "passed": 16,
+          "failed": 2,
+          "total": 18,
+          "pass_rate_pct": 88.89,
+          "pixel_diff_pct": 16.2,
+          "pixel_similarity_pct": 83.8,
+          "diff_pixels": 56874
+        }
+      },
+      "mean_pixel_diff_pct": 14.22,
+      "mean_pixel_similarity_pct": 85.78
+    }
+  },
+  {
+    "model": "gemini-neon",
+    "canonical_model": "gemini-4-neon-medium",
+    "provider": "Google DeepMind (Antigravity Subagent)",
+    "page": "milestone-control",
+    "components": 18,
+    "condition": "structured_template",
+    "wall_time_s": 102.0,
+    "total_session_time_s": 107.0,
+    "agent_turns": 4,
+    "prompt_tokens_o200k": 1674,
+    "output_tokens_o200k": 1667,
+    "total_tokens_o200k": 3341,
+    "prompt_tokens_cl100k": 1672,
+    "output_tokens_cl100k": 1663,
+    "total_tokens_cl100k": 3335,
+    "api_input_tokens": 41854,
+    "api_cache_read_tokens": 81849,
+    "api_output_tokens": 16433,
+    "api_cost_usd": null,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 1,
+      "components_passed": 42,
+      "components_total": 54,
+      "component_pass_rate_pct": 77.78,
+      "viewports": {
+        "1440": {
+          "passed": 14,
+          "failed": 4,
+          "total": 18,
+          "pass_rate_pct": 77.78,
+          "pixel_diff_pct": 5.48,
+          "pixel_similarity_pct": 94.52,
+          "diff_pixels": 71008
+        },
+        "768": {
+          "passed": 14,
+          "failed": 4,
+          "total": 18,
+          "pass_rate_pct": 77.78,
+          "pixel_diff_pct": 10.7,
+          "pixel_similarity_pct": 89.3,
+          "diff_pixels": 73939
+        },
+        "390": {
+          "passed": 14,
+          "failed": 4,
+          "total": 18,
+          "pass_rate_pct": 77.78,
+          "pixel_diff_pct": 9.41,
+          "pixel_similarity_pct": 90.59,
+          "diff_pixels": 33040
+        }
+      },
+      "mean_pixel_diff_pct": 8.53,
+      "mean_pixel_similarity_pct": 91.47
+    }
+  },
+  {
+    "model": "gemini-neon",
+    "canonical_model": "gemini-4-neon-medium",
+    "provider": "Google DeepMind (Antigravity Subagent)",
+    "page": "python-docs",
+    "components": 27,
+    "condition": "baseline_raw",
+    "wall_time_s": 195.0,
+    "total_session_time_s": 202.0,
+    "agent_turns": 5,
+    "prompt_tokens_o200k": 52260,
+    "output_tokens_o200k": 8349,
+    "total_tokens_o200k": 60609,
+    "prompt_tokens_cl100k": 52283,
+    "output_tokens_cl100k": 8414,
+    "total_tokens_cl100k": 60697,
+    "api_input_tokens": 142305,
+    "api_cache_read_tokens": 300355,
+    "api_output_tokens": 33045,
+    "api_cost_usd": null,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 1,
+      "components_passed": 65,
+      "components_total": 81,
+      "component_pass_rate_pct": 80.25,
+      "viewports": {
+        "1440": {
+          "passed": 27,
+          "failed": 0,
+          "total": 27,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 3.78,
+          "pixel_similarity_pct": 96.22,
+          "diff_pixels": 49007
+        },
+        "768": {
+          "passed": 27,
+          "failed": 0,
+          "total": 27,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 5.39,
+          "pixel_similarity_pct": 94.61,
+          "diff_pixels": 37228
+        },
+        "390": {
+          "passed": 11,
+          "failed": 16,
+          "total": 27,
+          "pass_rate_pct": 40.74,
+          "pixel_diff_pct": 7.44,
+          "pixel_similarity_pct": 92.56,
+          "diff_pixels": 26102
+        }
+      },
+      "mean_pixel_diff_pct": 5.54,
+      "mean_pixel_similarity_pct": 94.46
+    }
+  },
+  {
+    "model": "gemini-neon",
+    "canonical_model": "gemini-4-neon-medium",
+    "provider": "Google DeepMind (Antigravity Subagent)",
+    "page": "python-docs",
+    "components": 27,
+    "condition": "structured_template",
+    "wall_time_s": 192.0,
+    "total_session_time_s": 198.0,
+    "agent_turns": 4,
+    "prompt_tokens_o200k": 3311,
+    "output_tokens_o200k": 8530,
+    "total_tokens_o200k": 11841,
+    "prompt_tokens_cl100k": 3322,
+    "output_tokens_cl100k": 8533,
+    "total_tokens_cl100k": 11855,
+    "api_input_tokens": 62369,
+    "api_cache_read_tokens": 104925,
+    "api_output_tokens": 34529,
+    "api_cost_usd": null,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 1,
+      "components_passed": 74,
+      "components_total": 81,
+      "component_pass_rate_pct": 91.36,
+      "viewports": {
+        "1440": {
+          "passed": 25,
+          "failed": 2,
+          "total": 27,
+          "pass_rate_pct": 92.59,
+          "pixel_diff_pct": 4.0,
+          "pixel_similarity_pct": 96.0,
+          "diff_pixels": 51874
+        },
+        "768": {
+          "passed": 25,
+          "failed": 2,
+          "total": 27,
+          "pass_rate_pct": 92.59,
+          "pixel_diff_pct": 5.31,
+          "pixel_similarity_pct": 94.69,
+          "diff_pixels": 36687
+        },
+        "390": {
+          "passed": 24,
+          "failed": 3,
+          "total": 27,
+          "pass_rate_pct": 88.89,
+          "pixel_diff_pct": 6.53,
+          "pixel_similarity_pct": 93.47,
+          "diff_pixels": 22919
+        }
+      },
+      "mean_pixel_diff_pct": 5.28,
+      "mean_pixel_similarity_pct": 94.72
+    }
+  },
+  {
+    "model": "gemini-helium",
+    "canonical_model": "gemini-helium-medium",
+    "provider": "Google DeepMind (Antigravity Subagent)",
+    "page": "example-com",
+    "components": 6,
+    "condition": "baseline_raw",
+    "wall_time_s": 23.0,
+    "total_session_time_s": 26.0,
+    "agent_turns": 5,
+    "prompt_tokens_o200k": 11361,
+    "output_tokens_o200k": 489,
+    "total_tokens_o200k": 11850,
+    "prompt_tokens_cl100k": 11413,
+    "output_tokens_cl100k": 611,
+    "total_tokens_cl100k": 12024,
+    "api_input_tokens": 46973,
+    "api_cache_read_tokens": 135636,
+    "api_output_tokens": 5594,
+    "api_cost_usd": null,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 0,
+      "components_passed": 18,
+      "components_total": 18,
+      "component_pass_rate_pct": 100.0,
+      "viewports": {
+        "1440": {
+          "passed": 6,
+          "failed": 0,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 0.47,
+          "pixel_similarity_pct": 99.53,
+          "diff_pixels": 6030
+        },
+        "768": {
+          "passed": 6,
+          "failed": 0,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 0.87,
+          "pixel_similarity_pct": 99.13,
+          "diff_pixels": 6030
+        },
+        "390": {
+          "passed": 6,
+          "failed": 0,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 1.07,
+          "pixel_similarity_pct": 98.93,
+          "diff_pixels": 3751
+        }
+      },
+      "mean_pixel_diff_pct": 0.8,
+      "mean_pixel_similarity_pct": 99.2
+    }
+  },
+  {
+    "model": "gemini-helium",
+    "canonical_model": "gemini-helium-medium",
+    "provider": "Google DeepMind (Antigravity Subagent)",
+    "page": "example-com",
+    "components": 6,
+    "condition": "structured_template",
+    "wall_time_s": 29.0,
+    "total_session_time_s": 32.0,
+    "agent_turns": 4,
+    "prompt_tokens_o200k": 1097,
+    "output_tokens_o200k": 525,
+    "total_tokens_o200k": 1622,
+    "prompt_tokens_cl100k": 1165,
+    "output_tokens_cl100k": 646,
+    "total_tokens_cl100k": 1811,
+    "api_input_tokens": 33024,
+    "api_cache_read_tokens": 71746,
+    "api_output_tokens": 8187,
+    "api_cost_usd": null,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 1,
+      "components_passed": 11,
+      "components_total": 18,
+      "component_pass_rate_pct": 61.11,
+      "viewports": {
+        "1440": {
+          "passed": 4,
+          "failed": 2,
+          "total": 6,
+          "pass_rate_pct": 66.67,
+          "pixel_diff_pct": 2.16,
+          "pixel_similarity_pct": 97.84,
+          "diff_pixels": 28056
+        },
+        "768": {
+          "passed": 4,
+          "failed": 2,
+          "total": 6,
+          "pass_rate_pct": 66.67,
+          "pixel_diff_pct": 4.06,
+          "pixel_similarity_pct": 95.94,
+          "diff_pixels": 28056
+        },
+        "390": {
+          "passed": 3,
+          "failed": 3,
+          "total": 6,
+          "pass_rate_pct": 50.0,
+          "pixel_diff_pct": 8.53,
+          "pixel_similarity_pct": 91.47,
+          "diff_pixels": 29947
+        }
+      },
+      "mean_pixel_diff_pct": 4.92,
+      "mean_pixel_similarity_pct": 95.08
+    }
+  },
+  {
+    "model": "gemini-helium",
+    "canonical_model": "gemini-helium-medium",
+    "provider": "Google DeepMind (Antigravity Subagent)",
+    "page": "milestone-control",
+    "components": 18,
+    "condition": "baseline_raw",
+    "wall_time_s": 34.0,
+    "total_session_time_s": 37.0,
+    "agent_turns": 5,
+    "prompt_tokens_o200k": 31994,
+    "output_tokens_o200k": 1697,
+    "total_tokens_o200k": 33691,
+    "prompt_tokens_cl100k": 31822,
+    "output_tokens_cl100k": 1697,
+    "total_tokens_cl100k": 33519,
+    "api_input_tokens": 86022,
+    "api_cache_read_tokens": 211536,
+    "api_output_tokens": 7955,
+    "api_cost_usd": null,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 1,
+      "components_passed": 43,
+      "components_total": 54,
+      "component_pass_rate_pct": 79.63,
+      "viewports": {
+        "1440": {
+          "passed": 14,
+          "failed": 4,
+          "total": 18,
+          "pass_rate_pct": 77.78,
+          "pixel_diff_pct": 12.25,
+          "pixel_similarity_pct": 87.75,
+          "diff_pixels": 158706
+        },
+        "768": {
+          "passed": 14,
+          "failed": 4,
+          "total": 18,
+          "pass_rate_pct": 77.78,
+          "pixel_diff_pct": 23.12,
+          "pixel_similarity_pct": 76.88,
+          "diff_pixels": 159831
+        },
+        "390": {
+          "passed": 15,
+          "failed": 3,
+          "total": 18,
+          "pass_rate_pct": 83.33,
+          "pixel_diff_pct": 20.38,
+          "pixel_similarity_pct": 79.62,
+          "diff_pixels": 71547
+        }
+      },
+      "mean_pixel_diff_pct": 18.58,
+      "mean_pixel_similarity_pct": 81.42
+    }
+  },
+  {
+    "model": "gemini-helium",
+    "canonical_model": "gemini-helium-medium",
+    "provider": "Google DeepMind (Antigravity Subagent)",
+    "page": "milestone-control",
+    "components": 18,
+    "condition": "structured_template",
+    "wall_time_s": 33.0,
+    "total_session_time_s": 36.0,
+    "agent_turns": 4,
+    "prompt_tokens_o200k": 1674,
+    "output_tokens_o200k": 1856,
+    "total_tokens_o200k": 3530,
+    "prompt_tokens_cl100k": 1672,
+    "output_tokens_cl100k": 1852,
+    "total_tokens_cl100k": 3524,
+    "api_input_tokens": 34726,
+    "api_cache_read_tokens": 74662,
+    "api_output_tokens": 9315,
+    "api_cost_usd": null,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 1,
+      "components_passed": 22,
+      "components_total": 54,
+      "component_pass_rate_pct": 40.74,
+      "viewports": {
+        "1440": {
+          "passed": 14,
+          "failed": 4,
+          "total": 18,
+          "pass_rate_pct": 77.78,
+          "pixel_diff_pct": 4.45,
+          "pixel_similarity_pct": 95.55,
+          "diff_pixels": 57664
+        },
+        "768": {
+          "passed": 4,
+          "failed": 14,
+          "total": 18,
+          "pass_rate_pct": 22.22,
+          "pixel_diff_pct": 9.47,
+          "pixel_similarity_pct": 90.53,
+          "diff_pixels": 65439
+        },
+        "390": {
+          "passed": 4,
+          "failed": 14,
+          "total": 18,
+          "pass_rate_pct": 22.22,
+          "pixel_diff_pct": 9.19,
+          "pixel_similarity_pct": 90.81,
+          "diff_pixels": 32266
+        }
+      },
+      "mean_pixel_diff_pct": 7.7,
+      "mean_pixel_similarity_pct": 92.3
+    }
+  },
+  {
+    "model": "gemini-helium",
+    "canonical_model": "gemini-helium-medium",
+    "provider": "Google DeepMind (Antigravity Subagent)",
+    "page": "python-docs",
+    "components": 27,
+    "condition": "baseline_raw",
+    "wall_time_s": 70.0,
+    "total_session_time_s": 73.0,
+    "agent_turns": 5,
+    "prompt_tokens_o200k": 52260,
+    "output_tokens_o200k": 9975,
+    "total_tokens_o200k": 62235,
+    "prompt_tokens_cl100k": 52283,
+    "output_tokens_cl100k": 9988,
+    "total_tokens_cl100k": 62271,
+    "api_input_tokens": 130977,
+    "api_cache_read_tokens": 288936,
+    "api_output_tokens": 21717,
+    "api_cost_usd": null,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 1,
+      "components_passed": 77,
+      "components_total": 81,
+      "component_pass_rate_pct": 95.06,
+      "viewports": {
+        "1440": {
+          "passed": 23,
+          "failed": 4,
+          "total": 27,
+          "pass_rate_pct": 85.19,
+          "pixel_diff_pct": 3.59,
+          "pixel_similarity_pct": 96.41,
+          "diff_pixels": 46557
+        },
+        "768": {
+          "passed": 27,
+          "failed": 0,
+          "total": 27,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 8.14,
+          "pixel_similarity_pct": 91.86,
+          "diff_pixels": 56265
+        },
+        "390": {
+          "passed": 27,
+          "failed": 0,
+          "total": 27,
+          "pass_rate_pct": 100.0,
+          "pixel_diff_pct": 8.52,
+          "pixel_similarity_pct": 91.48,
+          "diff_pixels": 29892
+        }
+      },
+      "mean_pixel_diff_pct": 6.75,
+      "mean_pixel_similarity_pct": 93.25
+    }
+  },
+  {
+    "model": "gemini-helium",
+    "canonical_model": "gemini-helium-medium",
+    "provider": "Google DeepMind (Antigravity Subagent)",
+    "page": "python-docs",
+    "components": 27,
+    "condition": "structured_template",
+    "wall_time_s": 48.0,
+    "total_session_time_s": 61.0,
+    "agent_turns": 5,
+    "prompt_tokens_o200k": 3311,
+    "output_tokens_o200k": 7925,
+    "total_tokens_o200k": 11236,
+    "prompt_tokens_cl100k": 3322,
+    "output_tokens_cl100k": 7940,
+    "total_tokens_cl100k": 11262,
+    "api_input_tokens": 45629,
+    "api_cache_read_tokens": 129148,
+    "api_output_tokens": 17702,
+    "api_cost_usd": null,
+    "evaluation": {
+      "layout_ok": true,
+      "compare_exit_code": 1,
+      "components_passed": 47,
+      "components_total": 81,
+      "component_pass_rate_pct": 58.02,
+      "viewports": {
+        "1440": {
+          "passed": 25,
+          "failed": 2,
+          "total": 27,
+          "pass_rate_pct": 92.59,
+          "pixel_diff_pct": 4.13,
+          "pixel_similarity_pct": 95.87,
+          "diff_pixels": 53535
+        },
+        "768": {
+          "passed": 11,
+          "failed": 16,
+          "total": 27,
+          "pass_rate_pct": 40.74,
+          "pixel_diff_pct": 6.52,
+          "pixel_similarity_pct": 93.48,
+          "diff_pixels": 45074
+        },
+        "390": {
+          "passed": 11,
+          "failed": 16,
+          "total": 27,
+          "pass_rate_pct": 40.74,
+          "pixel_diff_pct": 7.81,
+          "pixel_similarity_pct": 92.19,
+          "diff_pixels": 27422
+        }
+      },
+      "mean_pixel_diff_pct": 6.15,
+      "mean_pixel_similarity_pct": 93.85
+    }
+  }
+]

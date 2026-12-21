@@ -1,0 +1,202 @@
+[
+  {
+    "id": "example-com",
+    "target": "https://example.com/",
+    "category": "Minimal",
+    "components": 6,
+    "viewport_checks": 18,
+    "raw_html_bytes": 2358,
+    "o200k": {
+      "raw_html": 637,
+      "measurements_json": 10690,
+      "expanded_layout": 656,
+      "compact_layout": 258,
+      "structured_brief": 762
+    },
+    "cl100k": {
+      "raw_html": 755,
+      "measurements_json": 10636,
+      "expanded_layout": 656,
+      "compact_layout": 258,
+      "structured_brief": 829
+    },
+    "reduction_compact_vs_expanded_pct": 60.67,
+    "reduction_brief_vs_json_pct": 92.87,
+    "reduction_brief_vs_raw_html_pct": -19.62
+  },
+  {
+    "id": "sqlite-org",
+    "target": "https://sqlite.org/",
+    "category": "Technical Home",
+    "components": 12,
+    "viewport_checks": 36,
+    "raw_html_bytes": 10114,
+    "o200k": {
+      "raw_html": 3101,
+      "measurements_json": 21009,
+      "expanded_layout": 1183,
+      "compact_layout": 476,
+      "structured_brief": 1188
+    },
+    "cl100k": {
+      "raw_html": 3058,
+      "measurements_json": 20904,
+      "expanded_layout": 1186,
+      "compact_layout": 477,
+      "structured_brief": 1195
+    },
+    "reduction_compact_vs_expanded_pct": 59.76,
+    "reduction_brief_vs_json_pct": 94.35,
+    "reduction_brief_vs_raw_html_pct": 61.69
+  },
+  {
+    "id": "wikipedia-org",
+    "target": "https://www.wikipedia.org/",
+    "category": "Multilingual Portal",
+    "components": 14,
+    "viewport_checks": 42,
+    "raw_html_bytes": 123129,
+    "o200k": {
+      "raw_html": 38561,
+      "measurements_json": 25849,
+      "expanded_layout": 1475,
+      "compact_layout": 542,
+      "structured_brief": 1513
+    },
+    "cl100k": {
+      "raw_html": 39385,
+      "measurements_json": 25723,
+      "expanded_layout": 1475,
+      "compact_layout": 542,
+      "structured_brief": 1557
+    },
+    "reduction_compact_vs_expanded_pct": 63.25,
+    "reduction_brief_vs_json_pct": 94.15,
+    "reduction_brief_vs_raw_html_pct": 96.08
+  },
+  {
+    "id": "milestone-control",
+    "target": "tests/fixtures/milestone/index.html",
+    "category": "Control Fixture",
+    "components": 18,
+    "viewport_checks": 54,
+    "raw_html_bytes": 2930,
+    "o200k": {
+      "raw_html": 1021,
+      "measurements_json": 31618,
+      "expanded_layout": 1677,
+      "compact_layout": 633,
+      "structured_brief": 1295
+    },
+    "cl100k": {
+      "raw_html": 1001,
+      "measurements_json": 31447,
+      "expanded_layout": 1677,
+      "compact_layout": 633,
+      "structured_brief": 1293
+    },
+    "reduction_compact_vs_expanded_pct": 62.25,
+    "reduction_brief_vs_json_pct": 95.9,
+    "reduction_brief_vs_raw_html_pct": -26.84
+  },
+  {
+    "id": "python-docs",
+    "target": "https://docs.python.org/3/",
+    "category": "Documentation",
+    "components": 27,
+    "viewport_checks": 81,
+    "raw_html_bytes": 24387,
+    "o200k": {
+      "raw_html": 7226,
+      "measurements_json": 50048,
+      "expanded_layout": 2453,
+      "compact_layout": 927,
+      "structured_brief": 2106
+    },
+    "cl100k": {
+      "raw_html": 7332,
+      "measurements_json": 50048,
+      "expanded_layout": 2453,
+      "compact_layout": 927,
+      "structured_brief": 2116
+    },
+    "reduction_compact_vs_expanded_pct": 62.21,
+    "reduction_brief_vs_json_pct": 95.79,
+    "reduction_brief_vs_raw_html_pct": 70.86
+  },
+  {
+    "id": "go-dev",
+    "target": "https://go.dev/",
+    "category": "Developer Landing",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 62088,
+    "o200k": {
+      "raw_html": 14014,
+      "measurements_json": 59094,
+      "expanded_layout": 3198,
+      "compact_layout": 1185,
+      "structured_brief": 2642
+    },
+    "cl100k": {
+      "raw_html": 13994,
+      "measurements_json": 58716,
+      "expanded_layout": 3198,
+      "compact_layout": 1185,
+      "structured_brief": 2644
+    },
+    "reduction_compact_vs_expanded_pct": 62.95,
+    "reduction_brief_vs_json_pct": 95.53,
+    "reduction_brief_vs_raw_html_pct": 81.15
+  },
+  {
+    "id": "nodejs-org",
+    "target": "https://nodejs.org/en",
+    "category": "Multi-Section Landing",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 541083,
+    "o200k": {
+      "raw_html": 220062,
+      "measurements_json": 60822,
+      "expanded_layout": 3290,
+      "compact_layout": 1147,
+      "structured_brief": 2473
+    },
+    "cl100k": {
+      "raw_html": 220400,
+      "measurements_json": 60552,
+      "expanded_layout": 3290,
+      "compact_layout": 1147,
+      "structured_brief": 2469
+    },
+    "reduction_compact_vs_expanded_pct": 65.14,
+    "reduction_brief_vs_json_pct": 95.93,
+    "reduction_brief_vs_raw_html_pct": 98.88
+  },
+  {
+    "id": "hacker-news",
+    "target": "https://news.ycombinator.com/",
+    "category": "Dense News List",
+    "components": 35,
+    "viewport_checks": 105,
+    "raw_html_bytes": 32529,
+    "o200k": {
+      "raw_html": 10952,
+      "measurements_json": 61166,
+      "expanded_layout": 3451,
+      "compact_layout": 1283,
+      "structured_brief": 2667
+    },
+    "cl100k": {
+      "raw_html": 10941,
+      "measurements_json": 60848,
+      "expanded_layout": 3451,
+      "compact_layout": 1283,
+      "structured_brief": 2670
+    },
+    "reduction_compact_vs_expanded_pct": 62.82,
+    "reduction_brief_vs_json_pct": 95.64,
+    "reduction_brief_vs_raw_html_pct": 75.65
+  }
+]
