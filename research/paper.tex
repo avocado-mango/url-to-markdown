@@ -20,10 +20,11 @@
   urlcolor=blue!60!black
 }
 
-\title{\textbf{Structured Design Briefs as Lossy-Yet-Verifiable Intermediate Representations: An Empirical Study of Token Efficiency, Latency, and Fidelity Across Webpages and Fine Art}}
+\title{\textbf{Structured Design Briefs for Token-Efficient and Verifiable Webpage Reconstruction with Large Language Models}}
 
 \author{
   Alex (\texttt{@avocado-mango}) \\
+  Independent Researcher \\
   \texttt{https://github.com/avocado-mango/url-to-markdown}
 }
 
@@ -34,7 +35,7 @@
 \maketitle
 
 \begin{abstract}
-Coding agents reconstructing webpages typically rely on repeated 3-viewport screenshot loops or verbose raw HTML/computed-style JSON dumps, inflating token usage, latency, and API cost. We evaluate \texttt{url-to-markdown}, a skill modeled on the shared designer--engineer language of design systems, across three empirical studies. In Study~1 ($N=100$ live webpages: 50 SaaS + 50 Fortune~500), compact layout tables (\texttt{layout.md}) cut layout tokens by $61.3\%$ vs.\ expanded Markdown ($p=3.9\times 10^{-18}$) and $97.9\%$ vs.\ raw \texttt{measurements.json}, while structured briefs (\texttt{page.md}) cut tokens by $95.5\%$ vs.\ JSON and $96.3\%$ mean ($98.4\%$ median) vs.\ raw HTML ($p=4.0\times 10^{-18}$). In Study~2 (34 complete paired trials / 68 live runs across 11 pages and 4 frontier models: \texttt{claude-opus-5-5}, \texttt{claude-sonnet-5-5}, \texttt{gemini-neon-medium}, \texttt{gemini-helium-medium}), the structured template cuts payload tokens by $79.8\%$ ($p=1.2\times 10^{-10}$), wall-clock latency by $7.1\%$ ($p=0.011$; $-10.3\%$ on 32-component SaaS/Fortune~500 pages, $p=0.033$), Anthropic API cost by $63.1\%$ ($p=0.00049$), and Gemini agent input tokens by $57.3\%$ ($p=4.8\times 10^{-7}$), while achieving formal TOST visual equivalence within $\pm 5$\,pp ($p_{\text{TOST}}=0.0228$). In Study~3 (\texttt{paintings\_template.md} on 10 world-famous paintings), structured compositional metadata cuts prompt tokens by $48.8\%$ ($p=0.0020$) while preserving 32$\times$32 compositional cosine similarity ($0.832$ vs.\ $0.848$, $p=0.275$) and improving SSIM on a paired Nano Banana \emph{Mona Lisa} raster case study ($0.490$ vs.\ $0.450$).
+Coding agents reconstructing webpages typically rely on repeated 3-viewport screenshot loops or verbose raw HTML/computed-style JSON dumps, inflating token usage, latency, and API cost. We evaluate \texttt{url-to-markdown}, a structured intermediate representation modeled on the shared designer--engineer language of design systems: it compresses multi-viewport browser measurements into a reusable Markdown brief (\texttt{page.md}), a folded 3-viewport layout table (\texttt{layout.md}), and an automated diff harness (\texttt{compare.mjs}). Across $N=100$ live webpages (50 SaaS + 50 Fortune~500; Study~1), \texttt{layout.md} reduces layout tokens by $61.33\%$ vs.\ expanded Markdown ($p=3.9\times 10^{-18}$) and $97.89\%$ vs.\ raw \texttt{measurements.json}, while structured briefs (\texttt{page.md}) reduce tokens by $95.52\%$ vs.\ JSON and $96.33\%$ mean-of-pairs ($99.01\%$ ratio-of-means, $98.37\%$ median) vs.\ raw HTML ($p=4.0\times 10^{-18}$). Across 34 complete paired live trials (68 runs across 11 distinct pages and 4 frontier models; Study~2), the structured template cuts payload tokens by $79.84\%$ mean-of-pairs ($77.94\%$ ratio-of-means; page-clustered 95\% CI $[76.20\%, 83.34\%]$, MixedLM $p=5.1\times 10^{-89}$), Anthropic API cost by $63.07\%$ ($p=0.00049$), Gemini agent input tokens by $57.30\%$ ($p=4.8\times 10^{-7}$), and latency by $14.1$\,s (page-clustered 95\% CI $[-28.7, -3.6]$\,s, Wilcoxon $p=0.011$). Visual pixel similarity remains comparable ($75.83\%$ vs.\ $77.67\%$, MixedLM $p=0.274$, naive $\pm 5$\,pp TOST $p=0.0228$, page-clustered 95\% CI $[-7.07, +2.10]$\,pp), while single-shot strict $\le 2$\,px box accuracy declines from $92.43\%$ to $78.61\%$ (MixedLM $p=0.0023$), motivating automated \texttt{compare.mjs} verification and a 4-condition, 30-page follow-up benchmark.
 \end{abstract}
 
 \section{Introduction}
@@ -65,11 +66,11 @@ We captured 50 live SaaS landing pages and 50 live Fortune~500 company homepages
 \toprule
 Comparison & Tokenizer & Base Mean & Compact Mean & Mean $\Delta$ & 95\% CI & Median $\Delta$ & Wilcoxon $p$ & $d_z$ \\
 \midrule
-Compact vs.\ Expanded & \texttt{o200k\_base} & 3,081 & 1,188 & $-61.33\%$ & $[60.94, 61.70]$ & $-61.29\%$ & $3.90\times 10^{-18}$ & 8.407 \\
+Compact vs.\ Expanded & \texttt{o200k\_base} & 3,071 & 1,187 & $-61.33\%$ & $[60.94, 61.70]$ & $-61.29\%$ & $3.90\times 10^{-18}$ & 8.407 \\
 Compact vs.\ Expanded & \texttt{cl100k\_base} & 3,082 & 1,188 & $-61.33\%$ & $[60.94, 61.70]$ & $-61.29\%$ & $3.90\times 10^{-18}$ & 8.416 \\
-Compact vs.\ Raw JSON & \texttt{o200k\_base} & 56,563 & 1,188 & $-97.89\%$ & $[97.85, 97.93]$ & $-97.92\%$ & $3.90\times 10^{-18}$ & 9.639 \\
-Brief vs.\ Raw JSON & \texttt{o200k\_base} & 56,563 & 2,520 & $-95.52\%$ & $[95.41, 95.61]$ & $-95.60\%$ & $3.90\times 10^{-18}$ & 9.501 \\
-Brief vs.\ Raw HTML & \texttt{o200k\_base} & 269,759 & 2,520 & $-96.33\%$ & $[93.61, 97.90]$ & $-98.37\%$ & $4.02\times 10^{-18}$ & 0.646 \\
+Compact vs.\ Raw JSON & \texttt{o200k\_base} & 56,535 & 1,187 & $-97.89\%$ & $[97.85, 97.93]$ & $-97.92\%$ & $3.90\times 10^{-18}$ & 9.639 \\
+Brief vs.\ Raw JSON & \texttt{o200k\_base} & 56,535 & 2,513 & $-95.52\%$ & $[95.41, 95.61]$ & $-95.60\%$ & $3.90\times 10^{-18}$ & 9.501 \\
+Brief vs.\ Raw HTML & \texttt{o200k\_base} & 253,718 & 2,513 & $-96.33\%$ & $[93.61, 97.90]$ & $-98.37\%$ & $4.02\times 10^{-18}$ & 0.646 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -128,20 +129,8 @@ As shown in Table~\ref{tab:s2} and Figures~\ref{fig:s3}--\ref{fig:s4}, the struc
 \label{fig:s4}
 \end{figure}
 
-\section{Study 3: Fine-Art Generalization (\texttt{paintings\_template.md})}
-To test cross-domain generality, we authored \texttt{paintings\_template.md} with 8 compositional fields (\emph{painter, created in, orientation, materials, perspective, eye-level/ellipses, box \& table alignment, shared staging}) and evaluated 10 world-famous paintings against Wikimedia public-domain references (20 paired HTML/SVG runs on \texttt{claude-sonnet-5-5} rendered in Playwright, plus a paired Nano Banana raster case study on \emph{Mona Lisa} before image-generation quota limits).
-
-Prompt tokens fell by **$48.8\%$** ($844.7 \rightarrow 432.8$, Wilcoxon $p=0.00195$, $d_z=4.90$) and latency fell $8.4\%$ ($31.8 \rightarrow 29.1$\,s, $p=0.160$). Crucially, 32$\times$32 compositional cosine similarity was preserved ($0.832$ vs.\ $0.848$, $p=0.275$; higher on \emph{The Last Supper}, \emph{Las Meninas}, and \emph{The Milkmaid}), and the Nano Banana \emph{Mona Lisa} raster pair achieved **higher SSIM ($0.490$ vs.\ $0.450$)** at $-62.2\%$ fewer brief tokens (Figure~\ref{fig:s5}). Lower SVG palette correlation ($0.346$ vs.\ $0.536$, $p=0.014$) stemmed from naming pigments rather than hex values, underscoring that deterministic code renderers benefit from exact numeric color tokens.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig5_study3_paintings.png}
-\caption{Study 3 prompt tokens (A) and visual/compositional fidelity across 10 world-famous paintings (B).}
-\label{fig:s5}
-\end{figure}
-
-\section{Conclusion}
-Across 100 live enterprise webpages, 68 live multi-model reconstruction runs, and 10 world-famous paintings, structured Markdown templates grounded in domain design vocabularies cut tokens by $49\%$--$98\%$, reduce wall-clock latency ($p=0.011$) and API cost ($-63.1\%$), and preserve formal visual equivalence (TOST $\pm 5$\,pp, $p=0.0228$).
+\section{Page-Clustered Audit, Discussion, and Conclusion}
+Because multiple models evaluated the same 11 distinct webpages, we audited Study~2 with page-clustered bootstrap 95\% CIs (10,000 resamples over pages) and linear mixed-effects models (\texttt{outcome $\sim$ condition + (1|page)}). Token savings remain overwhelming (mean-of-pairs $-79.84\%$, ratio-of-means $-77.94\%$, page-clustered CI $[-83.34\%, -76.20\%]$, MixedLM $p=5.1\times 10^{-89}$), and latency remains lower (page-clustered CI $[-28.72, -3.63]$\,s; MixedLM $p=0.366$). However, pixel similarity exhibits high page-level clustering ($\text{ICC}=0.936$), widening its page-clustered 95\% CI to $[-7.07, +2.10]$\,pp (MixedLM $p=0.274$), while single-shot strict $\le 2$\,px box accuracy declines significantly ($-13.82$\,pp, MixedLM $p=0.0023$). These findings motivate expanding Study~2 via our prepared 4-condition $\times$ 30-page harness (\texttt{screenshot\_only}, \texttt{raw\_json}, \texttt{structured\_markdown}, \texttt{structured\_verified}) to test screenshot baselines and iterative \texttt{compare.mjs} repair at higher effective sample size. An exploratory fine-art template probe (\texttt{paintings\_template.md}) is archived in the Appendix.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

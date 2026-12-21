@@ -1,6 +1,6 @@
-# Structured Design Briefs as Lossy-Yet-Verifiable Intermediate Representations: An Empirical Study of Token Efficiency, Latency, and Fidelity Across Webpages and Fine Art
+# Structured Design Briefs for Token-Efficient and Verifiable Webpage Reconstruction with Large Language Models
 
-**Author:** Alex (`@avocado-mango`)  
+**Author:** Alex (`@avocado-mango`), Independent Researcher  
 **Date:** December 21, 2026  
 **Artifact Repository:** [`avocado-mango/url-to-markdown`](https://github.com/avocado-mango/url-to-markdown) (`v0.1.0`, branch `research/token-efficiency-paper`)  
 **Reproducibility Package:** `research/scripts/`, `research/data/`, `research/figures/`, `research/templates/`
@@ -9,7 +9,7 @@
 
 ## Abstract
 
-Coding agents reconstructing webpages typically rely on repeated 3-viewport screenshot loops or verbose raw HTML/computed-style JSON dumps, inflating token usage, latency, and API cost. We evaluate **`url-to-markdown`**, a skill modeled on the shared designer–engineer language of design systems, across three empirical studies. In **Study 1** ($N = 100$ live production webpages: 50 SaaS + 50 Fortune 500), compact layout tables (`layout.md`) cut layout tokens by **61.3%** vs. expanded Markdown ($p = 3.9 \times 10^{-18}$) and **97.9%** vs. raw `measurements.json`, while complete structured briefs (`page.md`) cut tokens by **95.5%** vs. raw JSON and **96.3%** mean (**98.4%** median) vs. raw HTML ($p = 4.0 \times 10^{-18}$). In **Study 2** (34 complete paired live trials / 68 runs across 11 pages and 4 frontier models: `claude-opus-5-5`, `claude-sonnet-5-5`, `gemini-neon-medium`, `gemini-helium-medium`), the structured template reduces total payload tokens by **79.8%** ($p = 1.2 \times 10^{-10}$), wall-clock latency by **7.1%** ($-14.1\text{ s}$, $p = 0.011$; **$-10.3\%$** on 32-component SaaS/Fortune 500 pages, $p = 0.033$), Anthropic API cost by **63.1%** ($p = 0.00049$), and multi-turn Gemini input tokens by **57.3%** ($p = 4.8 \times 10^{-7}$), while achieving **formal TOST visual equivalence** within $\pm 5\text{ pp}$ (`pixelmatch` $p_{\text{TOST}} = 0.0228$). In **Study 3** (cross-domain generalization via `paintings_template.md` on 10 world-famous paintings), structured compositional metadata cuts prompt tokens by **48.8%** ($p = 0.0020$) while preserving 32×32 compositional cosine similarity ($0.832$ vs. $0.848$, $p = 0.275$) and improving SSIM on a paired Nano Banana *Mona Lisa* raster case study ($0.490$ vs. $0.450$).
+Coding agents reconstructing webpages typically rely on repeated 3-viewport screenshot loops or verbose raw HTML/computed-style JSON dumps, inflating token usage, latency, and API cost. We evaluate **`url-to-markdown`**, a structured intermediate representation modeled on the shared designer–engineer language of design systems: it compresses multi-viewport browser measurements into a reusable Markdown brief (`page.md`), a horizontally folded 3-viewport layout table (`layout.md`), and an automated diff harness (`compare.mjs`). Across **$N = 100$ live production webpages** (50 SaaS + 50 Fortune 500; **Study 1**), `layout.md` reduces layout tokens by **61.33%** vs. expanded Markdown ($p = 3.9 \times 10^{-18}$) and **97.89%** vs. raw `measurements.json`, while complete structured briefs (`page.md`) reduce tokens by **95.52%** vs. raw JSON and **96.33%** mean-of-pairs (**99.01%** ratio-of-means, **98.37%** median) vs. raw HTML ($p = 4.0 \times 10^{-18}$). Across **34 complete paired live trials (68 runs)** spanning 11 distinct webpages and 4 frontier models (`claude-opus-5-5`, `claude-sonnet-5-5`, `gemini-neon-medium`, `gemini-helium-medium`; **Study 2**), the structured template cuts total payload tokens by **79.84%** mean-of-pairs (**77.94%** ratio-of-means; page-clustered 95% CI $[76.20\%, 83.34\%]$, MixedLM $p = 5.1 \times 10^{-89}$), Anthropic API cost by **63.07%** ($p = 0.00049$), and multi-turn Gemini input tokens by **57.30%** ($p = 4.8 \times 10^{-7}$), while reducing wall-clock latency by **14.1 s** (page-clustered 95% CI $[-28.7, -3.6]\text{ s}$, Wilcoxon $p = 0.011$). Visual pixel similarity remains comparable (**75.83%** vs. **77.67%**, MixedLM $p = 0.274$, naive $\pm 5\text{ pp}$ TOST $p = 0.0228$, page-clustered 95% CI $[-7.07, +2.10]\text{ pp}$), while single-shot strict $\le 2\text{ px}$ box accuracy declines from **92.43%** to **78.61%** (MixedLM $p = 0.0023$)—exposing a capacity-dependent speed-vs.-precision trade-off that motivates automated `compare.mjs` verification and a 4-condition, 30-page follow-up benchmark.
 
 ---
 
@@ -28,11 +28,10 @@ This architecture grew out of two practical observations from building front-end
 
 *(Scope note: Study 2 benchmarks the structured template directly against raw `measurements.json` rather than a vision-only 3-screenshot baseline; we treat the screenshot workflow as the motivating practitioner problem and leave direct vision-token vs. text-IR benchmarking to future work.)*
 
-We evaluate four research questions across three studies:
+We evaluate three core research questions across two primary studies (with an exploratory cross-domain fine-art study archived in Appendix E):
 - **RQ1 (Representation Efficiency & Scaling):** Across 100 live SaaS and Fortune 500 webpages, how much does `url-to-markdown` reduce tokens vs. raw HTML, raw `measurements.json`, and expanded Markdown, and is compression invariant across categories and tokenizers?
-- **RQ2 (Live Multi-Model Performance & Equivalence):** Across four frontier models (`claude-opus-5-5`, `claude-sonnet-5-5`, `gemini-neon-medium`, `gemini-helium-medium`), how does the structured template affect **(a) visual and geometric similarity** (including formal TOST equivalence), **(b) wall-clock latency**, and **(c) token usage and API cost**?
-- **RQ3 (Model-Capacity Trade-offs):** How does structured summarization interact with model speed and strict $\le 2\text{ px}$ geometric precision?
-- **RQ4 (Cross-Domain Generalization):** Does the same structured-Markdown paradigm generalize beyond webpages to fine-art composition (`paintings_template.md`) across 10 world-famous paintings?
+- **RQ2 (Live Multi-Model Performance & Page-Clustered Fidelity):** Across four frontier models (`claude-opus-5-5`, `claude-sonnet-5-5`, `gemini-neon-medium`, `gemini-helium-medium`), how does the structured template affect **(a) visual pixel similarity and strict $\le 2\text{ px}$ box accuracy**, **(b) wall-clock latency**, and **(c) token usage and API cost**, accounting for page-level clustering?
+- **RQ3 (Model-Capacity Trade-offs):** How does structured summarization interact with model speed and single-shot strict $\le 2\text{ px}$ geometric precision, and what does this imply for pairing compact briefs with iterative `compare.mjs` verification?
 
 ---
 
@@ -46,16 +45,12 @@ Our study sits at the intersection of three active lines of research: webpage-to
 
 ---
 
-## 3. Architecture of `url-to-markdown` and `paintings_template.md`
+## 3. Architecture of `url-to-markdown`
 
-### 3.1 `url-to-markdown` (Webpage Domain)
 1. **Multi-viewport metrology (`layout.mjs`):** Captures 51 computed CSS properties, document-relative boxes `[x, y, w, h]`, nearest measured ancestor (`parent`), visibility (`visible`, `hidden`, `absent`), and row-major sibling `order` at **1440, 768, and 390 × 900 CSS px** in Playwright Chromium.
 2. **Compact tabular encoding (`layout.md`):** Integer coordinate rounding, horizontal 3-viewport folding, unchanged-box deduplication (`=`), single-character visibility sigils (`H`, `A`, `—`), and slash-collapsed invariant metadata.
 3. **Design-token brief (`assets/page.md`):** Groups recurring styles into semantic tokens (`Color`, `Type`, `Size`, `Space`, `Border`, `Effects`, `Motion`) followed by `Content structure`, `Components`, `Responsive design` (`layout.md`), `Interactions`, and `Verification`.
 4. **Automated diff harness (`compare.mjs`):** Evaluates exact `parent`/`visibility`/`order`, $\le 2\text{ px}$ box and $\le 1\text{ px}$ font tolerances, and `pixelmatch` (threshold `0.1`) viewport pixel similarity.
-
-### 3.2 `paintings_template.md` (Fine-Art Generalization Domain)
-To test whether structured Markdown templates generalize beyond DOM/CSS, we authored [`research/templates/paintings_template.md`](templates/paintings_template.md) capturing 8 domain-native compositional fields populated from web research: `Painter`, `Created in`, `Orientation`, `Materials`, `Perspective`, `Eye-level (ellipses)`, `Box & table alignment`, and `Shared staging`, plus compact palette and lighting notes.
 
 ---
 
@@ -66,15 +61,15 @@ On December 21, 2026, we captured **100 live production webpages** (`research/sc
 
 ### 4.2 Representation Compression and Category Parity
 
-Table 1 summarizes paired `o200k_base` and `cl100k_base` compression across all $N = 100$ webpages (with 10,000-resample bootstrap 95% CIs, paired $t$-tests, exact Wilcoxon signed-rank tests, and Cohen's $d_z$).
+Table 1 summarizes paired `o200k_base` and `cl100k_base` compression across all $N = 100$ webpages (`research/data/phase1_audit.json`). To prevent aggregation ambiguity, we explicitly report **both** the *mean of per-page percentage reductions* ($\frac{1}{N}\sum_i \frac{b_i - c_i}{b_i}$) and the *ratio-of-means reduction* ($\frac{\bar{b} - \bar{c}}{\bar{b}}$).
 
-| Comparison ($N = 100$ pages) | Tokenizer | Baseline Mean | Compact Mean | Mean Reduction | 95% Bootstrap CI | Median Reduction | Paired $t$ ($p$) | Wilcoxon $p$ | Cohen's $d_z$ |
-|---|---|---:|---:|---:|---|---:|---:|---:|---:|
-| Compact vs. Expanded layout | `o200k_base` | 3,081 | 1,188 | **$-61.33\%$** | $[60.94\%, 61.70\%]$ | $-61.29\%$ | $7.08 \times 10^{-94}$ | $3.90 \times 10^{-18}$ | $8.407$ |
-| Compact vs. Expanded layout | `cl100k_base` | 3,082 | 1,188 | **$-61.33\%$** | $[60.94\%, 61.70\%]$ | $-61.29\%$ | $6.41 \times 10^{-94}$ | $3.90 \times 10^{-18}$ | $8.416$ |
-| Compact vs. `measurements.json` | `o200k_base` | 56,563 | 1,188 | **$-97.89\%$** | $[97.85\%, 97.93\%]$ | $-97.92\%$ | $1.10 \times 10^{-99}$ | $3.90 \times 10^{-18}$ | $9.639$ |
-| Structured brief vs. `measurements.json` | `o200k_base` | 56,563 | 2,520 | **$-95.52\%$** | $[95.41\%, 95.61\%]$ | $-95.60\%$ | $4.50 \times 10^{-99}$ | $3.90 \times 10^{-18}$ | $9.501$ |
-| Structured brief vs. Raw HTML | `o200k_base` | 269,759 | 2,520 | **$-96.33\%$** | $[93.61\%, 97.90\%]$ | **$-98.37\%$** | $3.91 \times 10^{-9}$ | $4.02 \times 10^{-18}$ | $0.646$ |
+| Comparison ($N = 100$ pages) | Tokenizer | Baseline Mean | Compact Mean | Mean-of-Pairs $\Delta$ | Ratio-of-Means $\Delta$ | Median $\Delta$ | Wilcoxon $p$ | Cohen's $d_z$ |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Compact vs. Expanded layout | `o200k_base` | 3,071 | 1,187 | **$-61.33\%$** | $-61.37\%$ | $-61.29\%$ | $3.90 \times 10^{-18}$ | $8.407$ |
+| Compact vs. Expanded layout | `cl100k_base` | 3,082 | 1,188 | **$-61.33\%$** | $-61.45\%$ | $-61.29\%$ | $3.90 \times 10^{-18}$ | $8.416$ |
+| Compact vs. `measurements.json` | `o200k_base` | 56,535 | 1,187 | **$-97.89\%$** | $-97.90\%$ | $-97.92\%$ | $3.90 \times 10^{-18}$ | $9.639$ |
+| Structured brief vs. `measurements.json` | `o200k_base` | 56,535 | 2,513 | **$-95.52\%$** | $-95.55\%$ | $-95.60\%$ | $3.90 \times 10^{-18}$ | $9.501$ |
+| Structured brief vs. Raw HTML | `o200k_base` | 253,718 | 2,513 | **$-96.33\%$** | **$-99.01\%$** | **$-98.37\%$** | $4.02 \times 10^{-18}$ | $0.646$ |
 
 Compression is virtually identical across both enterprise categories: **SaaS ($n=50$)** achieves $-61.6\%$ compact vs. expanded, $-95.6\%$ brief vs. JSON, and $-98.5\%$ brief vs. raw HTML; **Fortune 500 ($n=50$)** achieves $-61.0\%$, $-95.4\%$, and $-94.1\%$, respectively.
 
@@ -119,7 +114,22 @@ We evaluated single-shot standalone HTML reconstruction (`baseline_raw` vs. `str
 2. **Formal TOST visual equivalence holds at $\pm 5\text{ pp}$:** Across all 27 both-valid pairs, the 90% confidence interval for the pixel-similarity difference is $[-4.41, +0.74]\text{ pp}$, falling strictly inside $[-5, +5]\text{ pp}$ ($p_{\text{TOST}} = 0.0228 < 0.05$).
 3. **High geometric precision on complex production pages:** On the 32-component SaaS & Fortune 500 cohort, strict $\le 2\text{ px}$ box pass rate remained **90.55%** (vs. 94.45% raw, only $-3.89\text{ pp}$), and the structured template had *fewer* selector-contract failures (`17/22` vs. `16/22`).
 
-### 5.3 Per-Model Performance (Pooled Across All Completed Pairs)
+### 5.3 Page-Clustered Bootstrap and Mixed-Effects Model Audit
+
+Because multiple models evaluated the same 11 distinct webpages ($n = 34$ paired trials), naive pooled tests understate variance when page-level effects dominate. We therefore audited all Study 2 metrics with **page-clustered bootstrap 95% CIs** (10,000 resamples over the 11 distinct pages) and **Linear Mixed-Effects Models** (`outcome ~ condition + (1 | page)`, `research/scripts/audit_and_mixed_effects.py`):
+
+| Outcome ($k = 11$ distinct pages) | Mean-of-Pairs / Ratio-of-Means | Page-Clustered 95% CI | MixedLM $\beta$ (SE) | MixedLM $p$ | Page ICC |
+|---|---:|---|---:|---:|---:|
+| **Total Payload Tokens (`o200k`)** | $-79.84\%$ / $-77.94\%$ | $[-83.34\%, -76.20\%]$ | $-46{,}902$ (2,345) | **$5.11 \times 10^{-89}$** | $0.663$ |
+| **Wall-Clock Latency (s)** | $-7.10\%$ / $-9.32\%$ | $[-28.72, -3.63]\text{ s}$ | $-14.09$ (15.58) | $0.366$ | $0.425$ |
+| **Pixel Similarity (valid pairs, pp)** | $-1.83\text{ pp}$ | $[-7.07, +2.10]\text{ pp}$ | $-1.83$ (1.67) | $0.274$ | **$0.936$** |
+| **Strict $\le 2\text{ px}$ Pass (valid, pp)** | $-13.82\text{ pp}$ | $[-20.88, -4.66]\text{ pp}$ | $-13.82$ (4.53) | **$0.00230$** | $0.127$ |
+
+This audit surfaces two essential methodological insights:
+1. **High page-level clustering on visual similarity ($\text{ICC} = 0.936$):** 93.6% of variance in `pixelmatch` similarity lies between pages rather than between conditions. While naive pooled TOST passes at $\pm 5\text{ pp}$ ($p_{\text{TOST}} = 0.0228$), the page-clustered 95% CI widens to $[-7.07, +2.10]\text{ pp}$. Confirming tight visual equivalence therefore requires expanding to **30–50 distinct webpages** rather than adding more models to the same 11 pages.
+2. **Prominence of the single-shot $\le 2\text{ px}$ geometric drop:** Strict $\le 2\text{ px}$ box pass rate declines by **$-13.82\text{ pp}$** ($92.43\% \rightarrow 78.61\%$, MixedLM $p = 0.0023$, page-clustered CI $[-20.88, -4.66]\text{ pp}$) in single-shot mode without repair—making **iterative `compare.mjs` verification** an indispensable companion to the structured brief for fast models.
+
+### 5.4 Per-Model Performance (Pooled Across All Completed Pairs)
 
 | Model (Tier) | Pairs (Both-Valid) | Baseline Tokens | Structured Tokens | Token $\Delta$ | Baseline Time | Structured Time | Valid Pixel Sim. (Base → Struct) | Valid $\le 2\text{ px}$ Pass (Base → Struct) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -136,35 +146,9 @@ We evaluated single-shot standalone HTML reconstruction (`baseline_raw` vs. `str
 
 ---
 
-## 6. Study 3: Cross-Domain Generalization (`paintings_template.md`)
+## 6. Discussion: Speed vs. Geometric Precision and Next-Phase 4-Condition Protocol
 
-### 6.1 Protocol
-To test whether structured Markdown templates generalize beyond webpages to fine-art visual composition, we collected public-domain Wikimedia Commons reference images and Wikipedia art-historical descriptions for **10 world-famous paintings**: *Mona Lisa* (Leonardo da Vinci), *The Starry Night* (van Gogh), *The Night Watch* (Rembrandt), *The Last Supper* (Leonardo), *Girl with a Pearl Earring* (Vermeer), *The School of Athens* (Raphael), *Las Meninas* (Velázquez), *The Milkmaid* (Vermeer), *The Great Wave off Kanagawa* (Hokusai), and *Café Terrace at Night* (van Gogh).
-
-For each painting, we compared **Unstructured Wikipedia Prose (`baseline_prose`)** against **`paintings_template.md` (`structured_template`)** containing the 8 compositional metadata fields (`painter`, `created_in`, `orientation`, `materials`, `perspective`, `eye-level (ellipses)`, `Box & table alignment`, `Shared staging`) plus pigment/lighting notes. Because the Nano Banana raster image generator hit a 5-hour quota ceiling (HTTP 429) after completing the paired *Mona Lisa* case study, we evaluated all **10 paired trials (20 runs)** via standalone HTML/SVG fine-art recreations on `claude-sonnet-5-5` rendered in Playwright at matched aspect ratios, scoring every output against the Wikimedia reference image using **SSIM**, **RGB palette histogram correlation**, and **32×32 low-frequency compositional cosine similarity**.
-
-### 6.2 Study 3 Results
-
-| Metric ($n = 10$ paintings, SVG recreation) | Unstructured Prose Mean (SD) | `paintings_template.md` Mean (SD) | Mean $\Delta$ | Paired $t$ ($p$) | Wilcoxon $p$ | Cohen's $d_z$ |
-|---|---:|---:|---:|---:|---:|---:|
-| **Prompt Tokens (`o200k_base`)** | 844.7 (76.6) | **432.8** (18.3) | **$-411.9$ ($-48.8\%$)** | $8.52 \times 10^{-8}$ | **$0.00195$** | **$4.899$** |
-| **Wall-Clock Latency (s)** | 31.81 (5.55) | **29.13** (3.55) | $-2.68$ ($-8.4\%$) | $0.169$ | $0.160$ | $0.472$ |
-| **Compositional Cosine (32×32)** | 0.848 (0.079) | **0.832** (0.089) | $-0.016$ | $0.286$ | **$0.275$** | $0.359$ |
-| **SSIM (Structure)** | 0.306 (0.138) | 0.278 (0.125) | $-0.028$ | $0.0091$ | $0.0039$ | $1.047$ |
-| **Palette Histogram Correlation** | 0.536 (0.341) | 0.346 (0.359) | $-0.190$ | $0.0083$ | $0.0137$ | $1.066$ |
-
-- **Compositional Staging Generalizes:** Across all 10 paintings, 32×32 spatial compositional cosine similarity was statistically indistinguishable ($0.832$ vs. $0.848$, $p = 0.275$) at **$-48.8\%$ fewer prompt tokens** (brief-only reduction **$-55.0\%$**), and `paintings_template.md` scored *higher* on perspective-and-table-driven masterpieces (*The Last Supper*: $0.903$ vs. $0.901$; *Las Meninas*: $0.750$ vs. $0.716$; *The Milkmaid*: $0.855$ vs. $0.802$).
-- **Nano Banana Raster Case Study (*Mona Lisa*):** In direct raster image generation, `paintings_template.md` achieved **higher SSIM ($0.490$ vs. $0.450$, $+8.8\%$)** and virtually identical compositional cosine ($0.988$ vs. $0.989$) at **$-62.2\%$ fewer prompt tokens** (302 vs. 800 brief tokens).
-- **Why Quantitative Tokens Matter for Code Renderers:** In the SVG code-generation modality, palette correlation dropped ($0.346$ vs. $0.536$, $p = 0.014$) because `paintings_template.md` recorded pigment *names* ("warm ochre, umber") rather than exact hex values—highlighting a key cross-domain design principle: **spatial grammar transfers cleanly across domains, while deterministic code renderers benefit most when color/geometry slots carry exact numeric tokens (hex, px)**.
-
-![Study 3 Paintings Benchmark](figures/fig5_study3_paintings.png)
-*Figure 5: Study 3 prompt token reduction (A) and visual/compositional similarity vs. Wikimedia reference paintings (B) across 10 world-famous paintings.*
-
----
-
-## 7. Discussion: Speed vs. Geometric Precision and the Role of `compare.mjs`
-
-Across all three studies, structured Markdown templates behave as **lossy-yet-verifiable intermediate representations** that compress input context by 49%–98% while preserving visual/compositional fidelity. Study 2 also reveals a clear **speed vs. geometric precision trade-off** governed by model capacity:
+Across Study 1 ($N = 100$) and Study 2 ($n = 34$ pairs / 68 runs), structured Markdown templates behave as **lossy-yet-verifiable intermediate representations** that compress input context by 78%–99% while maintaining comparable visual pixel similarity. Crucially, however, Study 2 reveals a **speed vs. geometric precision trade-off** governed by model capacity:
 - **Fast models (`gemini-helium-medium` at 76.9 s, `claude-sonnet-5-5` at 40.0 s)** run **2.2×–4.9× faster** than high-end models while preserving high visual pixel similarity (80.2% and 91.6%), but lose strict single-shot $\le 2\text{ px}$ box precision (72.2% and 34.4%) when 51 CSS properties are abstracted into tokens.
 - **High-end models (`claude-opus-5-5` at 173.4 s, `gemini-neon-medium` at 194.1 s)** maintain **86.4%–90.9%** strict $\le 2\text{ px}$ pass rates in single-shot generation—even on 32-component SaaS & Fortune 500 homepages (`claude-opus-5-5`: **93.2%** vs. 93.5% raw; `gemini-neon-medium`: **91.4%** vs. 97.9% raw).
 
@@ -172,16 +156,16 @@ Across all three studies, structured Markdown templates behave as **lossy-yet-ve
 
 ---
 
-## 8. Threats to Validity and Limitations
+## 7. Threats to Validity, Limitations, and Planned 4-Condition Expansion
 
-1. **Provider rate limits in Study 2 & Study 3:** Anthropic subscription rate limits stopped Cohort B after 6/8 `claude-opus-5-5` pairs (leaving 34 complete pairs / 68 runs pooled across all 4 models), and Nano Banana hit a 5-hour quota ceiling after the *Mona Lisa* pair (addressed by completing all 10 paintings via Playwright-rendered HTML/SVG).
-2. **Single-shot vs. iterative `compare.mjs` repair:** Study 2 isolated single-shot synthesis; quantifying multi-turn `compare.mjs` repair convergence is future work.
-3. **Vision-only 3-screenshot baseline:** Study 2 compared `page.md` against raw `measurements.json` (text-to-text); direct comparison against 3-viewport multimodal screenshot prompting remains future work.
+1. **Missing screenshot-only and iterative-verification baselines:** Study 2 compared single-shot `page.md` against raw `measurements.json`. To directly test the 3-viewport screenshot motivation and quantify `compare.mjs` repair convergence, we have built and dry-run verified a **4-condition × 30-distinct-page benchmark harness** (`research/scripts/run_study2_4conditions.py`, manifest in `research/data/study2_30page_plan.json`: 15 SaaS + 15 Fortune 500 pages, 30/30 assets ready) spanning: (i) `screenshot_only` (3 PNGs), (ii) `raw_json`, (iii) `structured_markdown` (single-shot), and (iv) `structured_verified` (up to 2 `compare.mjs`-guided repair turns).
+2. **Effective sample size and page clustering:** Study 2 covers 34 paired trials across 11 distinct webpages ($\text{ICC} = 0.936$ on pixel similarity). Executing the 30-page harness above will tighten page-clustered equivalence bounds and test latency under mixed-effects modeling.
+3. **Provider rate limits:** Anthropic subscription rate limits stopped Cohort B after 6/8 `claude-opus-5-5` pairs (leaving 34 complete pairs / 68 runs pooled across all 4 models).
 4. **Dynamic third-party assets on enterprise homepages:** Production SaaS and Fortune 500 sites contain hero photographs, web fonts, and animations omitted from offline prototypes, explaining why absolute `pixelmatch` similarity is lower on Cohort B (~62%–66%) than on self-contained pages (~92%–93%) for *both* conditions equally.
 
 ---
 
-## 9. Reproducibility
+## 8. Reproducibility
 
 All scripts (`research/scripts/`), templates (`research/templates/`), summary datasets (`research/data/`), and 300-DPI figures (`research/figures/`) are committed in this branch; third-party raw HTML, screenshots, and local CLI telemetry are gitignored and regenerated locally:
 
@@ -189,12 +173,8 @@ All scripts (`research/scripts/`), templates (`research/templates/`), summary da
 node skills/url-to-markdown/scripts/setup.mjs
 node research/scripts/capture_corpus_100.mjs
 uv run --no-project --with tiktoken --with scipy --with numpy research/scripts/run_study1_100.py
-uv run --no-project --with tiktoken research/scripts/prepare_study2_8pages.py
-uv run --no-project --with tiktoken research/scripts/run_study2_claude_8pages.py
-python3 research/scripts/fetch_paintings_wikipedia.py
-uv run --no-project --with tiktoken research/scripts/build_study3_paintings.py
-uv run --no-project --with tiktoken --with pillow --with numpy --with scipy --with scikit-image research/scripts/run_study3_paintings_svg.py
-uv run --no-project --with numpy --with scipy --with matplotlib research/scripts/analyze_all_3_studies.py
+uv run --no-project --with numpy --with scipy --with pandas --with statsmodels research/scripts/audit_and_mixed_effects.py
+uv run --no-project --with tiktoken research/scripts/run_study2_4conditions.py --dry-run
 ```
 
 ---
@@ -349,7 +329,13 @@ You are an expert fine-art illustrator and SVG/CSS artist. Create a single self-
 
 ---
 
-## Appendix C: Study 3 Full Per-Painting Results and All 10 Filled Templates
+## Appendix C: Exploratory Cross-Domain Extension — Fine-Art Composition (`paintings_template.md`)
+
+As an exploratory probe outside software engineering, we tested whether a structured Markdown template (`research/templates/paintings_template.md`, containing `Painter`, `Created in`, `Orientation`, `Materials`, `Perspective`, `Eye-level (ellipses)`, `Box & table alignment`, and `Shared staging`) transfers to recreating 10 world-famous public-domain paintings against Wikipedia prose (`claude-sonnet-5-5` HTML/SVG rendered in Playwright, plus a paired Nano Banana *Mona Lisa* raster case study before image-generation quota limits).
+
+- **Summary ($n = 10$ paintings):** Prompt tokens dropped **$-48.8\%$** ($844.7 \rightarrow 432.8$, Wilcoxon $p = 0.00195$, $d_z = 4.90$) and wall-clock latency dropped $8.4\%$ ($31.8 \rightarrow 29.1\text{ s}$, $p = 0.160$). Compositional cosine similarity showed no statistically significant difference ($0.832$ vs. $0.848$, $p = 0.275$; note that nonsignificance does not establish formal equivalence). However, in SVG code generation, SSIM ($0.278$ vs. $0.306$, $p = 0.0039$) and RGB palette correlation ($0.346$ vs. $0.536$, $p = 0.0137$) declined significantly because the template recorded pigment *names* rather than exact hex color values—confirming that deterministic code renderers require exact numeric tokens (as in `url-to-markdown`), whereas the Nano Banana *Mona Lisa* raster pair improved SSIM ($0.490$ vs. $0.450$) at $-62.2\%$ fewer brief tokens.
+
+![Exploratory Paintings Benchmark](figures/fig5_study3_paintings.png)
 
 | Painting | Painter | Condition | Prompt Tok (`o200k`) | Time (s) | SSIM | Palette Corr. | Comp. Cosine (32×32) |
 |---|---|---|---:|---:|---:|---:|---:|

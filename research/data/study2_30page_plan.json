@@ -1,0 +1,272 @@
+[
+  {
+    "id": "planetscale",
+    "category": "SaaS",
+    "components": 32,
+    "raw_html_o200k": 30386,
+    "measurements_json_o200k": 58014,
+    "structured_brief_o200k": 2359,
+    "assets_ready": true
+  },
+  {
+    "id": "datadog",
+    "category": "SaaS",
+    "components": 32,
+    "raw_html_o200k": 105700,
+    "measurements_json_o200k": 55758,
+    "structured_brief_o200k": 2669,
+    "assets_ready": true
+  },
+  {
+    "id": "slack",
+    "category": "SaaS",
+    "components": 32,
+    "raw_html_o200k": 127494,
+    "measurements_json_o200k": 61400,
+    "structured_brief_o200k": 2564,
+    "assets_ready": true
+  },
+  {
+    "id": "algolia",
+    "category": "SaaS",
+    "components": 32,
+    "raw_html_o200k": 138867,
+    "measurements_json_o200k": 56364,
+    "structured_brief_o200k": 2562,
+    "assets_ready": true
+  },
+  {
+    "id": "postman",
+    "category": "SaaS",
+    "components": 32,
+    "raw_html_o200k": 152988,
+    "measurements_json_o200k": 64334,
+    "structured_brief_o200k": 2571,
+    "assets_ready": true
+  },
+  {
+    "id": "n8n",
+    "category": "SaaS",
+    "components": 32,
+    "raw_html_o200k": 162461,
+    "measurements_json_o200k": 57428,
+    "structured_brief_o200k": 2532,
+    "assets_ready": true
+  },
+  {
+    "id": "redis",
+    "category": "SaaS",
+    "components": 32,
+    "raw_html_o200k": 179808,
+    "measurements_json_o200k": 56392,
+    "structured_brief_o200k": 2588,
+    "assets_ready": true
+  },
+  {
+    "id": "rettool",
+    "category": "SaaS",
+    "components": 32,
+    "raw_html_o200k": 213298,
+    "measurements_json_o200k": 59687,
+    "structured_brief_o200k": 2400,
+    "assets_ready": true
+  },
+  {
+    "id": "sanity",
+    "category": "SaaS",
+    "components": 32,
+    "raw_html_o200k": 244548,
+    "measurements_json_o200k": 60961,
+    "structured_brief_o200k": 2937,
+    "assets_ready": true
+  },
+  {
+    "id": "monday",
+    "category": "SaaS",
+    "components": 32,
+    "raw_html_o200k": 316666,
+    "measurements_json_o200k": 55023,
+    "structured_brief_o200k": 2315,
+    "assets_ready": true
+  },
+  {
+    "id": "fivetran",
+    "category": "SaaS",
+    "components": 32,
+    "raw_html_o200k": 357103,
+    "measurements_json_o200k": 56124,
+    "structured_brief_o200k": 2460,
+    "assets_ready": true
+  },
+  {
+    "id": "clickup",
+    "category": "SaaS",
+    "components": 32,
+    "raw_html_o200k": 395073,
+    "measurements_json_o200k": 55962,
+    "structured_brief_o200k": 2562,
+    "assets_ready": true
+  },
+  {
+    "id": "linear",
+    "category": "SaaS",
+    "components": 32,
+    "raw_html_o200k": 493581,
+    "measurements_json_o200k": 60296,
+    "structured_brief_o200k": 2450,
+    "assets_ready": true
+  },
+  {
+    "id": "cloudflare",
+    "category": "SaaS",
+    "components": 32,
+    "raw_html_o200k": 712749,
+    "measurements_json_o200k": 57398,
+    "structured_brief_o200k": 2541,
+    "assets_ready": true
+  },
+  {
+    "id": "databricks",
+    "category": "SaaS",
+    "components": 32,
+    "raw_html_o200k": 3440169,
+    "measurements_json_o200k": 56106,
+    "structured_brief_o200k": 2630,
+    "assets_ready": true
+  },
+  {
+    "id": "berkshire",
+    "category": "Fortune 500",
+    "components": 32,
+    "raw_html_o200k": 1819,
+    "measurements_json_o200k": 55506,
+    "structured_brief_o200k": 2253,
+    "assets_ready": true
+  },
+  {
+    "id": "centene",
+    "category": "Fortune 500",
+    "components": 32,
+    "raw_html_o200k": 27013,
+    "measurements_json_o200k": 55745,
+    "structured_brief_o200k": 2552,
+    "assets_ready": true
+  },
+  {
+    "id": "merck",
+    "category": "Fortune 500",
+    "components": 32,
+    "raw_html_o200k": 35801,
+    "measurements_json_o200k": 53415,
+    "structured_brief_o200k": 2478,
+    "assets_ready": true
+  },
+  {
+    "id": "wellsfargo",
+    "category": "Fortune 500",
+    "components": 32,
+    "raw_html_o200k": 46216,
+    "measurements_json_o200k": 56594,
+    "structured_brief_o200k": 2447,
+    "assets_ready": true
+  },
+  {
+    "id": "bms",
+    "category": "Fortune 500",
+    "components": 32,
+    "raw_html_o200k": 60609,
+    "measurements_json_o200k": 56409,
+    "structured_brief_o200k": 2476,
+    "assets_ready": true
+  },
+  {
+    "id": "rtx",
+    "category": "Fortune 500",
+    "components": 32,
+    "raw_html_o200k": 68120,
+    "measurements_json_o200k": 57351,
+    "structured_brief_o200k": 2624,
+    "assets_ready": true
+  },
+  {
+    "id": "prudential",
+    "category": "Fortune 500",
+    "components": 32,
+    "raw_html_o200k": 77865,
+    "measurements_json_o200k": 61798,
+    "structured_brief_o200k": 2436,
+    "assets_ready": true
+  },
+  {
+    "id": "elevance",
+    "category": "Fortune 500",
+    "components": 32,
+    "raw_html_o200k": 91148,
+    "measurements_json_o200k": 53441,
+    "structured_brief_o200k": 2403,
+    "assets_ready": true
+  },
+  {
+    "id": "cigna",
+    "category": "Fortune 500",
+    "components": 32,
+    "raw_html_o200k": 103156,
+    "measurements_json_o200k": 55657,
+    "structured_brief_o200k": 2450,
+    "assets_ready": true
+  },
+  {
+    "id": "apple",
+    "category": "Fortune 500",
+    "components": 32,
+    "raw_html_o200k": 139011,
+    "measurements_json_o200k": 59749,
+    "structured_brief_o200k": 2531,
+    "assets_ready": true
+  },
+  {
+    "id": "cocacola",
+    "category": "Fortune 500",
+    "components": 32,
+    "raw_html_o200k": 168939,
+    "measurements_json_o200k": 57491,
+    "structured_brief_o200k": 2588,
+    "assets_ready": true
+  },
+  {
+    "id": "medtronic",
+    "category": "Fortune 500",
+    "components": 32,
+    "raw_html_o200k": 193878,
+    "measurements_json_o200k": 58482,
+    "structured_brief_o200k": 2434,
+    "assets_ready": true
+  },
+  {
+    "id": "nvidia",
+    "category": "Fortune 500",
+    "components": 32,
+    "raw_html_o200k": 275637,
+    "measurements_json_o200k": 56588,
+    "structured_brief_o200k": 2395,
+    "assets_ready": true
+  },
+  {
+    "id": "capitalone",
+    "category": "Fortune 500",
+    "components": 32,
+    "raw_html_o200k": 403155,
+    "measurements_json_o200k": 56401,
+    "structured_brief_o200k": 2543,
+    "assets_ready": true
+  },
+  {
+    "id": "citigroup",
+    "category": "Fortune 500",
+    "components": 32,
+    "raw_html_o200k": 1277833,
+    "measurements_json_o200k": 48685,
+    "structured_brief_o200k": 2453,
+    "assets_ready": true
+  }
+]
