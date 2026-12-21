@@ -19,5 +19,8 @@ research/trials/
 research/trials_study2/
 research/paintings/references/
 research/paintings/generated_svg/
+research/paintings/generated_gemini/
 research/paintings/prompts/
+research/paintings/prompts_hex/
 research/paintings/wiki_research.json
+research/paintings/hex_experiment_manifest.json

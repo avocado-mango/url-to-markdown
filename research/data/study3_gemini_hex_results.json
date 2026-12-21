@@ -1,0 +1,146 @@
+[
+  {
+    "id": "mona-lisa",
+    "condition": "template_v1_names",
+    "prompt_tokens_o200k": 407,
+    "ssim": 0.3411,
+    "palette_corr": 0.5772,
+    "compositional_cosine": 0.8684
+  },
+  {
+    "id": "mona-lisa",
+    "condition": "template_v2_hex",
+    "prompt_tokens_o200k": 471,
+    "ssim": 0.3907,
+    "palette_corr": 0.8815,
+    "compositional_cosine": 0.8712
+  },
+  {
+    "id": "starry-night",
+    "condition": "template_v1_names",
+    "prompt_tokens_o200k": 417,
+    "ssim": 0.0535,
+    "palette_corr": 0.4299,
+    "compositional_cosine": 0.9213
+  },
+  {
+    "id": "starry-night",
+    "condition": "template_v2_hex",
+    "prompt_tokens_o200k": 487,
+    "ssim": 0.0631,
+    "palette_corr": 0.8422,
+    "compositional_cosine": 0.9519
+  },
+  {
+    "id": "night-watch",
+    "condition": "template_v1_names",
+    "prompt_tokens_o200k": 450,
+    "ssim": 0.2911,
+    "palette_corr": 0.7471,
+    "compositional_cosine": 0.7476
+  },
+  {
+    "id": "night-watch",
+    "condition": "template_v2_hex",
+    "prompt_tokens_o200k": 520,
+    "ssim": 0.3983,
+    "palette_corr": 0.9263,
+    "compositional_cosine": 0.7526
+  },
+  {
+    "id": "last-supper",
+    "condition": "template_v1_names",
+    "prompt_tokens_o200k": 447,
+    "ssim": 0.2011,
+    "palette_corr": 0.7212,
+    "compositional_cosine": 0.877
+  },
+  {
+    "id": "last-supper",
+    "condition": "template_v2_hex",
+    "prompt_tokens_o200k": 516,
+    "ssim": 0.2384,
+    "palette_corr": 0.9593,
+    "compositional_cosine": 0.8763
+  },
+  {
+    "id": "girl-pearl-earring",
+    "condition": "template_v1_names",
+    "prompt_tokens_o200k": 407,
+    "ssim": 0.4079,
+    "palette_corr": 0.6278,
+    "compositional_cosine": 0.8038
+  },
+  {
+    "id": "girl-pearl-earring",
+    "condition": "template_v2_hex",
+    "prompt_tokens_o200k": 477,
+    "ssim": 0.4413,
+    "palette_corr": 0.9033,
+    "compositional_cosine": 0.7914
+  },
+  {
+    "id": "school-of-athens",
+    "condition": "template_v1_names",
+    "prompt_tokens_o200k": 456,
+    "ssim": 0.0996,
+    "palette_corr": 0.2209,
+    "compositional_cosine": 0.946
+  },
+  {
+    "id": "school-of-athens",
+    "condition": "template_v2_hex",
+    "prompt_tokens_o200k": 525,
+    "ssim": 0.1076,
+    "palette_corr": 0.8367,
+    "compositional_cosine": 0.9433
+  },
+  {
+    "id": "las-meninas",
+    "condition": "template_v2_hex",
+    "prompt_tokens_o200k": 512,
+    "ssim": 0.4298,
+    "palette_corr": 0.979,
+    "compositional_cosine": 0.7495
+  },
+  {
+    "id": "the-milkmaid",
+    "condition": "template_v1_names",
+    "prompt_tokens_o200k": 436,
+    "ssim": 0.4249,
+    "palette_corr": -0.0937,
+    "compositional_cosine": 0.8124
+  },
+  {
+    "id": "the-milkmaid",
+    "condition": "template_v2_hex",
+    "prompt_tokens_o200k": 504,
+    "ssim": 0.4296,
+    "palette_corr": 0.6857,
+    "compositional_cosine": 0.7983
+  },
+  {
+    "id": "great-wave",
+    "condition": "template_v1_names",
+    "prompt_tokens_o200k": 452,
+    "ssim": 0.2351,
+    "palette_corr": 0.5104,
+    "compositional_cosine": 0.9425
+  },
+  {
+    "id": "great-wave",
+    "condition": "template_v2_hex",
+    "prompt_tokens_o200k": 528,
+    "ssim": 0.247,
+    "palette_corr": 0.7385,
+    "compositional_cosine": 0.9574
+  },
+  {
+    "id": "cafe-terrace-at-night",
+    "condition": "template_v2_hex",
+    "prompt_tokens_o200k": 503,
+    "ssim": 0.2232,
+    "palette_corr": 0.7637,
+    "compositional_cosine": 0.8975
+  }
+]

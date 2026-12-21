@@ -1,0 +1,52 @@
+{
+  "n_paired_v1_vs_v2": 8,
+  "n_all_v2_hex": 10,
+  "means_paired_8": {
+    "template_v1_names": {
+      "prompt_tokens": 434.0,
+      "ssim": 0.2568,
+      "palette_corr": 0.4676,
+      "compositional_cosine": 0.8649
+    },
+    "template_v2_hex": {
+      "prompt_tokens": 503.5,
+      "ssim": 0.2895,
+      "palette_corr": 0.8467,
+      "compositional_cosine": 0.8678
+    }
+  },
+  "means_all_10_v2_hex": {
+    "prompt_tokens": 504.3,
+    "ssim": 0.2969,
+    "palette_corr": 0.8516,
+    "compositional_cosine": 0.8589
+  },
+  "comparisons": {
+    "v2_hex_vs_v1_names": {
+      "ssim": {
+        "a_mean": 0.2568,
+        "b_mean": 0.2895,
+        "delta": 0.0327,
+        "paired_t_p": 0.0306211,
+        "wilcoxon_p": 0.0078125,
+        "cohens_dz": 0.955
+      },
+      "palette_corr": {
+        "a_mean": 0.4676,
+        "b_mean": 0.8467,
+        "delta": 0.3791,
+        "paired_t_p": 0.00149014,
+        "wilcoxon_p": 0.0078125,
+        "cohens_dz": 1.783
+      },
+      "compositional_cosine": {
+        "a_mean": 0.8649,
+        "b_mean": 0.8678,
+        "delta": 0.0029,
+        "paired_t_p": 0.587544,
+        "wilcoxon_p": 0.640625,
+        "cohens_dz": 0.201
+      }
+    }
+  }
+}

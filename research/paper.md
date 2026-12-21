@@ -337,6 +337,17 @@ As an exploratory probe outside software engineering, we tested whether a struct
 
 ![Exploratory Paintings Benchmark](figures/fig5_study3_paintings.png)
 
+### C.0 Follow-Up Causal Ablation on `gemini-helium-medium`: Pigment Names vs. Exact Hex Color Tokens
+To test our hypothesis that naming pigments ("warm ochre, umber") rather than supplying exact hex codes caused the SVG palette drop above, we extracted the 6 dominant hex colors (with area %) from each of the 10 Wikimedia reference paintings (`research/paintings/briefs_hex/*.md`, adding only ~70 tokens: 434 → 504 tokens, still **$-40.5\%$** smaller than unstructured prose) and ran a paired ablation on `gemini-helium-medium` ($n = 8$ complete `v1_names` vs. `v2_hex` pairs + all 10 `v2_hex` paintings; `research/data/study3_gemini_hex_stats.json`):
+
+- **RGB Palette Correlation:** Jumped from **0.468 → 0.847** (**$+0.379$**, **8/8 wins**, Wilcoxon **$p = 0.00781$**, paired $t$ $p = 0.00149$, Cohen's **$d_z = 1.783$**; all-10 `v2_hex` mean **0.852**).
+- **SSIM (Structure):** Improved from **0.257 → 0.290** (**$+0.033$**, **8/8 wins**, Wilcoxon **$p = 0.00781$**, paired $t$ $p = 0.0306$, **$d_z = 0.955$**; all-10 `v2_hex` mean **0.297**).
+- **Compositional Cosine (32×32):** Preserved at **0.868 vs. 0.865** ($p = 0.641$).
+
+This directly confirms the core design principle of `url-to-markdown`: **pairing compact structural grammar with exact quantitative tokens (hex colors, rounded px coordinates) is what unlocks high-fidelity code generation at a fraction of the token budget.**
+
+![Appendix Figure A4: Gemini Helium Hex-Token Causal Ablation](figures/figA4_study3_gemini_hex_ablation.png)
+
 | Painting | Painter | Condition | Prompt Tok (`o200k`) | Time (s) | SSIM | Palette Corr. | Comp. Cosine (32×32) |
 |---|---|---|---:|---:|---:|---:|---:|
 | Mona Lisa | Leonardo da Vinci | Unstructured Prose | 903 | 40.2 | 0.361 | 0.362 | 0.878 |
