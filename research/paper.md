@@ -26,6 +26,15 @@ Reconstructing a live webpage into a standalone, offline HTML prototype is a rep
 
 The **`url-to-markdown`** skill (`v0.1.0`) introduces a structured Markdown template (`assets/page.md`) paired with deterministic browser measurement (`layout.mjs`) and automated diff verification (`compare.mjs`). Rather than passing raw DOM or per-viewport style dumps directly to downstream generation or later sessions, `url-to-markdown` factors recurring CSS values into semantic design tokens and encodes multi-viewport bounding boxes into a compact row-per-component table.
 
+### 1.1 Motivation and Design Philosophy
+
+This architecture grew out of two practical observations from building front-end interfaces with coding agents such as **Claude Code** and **Codex**:
+
+1. **The wastefulness of repeated 3-viewport screenshot loops.** By default, coding agents verify visual fidelity by capturing and re-inspecting full-resolution viewport screenshots across desktop, tablet, and mobile widths on every edit cycle. Beyond burning vision tokens across repeated turns, screenshot-only inspection suffers from two structural limitations: image downsampling obscures exact CSS measurements such as spacing, hex colors, font metrics, and `hidden` vs. `absent` DOM states (as also noted by Schiepanski & Piël, 2025), and screenshots are ephemeral—they cannot be diffed, version-controlled, or reused directly as a specification in a later session.
+2. **Design systems as a shared human–agent language.** In production software teams, designers and engineers rarely communicate through raw 50K-token computed-style dumps or flat screenshots alone; they use the shared vocabulary of a **design system**—semantic tokens (`Color`, `Type`, `Size`, `Space`, `Border`, `Effects`, `Motion`), reusable component rules, and explicit responsive breakpoint exceptions. `url-to-markdown` adopts this exact abstraction as an intermediate representation for LLMs: keep screenshots strictly for automated local pixel diffing (`compare.mjs`) and human spot checks, while giving the model a compact, design-system-structured Markdown brief (`page.md`) backed by deterministic multi-viewport geometry (`layout.md`).
+
+*(Scope note: Our Study 2 empirically benchmarks the structured template against raw `measurements.json` rather than a vision-only 3-screenshot baseline; we treat the screenshot workflow as the motivating practitioner problem and leave direct vision-token vs. text-IR benchmarking to future work.)*
+
 Prior documentation in `docs/benchmarks.md` reported token counts on a single 18-component authored fixture (`milestone`). To establish rigorous statistical evidence, this paper addresses four research questions:
 
 - **RQ1 (Representation Efficiency):** How much does the structured template reduce token counts relative to raw HTML, raw `measurements.json`, and expanded per-viewport Markdown across real public webpages, and is the compression invariant across tokenizers?
