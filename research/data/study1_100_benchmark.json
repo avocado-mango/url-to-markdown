@@ -1,0 +1,2502 @@
+[
+  {
+    "id": "supabase",
+    "target": "https://supabase.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 407306,
+    "o200k": {
+      "raw_html": 165684,
+      "measurements_json": 65138,
+      "expanded_layout": 3133,
+      "compact_layout": 1169,
+      "structured_brief": 2414
+    },
+    "cl100k": {
+      "raw_html": 165647,
+      "measurements_json": 64934,
+      "expanded_layout": 3133,
+      "compact_layout": 1167,
+      "structured_brief": 2426
+    },
+    "reduction_compact_vs_expanded_pct": 62.69,
+    "reduction_brief_vs_json_pct": 96.29,
+    "reduction_brief_vs_raw_html_pct": 98.54
+  },
+  {
+    "id": "stripe",
+    "target": "https://stripe.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 438481,
+    "o200k": {
+      "raw_html": 201336,
+      "measurements_json": 57375,
+      "expanded_layout": 3296,
+      "compact_layout": 1233,
+      "structured_brief": 2604
+    },
+    "cl100k": {
+      "raw_html": 201399,
+      "measurements_json": 57183,
+      "expanded_layout": 3305,
+      "compact_layout": 1233,
+      "structured_brief": 2608
+    },
+    "reduction_compact_vs_expanded_pct": 62.59,
+    "reduction_brief_vs_json_pct": 95.46,
+    "reduction_brief_vs_raw_html_pct": 98.71
+  },
+  {
+    "id": "vercel",
+    "target": "https://vercel.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 617925,
+    "o200k": {
+      "raw_html": 219610,
+      "measurements_json": 57048,
+      "expanded_layout": 2947,
+      "compact_layout": 1217,
+      "structured_brief": 2311
+    },
+    "cl100k": {
+      "raw_html": 218724,
+      "measurements_json": 56664,
+      "expanded_layout": 2947,
+      "compact_layout": 1217,
+      "structured_brief": 2316
+    },
+    "reduction_compact_vs_expanded_pct": 58.7,
+    "reduction_brief_vs_json_pct": 95.95,
+    "reduction_brief_vs_raw_html_pct": 98.95
+  },
+  {
+    "id": "linear",
+    "target": "https://linear.app/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 1022317,
+    "o200k": {
+      "raw_html": 493581,
+      "measurements_json": 60296,
+      "expanded_layout": 2961,
+      "compact_layout": 1183,
+      "structured_brief": 2450
+    },
+    "cl100k": {
+      "raw_html": 493705,
+      "measurements_json": 60008,
+      "expanded_layout": 2964,
+      "compact_layout": 1184,
+      "structured_brief": 2457
+    },
+    "reduction_compact_vs_expanded_pct": 60.05,
+    "reduction_brief_vs_json_pct": 95.94,
+    "reduction_brief_vs_raw_html_pct": 99.5
+  },
+  {
+    "id": "notion",
+    "target": "https://www.notion.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 320077,
+    "o200k": {
+      "raw_html": 118430,
+      "measurements_json": 64190,
+      "expanded_layout": 3284,
+      "compact_layout": 1185,
+      "structured_brief": 2720
+    },
+    "cl100k": {
+      "raw_html": 118054,
+      "measurements_json": 63809,
+      "expanded_layout": 3284,
+      "compact_layout": 1186,
+      "structured_brief": 2724
+    },
+    "reduction_compact_vs_expanded_pct": 63.92,
+    "reduction_brief_vs_json_pct": 95.76,
+    "reduction_brief_vs_raw_html_pct": 97.7
+  },
+  {
+    "id": "slack",
+    "target": "https://slack.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 407029,
+    "o200k": {
+      "raw_html": 127494,
+      "measurements_json": 61400,
+      "expanded_layout": 3192,
+      "compact_layout": 1211,
+      "structured_brief": 2564
+    },
+    "cl100k": {
+      "raw_html": 126556,
+      "measurements_json": 61022,
+      "expanded_layout": 3195,
+      "compact_layout": 1213,
+      "structured_brief": 2568
+    },
+    "reduction_compact_vs_expanded_pct": 62.06,
+    "reduction_brief_vs_json_pct": 95.82,
+    "reduction_brief_vs_raw_html_pct": 97.99
+  },
+  {
+    "id": "dropbox",
+    "target": "https://www.dropbox.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 799784,
+    "o200k": {
+      "raw_html": 286838,
+      "measurements_json": 58929,
+      "expanded_layout": 3210,
+      "compact_layout": 1110,
+      "structured_brief": 2442
+    },
+    "cl100k": {
+      "raw_html": 290584,
+      "measurements_json": 58614,
+      "expanded_layout": 3213,
+      "compact_layout": 1110,
+      "structured_brief": 2445
+    },
+    "reduction_compact_vs_expanded_pct": 65.42,
+    "reduction_brief_vs_json_pct": 95.86,
+    "reduction_brief_vs_raw_html_pct": 99.15
+  },
+  {
+    "id": "figma",
+    "target": "https://www.figma.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 2153512,
+    "o200k": {
+      "raw_html": 730912,
+      "measurements_json": 59649,
+      "expanded_layout": 3342,
+      "compact_layout": 1310,
+      "structured_brief": 2627
+    },
+    "cl100k": {
+      "raw_html": 742034,
+      "measurements_json": 59367,
+      "expanded_layout": 3342,
+      "compact_layout": 1310,
+      "structured_brief": 2627
+    },
+    "reduction_compact_vs_expanded_pct": 60.8,
+    "reduction_brief_vs_json_pct": 95.6,
+    "reduction_brief_vs_raw_html_pct": 99.64
+  },
+  {
+    "id": "monday",
+    "target": "https://monday.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 778147,
+    "o200k": {
+      "raw_html": 316666,
+      "measurements_json": 55023,
+      "expanded_layout": 2625,
+      "compact_layout": 1017,
+      "structured_brief": 2315
+    },
+    "cl100k": {
+      "raw_html": 316006,
+      "measurements_json": 54735,
+      "expanded_layout": 2625,
+      "compact_layout": 1017,
+      "structured_brief": 2316
+    },
+    "reduction_compact_vs_expanded_pct": 61.26,
+    "reduction_brief_vs_json_pct": 95.79,
+    "reduction_brief_vs_raw_html_pct": 99.27
+  },
+  {
+    "id": "hubspot",
+    "target": "https://www.hubspot.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 793727,
+    "o200k": {
+      "raw_html": 295182,
+      "measurements_json": 45009,
+      "expanded_layout": 2861,
+      "compact_layout": 1218,
+      "structured_brief": 2688
+    },
+    "cl100k": {
+      "raw_html": 297274,
+      "measurements_json": 44781,
+      "expanded_layout": 2864,
+      "compact_layout": 1218,
+      "structured_brief": 2694
+    },
+    "reduction_compact_vs_expanded_pct": 57.43,
+    "reduction_brief_vs_json_pct": 94.03,
+    "reduction_brief_vs_raw_html_pct": 99.09
+  },
+  {
+    "id": "datadog",
+    "target": "https://www.datadoghq.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 321839,
+    "o200k": {
+      "raw_html": 105700,
+      "measurements_json": 55758,
+      "expanded_layout": 3083,
+      "compact_layout": 1196,
+      "structured_brief": 2669
+    },
+    "cl100k": {
+      "raw_html": 105153,
+      "measurements_json": 55473,
+      "expanded_layout": 3083,
+      "compact_layout": 1196,
+      "structured_brief": 2674
+    },
+    "reduction_compact_vs_expanded_pct": 61.21,
+    "reduction_brief_vs_json_pct": 95.21,
+    "reduction_brief_vs_raw_html_pct": 97.47
+  },
+  {
+    "id": "cloudflare",
+    "target": "https://www.cloudflare.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 1572964,
+    "o200k": {
+      "raw_html": 712749,
+      "measurements_json": 57398,
+      "expanded_layout": 3305,
+      "compact_layout": 1237,
+      "structured_brief": 2541
+    },
+    "cl100k": {
+      "raw_html": 714939,
+      "measurements_json": 57110,
+      "expanded_layout": 3305,
+      "compact_layout": 1237,
+      "structured_brief": 2547
+    },
+    "reduction_compact_vs_expanded_pct": 62.57,
+    "reduction_brief_vs_json_pct": 95.57,
+    "reduction_brief_vs_raw_html_pct": 99.64
+  },
+  {
+    "id": "netlify",
+    "target": "https://www.netlify.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 351816,
+    "o200k": {
+      "raw_html": 134721,
+      "measurements_json": 59135,
+      "expanded_layout": 3329,
+      "compact_layout": 1204,
+      "structured_brief": 2637
+    },
+    "cl100k": {
+      "raw_html": 133710,
+      "measurements_json": 58838,
+      "expanded_layout": 3329,
+      "compact_layout": 1204,
+      "structured_brief": 2639
+    },
+    "reduction_compact_vs_expanded_pct": 63.83,
+    "reduction_brief_vs_json_pct": 95.54,
+    "reduction_brief_vs_raw_html_pct": 98.04
+  },
+  {
+    "id": "render",
+    "target": "https://render.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 818205,
+    "o200k": {
+      "raw_html": 346621,
+      "measurements_json": 57204,
+      "expanded_layout": 3064,
+      "compact_layout": 1202,
+      "structured_brief": 2437
+    },
+    "cl100k": {
+      "raw_html": 346099,
+      "measurements_json": 57108,
+      "expanded_layout": 3064,
+      "compact_layout": 1201,
+      "structured_brief": 2449
+    },
+    "reduction_compact_vs_expanded_pct": 60.77,
+    "reduction_brief_vs_json_pct": 95.74,
+    "reduction_brief_vs_raw_html_pct": 99.3
+  },
+  {
+    "id": "railway",
+    "target": "https://railway.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 220457,
+    "o200k": {
+      "raw_html": 87002,
+      "measurements_json": 60169,
+      "expanded_layout": 3188,
+      "compact_layout": 1242,
+      "structured_brief": 2530
+    },
+    "cl100k": {
+      "raw_html": 87191,
+      "measurements_json": 59821,
+      "expanded_layout": 3188,
+      "compact_layout": 1240,
+      "structured_brief": 2527
+    },
+    "reduction_compact_vs_expanded_pct": 61.04,
+    "reduction_brief_vs_json_pct": 95.8,
+    "reduction_brief_vs_raw_html_pct": 97.09
+  },
+  {
+    "id": "flyio",
+    "target": "https://fly.io/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 129189,
+    "o200k": {
+      "raw_html": 40399,
+      "measurements_json": 60450,
+      "expanded_layout": 3239,
+      "compact_layout": 1231,
+      "structured_brief": 2675
+    },
+    "cl100k": {
+      "raw_html": 40418,
+      "measurements_json": 60129,
+      "expanded_layout": 3263,
+      "compact_layout": 1239,
+      "structured_brief": 2691
+    },
+    "reduction_compact_vs_expanded_pct": 61.99,
+    "reduction_brief_vs_json_pct": 95.57,
+    "reduction_brief_vs_raw_html_pct": 93.38
+  },
+  {
+    "id": "planetscale",
+    "target": "https://planetscale.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 100460,
+    "o200k": {
+      "raw_html": 30386,
+      "measurements_json": 58014,
+      "expanded_layout": 2910,
+      "compact_layout": 1149,
+      "structured_brief": 2359
+    },
+    "cl100k": {
+      "raw_html": 30422,
+      "measurements_json": 57726,
+      "expanded_layout": 2910,
+      "compact_layout": 1149,
+      "structured_brief": 2358
+    },
+    "reduction_compact_vs_expanded_pct": 60.52,
+    "reduction_brief_vs_json_pct": 95.93,
+    "reduction_brief_vs_raw_html_pct": 92.24
+  },
+  {
+    "id": "upstash",
+    "target": "https://upstash.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 651242,
+    "o200k": {
+      "raw_html": 349383,
+      "measurements_json": 57365,
+      "expanded_layout": 2905,
+      "compact_layout": 1201,
+      "structured_brief": 2495
+    },
+    "cl100k": {
+      "raw_html": 349261,
+      "measurements_json": 56984,
+      "expanded_layout": 2905,
+      "compact_layout": 1202,
+      "structured_brief": 2499
+    },
+    "reduction_compact_vs_expanded_pct": 58.66,
+    "reduction_brief_vs_json_pct": 95.65,
+    "reduction_brief_vs_raw_html_pct": 99.29
+  },
+  {
+    "id": "resend",
+    "target": "https://resend.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 704436,
+    "o200k": {
+      "raw_html": 243928,
+      "measurements_json": 63188,
+      "expanded_layout": 3172,
+      "compact_layout": 1290,
+      "structured_brief": 2568
+    },
+    "cl100k": {
+      "raw_html": 242400,
+      "measurements_json": 62810,
+      "expanded_layout": 3172,
+      "compact_layout": 1290,
+      "structured_brief": 2572
+    },
+    "reduction_compact_vs_expanded_pct": 59.33,
+    "reduction_brief_vs_json_pct": 95.94,
+    "reduction_brief_vs_raw_html_pct": 98.95
+  },
+  {
+    "id": "posthog",
+    "target": "https://posthog.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 1983408,
+    "o200k": {
+      "raw_html": 823174,
+      "measurements_json": 55534,
+      "expanded_layout": 3318,
+      "compact_layout": 1189,
+      "structured_brief": 2605
+    },
+    "cl100k": {
+      "raw_html": 822351,
+      "measurements_json": 55258,
+      "expanded_layout": 3321,
+      "compact_layout": 1186,
+      "structured_brief": 2604
+    },
+    "reduction_compact_vs_expanded_pct": 64.17,
+    "reduction_brief_vs_json_pct": 95.31,
+    "reduction_brief_vs_raw_html_pct": 99.68
+  },
+  {
+    "id": "amplitude",
+    "target": "https://amplitude.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 415582,
+    "o200k": {
+      "raw_html": 146357,
+      "measurements_json": 59596,
+      "expanded_layout": 2946,
+      "compact_layout": 1219,
+      "structured_brief": 2511
+    },
+    "cl100k": {
+      "raw_html": 146982,
+      "measurements_json": 59212,
+      "expanded_layout": 2946,
+      "compact_layout": 1219,
+      "structured_brief": 2512
+    },
+    "reduction_compact_vs_expanded_pct": 58.62,
+    "reduction_brief_vs_json_pct": 95.79,
+    "reduction_brief_vs_raw_html_pct": 98.28
+  },
+  {
+    "id": "auth0",
+    "target": "https://auth0.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 365801,
+    "o200k": {
+      "raw_html": 131907,
+      "measurements_json": 56646,
+      "expanded_layout": 2772,
+      "compact_layout": 1081,
+      "structured_brief": 2534
+    },
+    "cl100k": {
+      "raw_html": 132541,
+      "measurements_json": 56457,
+      "expanded_layout": 2775,
+      "compact_layout": 1082,
+      "structured_brief": 2550
+    },
+    "reduction_compact_vs_expanded_pct": 61.0,
+    "reduction_brief_vs_json_pct": 95.53,
+    "reduction_brief_vs_raw_html_pct": 98.08
+  },
+  {
+    "id": "clerk",
+    "target": "https://clerk.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 1240695,
+    "o200k": {
+      "raw_html": 486128,
+      "measurements_json": 57055,
+      "expanded_layout": 3223,
+      "compact_layout": 1256,
+      "structured_brief": 2430
+    },
+    "cl100k": {
+      "raw_html": 485950,
+      "measurements_json": 56875,
+      "expanded_layout": 3226,
+      "compact_layout": 1260,
+      "structured_brief": 2448
+    },
+    "reduction_compact_vs_expanded_pct": 61.03,
+    "reduction_brief_vs_json_pct": 95.74,
+    "reduction_brief_vs_raw_html_pct": 99.5
+  },
+  {
+    "id": "okta",
+    "target": "https://www.okta.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 664841,
+    "o200k": {
+      "raw_html": 180905,
+      "measurements_json": 55852,
+      "expanded_layout": 2890,
+      "compact_layout": 1140,
+      "structured_brief": 2442
+    },
+    "cl100k": {
+      "raw_html": 180129,
+      "measurements_json": 55627,
+      "expanded_layout": 2893,
+      "compact_layout": 1141,
+      "structured_brief": 2451
+    },
+    "reduction_compact_vs_expanded_pct": 60.55,
+    "reduction_brief_vs_json_pct": 95.63,
+    "reduction_brief_vs_raw_html_pct": 98.65
+  },
+  {
+    "id": "airtable",
+    "target": "https://www.airtable.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 397239,
+    "o200k": {
+      "raw_html": 156460,
+      "measurements_json": 60324,
+      "expanded_layout": 3262,
+      "compact_layout": 1232,
+      "structured_brief": 2665
+    },
+    "cl100k": {
+      "raw_html": 156777,
+      "measurements_json": 60051,
+      "expanded_layout": 3259,
+      "compact_layout": 1235,
+      "structured_brief": 2676
+    },
+    "reduction_compact_vs_expanded_pct": 62.23,
+    "reduction_brief_vs_json_pct": 95.58,
+    "reduction_brief_vs_raw_html_pct": 98.3
+  },
+  {
+    "id": "coda",
+    "target": "https://coda.io/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 399894,
+    "o200k": {
+      "raw_html": 144187,
+      "measurements_json": 55615,
+      "expanded_layout": 2848,
+      "compact_layout": 1124,
+      "structured_brief": 2347
+    },
+    "cl100k": {
+      "raw_html": 144956,
+      "measurements_json": 55327,
+      "expanded_layout": 2818,
+      "compact_layout": 1124,
+      "structured_brief": 2349
+    },
+    "reduction_compact_vs_expanded_pct": 60.53,
+    "reduction_brief_vs_json_pct": 95.78,
+    "reduction_brief_vs_raw_html_pct": 98.37
+  },
+  {
+    "id": "clickup",
+    "target": "https://clickup.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 969685,
+    "o200k": {
+      "raw_html": 395073,
+      "measurements_json": 55962,
+      "expanded_layout": 3101,
+      "compact_layout": 1200,
+      "structured_brief": 2562
+    },
+    "cl100k": {
+      "raw_html": 395461,
+      "measurements_json": 55680,
+      "expanded_layout": 3101,
+      "compact_layout": 1201,
+      "structured_brief": 2564
+    },
+    "reduction_compact_vs_expanded_pct": 61.3,
+    "reduction_brief_vs_json_pct": 95.42,
+    "reduction_brief_vs_raw_html_pct": 99.35
+  },
+  {
+    "id": "loom",
+    "target": "https://www.loom.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 423076,
+    "o200k": {
+      "raw_html": 153024,
+      "measurements_json": 56654,
+      "expanded_layout": 3363,
+      "compact_layout": 1229,
+      "structured_brief": 2486
+    },
+    "cl100k": {
+      "raw_html": 152651,
+      "measurements_json": 56366,
+      "expanded_layout": 3363,
+      "compact_layout": 1229,
+      "structured_brief": 2494
+    },
+    "reduction_compact_vs_expanded_pct": 63.46,
+    "reduction_brief_vs_json_pct": 95.61,
+    "reduction_brief_vs_raw_html_pct": 98.38
+  },
+  {
+    "id": "calendly",
+    "target": "https://calendly.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 885836,
+    "o200k": {
+      "raw_html": 381077,
+      "measurements_json": 58998,
+      "expanded_layout": 3159,
+      "compact_layout": 1191,
+      "structured_brief": 2583
+    },
+    "cl100k": {
+      "raw_html": 379312,
+      "measurements_json": 58719,
+      "expanded_layout": 3162,
+      "compact_layout": 1189,
+      "structured_brief": 2594
+    },
+    "reduction_compact_vs_expanded_pct": 62.3,
+    "reduction_brief_vs_json_pct": 95.62,
+    "reduction_brief_vs_raw_html_pct": 99.32
+  },
+  {
+    "id": "webflow",
+    "target": "https://webflow.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 695329,
+    "o200k": {
+      "raw_html": 244623,
+      "measurements_json": 58007,
+      "expanded_layout": 3424,
+      "compact_layout": 1232,
+      "structured_brief": 2510
+    },
+    "cl100k": {
+      "raw_html": 244095,
+      "measurements_json": 57719,
+      "expanded_layout": 3424,
+      "compact_layout": 1232,
+      "structured_brief": 2511
+    },
+    "reduction_compact_vs_expanded_pct": 64.02,
+    "reduction_brief_vs_json_pct": 95.67,
+    "reduction_brief_vs_raw_html_pct": 98.97
+  },
+  {
+    "id": "framer",
+    "target": "https://www.framer.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 1505164,
+    "o200k": {
+      "raw_html": 558024,
+      "measurements_json": 56701,
+      "expanded_layout": 3279,
+      "compact_layout": 1202,
+      "structured_brief": 2438
+    },
+    "cl100k": {
+      "raw_html": 556008,
+      "measurements_json": 56413,
+      "expanded_layout": 3279,
+      "compact_layout": 1202,
+      "structured_brief": 2440
+    },
+    "reduction_compact_vs_expanded_pct": 63.34,
+    "reduction_brief_vs_json_pct": 95.7,
+    "reduction_brief_vs_raw_html_pct": 99.56
+  },
+  {
+    "id": "sanity",
+    "target": "https://www.sanity.io/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 718489,
+    "o200k": {
+      "raw_html": 244548,
+      "measurements_json": 60961,
+      "expanded_layout": 3823,
+      "compact_layout": 1400,
+      "structured_brief": 2937
+    },
+    "cl100k": {
+      "raw_html": 242939,
+      "measurements_json": 60673,
+      "expanded_layout": 3811,
+      "compact_layout": 1400,
+      "structured_brief": 2931
+    },
+    "reduction_compact_vs_expanded_pct": 63.38,
+    "reduction_brief_vs_json_pct": 95.18,
+    "reduction_brief_vs_raw_html_pct": 98.8
+  },
+  {
+    "id": "algolia",
+    "target": "https://www.algolia.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 467186,
+    "o200k": {
+      "raw_html": 138867,
+      "measurements_json": 56364,
+      "expanded_layout": 3237,
+      "compact_layout": 1208,
+      "structured_brief": 2562
+    },
+    "cl100k": {
+      "raw_html": 138316,
+      "measurements_json": 56085,
+      "expanded_layout": 3237,
+      "compact_layout": 1207,
+      "structured_brief": 2565
+    },
+    "reduction_compact_vs_expanded_pct": 62.68,
+    "reduction_brief_vs_json_pct": 95.45,
+    "reduction_brief_vs_raw_html_pct": 98.16
+  },
+  {
+    "id": "elastic",
+    "target": "https://www.elastic.co/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 956820,
+    "o200k": {
+      "raw_html": 377679,
+      "measurements_json": 65253,
+      "expanded_layout": 3314,
+      "compact_layout": 1217,
+      "structured_brief": 2537
+    },
+    "cl100k": {
+      "raw_html": 376797,
+      "measurements_json": 64980,
+      "expanded_layout": 3320,
+      "compact_layout": 1220,
+      "structured_brief": 2558
+    },
+    "reduction_compact_vs_expanded_pct": 63.28,
+    "reduction_brief_vs_json_pct": 96.11,
+    "reduction_brief_vs_raw_html_pct": 99.33
+  },
+  {
+    "id": "mongodb",
+    "target": "https://www.mongodb.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 1283826,
+    "o200k": {
+      "raw_html": 417434,
+      "measurements_json": 56001,
+      "expanded_layout": 2830,
+      "compact_layout": 1143,
+      "structured_brief": 2435
+    },
+    "cl100k": {
+      "raw_html": 416296,
+      "measurements_json": 55686,
+      "expanded_layout": 2830,
+      "compact_layout": 1143,
+      "structured_brief": 2433
+    },
+    "reduction_compact_vs_expanded_pct": 59.61,
+    "reduction_brief_vs_json_pct": 95.65,
+    "reduction_brief_vs_raw_html_pct": 99.42
+  },
+  {
+    "id": "redis",
+    "target": "https://redis.io/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 518445,
+    "o200k": {
+      "raw_html": 179808,
+      "measurements_json": 56392,
+      "expanded_layout": 3231,
+      "compact_layout": 1192,
+      "structured_brief": 2588
+    },
+    "cl100k": {
+      "raw_html": 182684,
+      "measurements_json": 56104,
+      "expanded_layout": 3231,
+      "compact_layout": 1192,
+      "structured_brief": 2591
+    },
+    "reduction_compact_vs_expanded_pct": 63.11,
+    "reduction_brief_vs_json_pct": 95.41,
+    "reduction_brief_vs_raw_html_pct": 98.56
+  },
+  {
+    "id": "confluent",
+    "target": "https://www.confluent.io/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 374232,
+    "o200k": {
+      "raw_html": 123954,
+      "measurements_json": 57282,
+      "expanded_layout": 3334,
+      "compact_layout": 1223,
+      "structured_brief": 2658
+    },
+    "cl100k": {
+      "raw_html": 124069,
+      "measurements_json": 56997,
+      "expanded_layout": 3334,
+      "compact_layout": 1221,
+      "structured_brief": 2658
+    },
+    "reduction_compact_vs_expanded_pct": 63.32,
+    "reduction_brief_vs_json_pct": 95.36,
+    "reduction_brief_vs_raw_html_pct": 97.86
+  },
+  {
+    "id": "databricks",
+    "target": "https://www.databricks.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 7248470,
+    "o200k": {
+      "raw_html": 3440169,
+      "measurements_json": 56106,
+      "expanded_layout": 3008,
+      "compact_layout": 1184,
+      "structured_brief": 2630
+    },
+    "cl100k": {
+      "raw_html": 3491278,
+      "measurements_json": 55833,
+      "expanded_layout": 3008,
+      "compact_layout": 1184,
+      "structured_brief": 2634
+    },
+    "reduction_compact_vs_expanded_pct": 60.64,
+    "reduction_brief_vs_json_pct": 95.31,
+    "reduction_brief_vs_raw_html_pct": 99.92
+  },
+  {
+    "id": "dbt",
+    "target": "https://www.getdbt.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 1058793,
+    "o200k": {
+      "raw_html": 568662,
+      "measurements_json": 68463,
+      "expanded_layout": 3057,
+      "compact_layout": 1149,
+      "structured_brief": 2655
+    },
+    "cl100k": {
+      "raw_html": 588760,
+      "measurements_json": 68259,
+      "expanded_layout": 3057,
+      "compact_layout": 1150,
+      "structured_brief": 2657
+    },
+    "reduction_compact_vs_expanded_pct": 62.41,
+    "reduction_brief_vs_json_pct": 96.12,
+    "reduction_brief_vs_raw_html_pct": 99.53
+  },
+  {
+    "id": "fivetran",
+    "target": "https://www.fivetran.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 709253,
+    "o200k": {
+      "raw_html": 357103,
+      "measurements_json": 56124,
+      "expanded_layout": 2939,
+      "compact_layout": 1196,
+      "structured_brief": 2460
+    },
+    "cl100k": {
+      "raw_html": 356265,
+      "measurements_json": 55836,
+      "expanded_layout": 2939,
+      "compact_layout": 1196,
+      "structured_brief": 2459
+    },
+    "reduction_compact_vs_expanded_pct": 59.31,
+    "reduction_brief_vs_json_pct": 95.62,
+    "reduction_brief_vs_raw_html_pct": 99.31
+  },
+  {
+    "id": "rettool",
+    "target": "https://retool.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 602534,
+    "o200k": {
+      "raw_html": 213298,
+      "measurements_json": 59687,
+      "expanded_layout": 3238,
+      "compact_layout": 1205,
+      "structured_brief": 2400
+    },
+    "cl100k": {
+      "raw_html": 213103,
+      "measurements_json": 59357,
+      "expanded_layout": 3238,
+      "compact_layout": 1205,
+      "structured_brief": 2403
+    },
+    "reduction_compact_vs_expanded_pct": 62.79,
+    "reduction_brief_vs_json_pct": 95.98,
+    "reduction_brief_vs_raw_html_pct": 98.87
+  },
+  {
+    "id": "zapier",
+    "target": "https://zapier.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 1048310,
+    "o200k": {
+      "raw_html": 413533,
+      "measurements_json": 47185,
+      "expanded_layout": 2927,
+      "compact_layout": 1179,
+      "structured_brief": 2668
+    },
+    "cl100k": {
+      "raw_html": 412076,
+      "measurements_json": 46957,
+      "expanded_layout": 2924,
+      "compact_layout": 1179,
+      "structured_brief": 2673
+    },
+    "reduction_compact_vs_expanded_pct": 59.72,
+    "reduction_brief_vs_json_pct": 94.35,
+    "reduction_brief_vs_raw_html_pct": 99.35
+  },
+  {
+    "id": "make",
+    "target": "https://www.make.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 496950,
+    "o200k": {
+      "raw_html": 156687,
+      "measurements_json": 57983,
+      "expanded_layout": 3303,
+      "compact_layout": 1228,
+      "structured_brief": 2674
+    },
+    "cl100k": {
+      "raw_html": 155446,
+      "measurements_json": 57788,
+      "expanded_layout": 3306,
+      "compact_layout": 1229,
+      "structured_brief": 2676
+    },
+    "reduction_compact_vs_expanded_pct": 62.82,
+    "reduction_brief_vs_json_pct": 95.39,
+    "reduction_brief_vs_raw_html_pct": 98.29
+  },
+  {
+    "id": "n8n",
+    "target": "https://n8n.io/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 495877,
+    "o200k": {
+      "raw_html": 162461,
+      "measurements_json": 57428,
+      "expanded_layout": 3040,
+      "compact_layout": 1225,
+      "structured_brief": 2532
+    },
+    "cl100k": {
+      "raw_html": 160198,
+      "measurements_json": 57140,
+      "expanded_layout": 3040,
+      "compact_layout": 1225,
+      "structured_brief": 2539
+    },
+    "reduction_compact_vs_expanded_pct": 59.7,
+    "reduction_brief_vs_json_pct": 95.59,
+    "reduction_brief_vs_raw_html_pct": 98.44
+  },
+  {
+    "id": "postman",
+    "target": "https://www.postman.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 452498,
+    "o200k": {
+      "raw_html": 152988,
+      "measurements_json": 64334,
+      "expanded_layout": 3187,
+      "compact_layout": 1153,
+      "structured_brief": 2571
+    },
+    "cl100k": {
+      "raw_html": 153467,
+      "measurements_json": 64358,
+      "expanded_layout": 3187,
+      "compact_layout": 1152,
+      "structured_brief": 2573
+    },
+    "reduction_compact_vs_expanded_pct": 63.82,
+    "reduction_brief_vs_json_pct": 96.0,
+    "reduction_brief_vs_raw_html_pct": 98.32
+  },
+  {
+    "id": "gitlab",
+    "target": "https://about.gitlab.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 234918,
+    "o200k": {
+      "raw_html": 79400,
+      "measurements_json": 52752,
+      "expanded_layout": 3139,
+      "compact_layout": 1236,
+      "structured_brief": 2511
+    },
+    "cl100k": {
+      "raw_html": 79302,
+      "measurements_json": 52485,
+      "expanded_layout": 3139,
+      "compact_layout": 1237,
+      "structured_brief": 2515
+    },
+    "reduction_compact_vs_expanded_pct": 60.62,
+    "reduction_brief_vs_json_pct": 95.24,
+    "reduction_brief_vs_raw_html_pct": 96.84
+  },
+  {
+    "id": "github",
+    "target": "https://github.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 565553,
+    "o200k": {
+      "raw_html": 213985,
+      "measurements_json": 59819,
+      "expanded_layout": 3353,
+      "compact_layout": 1229,
+      "structured_brief": 2533
+    },
+    "cl100k": {
+      "raw_html": 213251,
+      "measurements_json": 59441,
+      "expanded_layout": 3353,
+      "compact_layout": 1226,
+      "structured_brief": 2516
+    },
+    "reduction_compact_vs_expanded_pct": 63.35,
+    "reduction_brief_vs_json_pct": 95.77,
+    "reduction_brief_vs_raw_html_pct": 98.82
+  },
+  {
+    "id": "bitbucket",
+    "target": "https://bitbucket.org/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 1286003,
+    "o200k": {
+      "raw_html": 508603,
+      "measurements_json": 58890,
+      "expanded_layout": 3110,
+      "compact_layout": 1201,
+      "structured_brief": 2449
+    },
+    "cl100k": {
+      "raw_html": 505729,
+      "measurements_json": 58593,
+      "expanded_layout": 3110,
+      "compact_layout": 1201,
+      "structured_brief": 2455
+    },
+    "reduction_compact_vs_expanded_pct": 61.38,
+    "reduction_brief_vs_json_pct": 95.84,
+    "reduction_brief_vs_raw_html_pct": 99.52
+  },
+  {
+    "id": "circleci",
+    "target": "https://circleci.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 493761,
+    "o200k": {
+      "raw_html": 170314,
+      "measurements_json": 61540,
+      "expanded_layout": 3189,
+      "compact_layout": 1187,
+      "structured_brief": 2574
+    },
+    "cl100k": {
+      "raw_html": 168756,
+      "measurements_json": 61162,
+      "expanded_layout": 3189,
+      "compact_layout": 1187,
+      "structured_brief": 2574
+    },
+    "reduction_compact_vs_expanded_pct": 62.78,
+    "reduction_brief_vs_json_pct": 95.82,
+    "reduction_brief_vs_raw_html_pct": 98.49
+  },
+  {
+    "id": "launchdarkly",
+    "target": "https://launchdarkly.com/",
+    "category": "SaaS",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 456552,
+    "o200k": {
+      "raw_html": 148326,
+      "measurements_json": 56675,
+      "expanded_layout": 2999,
+      "compact_layout": 1214,
+      "structured_brief": 2601
+    },
+    "cl100k": {
+      "raw_html": 148122,
+      "measurements_json": 56387,
+      "expanded_layout": 2999,
+      "compact_layout": 1214,
+      "structured_brief": 2604
+    },
+    "reduction_compact_vs_expanded_pct": 59.52,
+    "reduction_brief_vs_json_pct": 95.41,
+    "reduction_brief_vs_raw_html_pct": 98.25
+  },
+  {
+    "id": "microsoft",
+    "target": "https://www.microsoft.com/en-us/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 420994,
+    "o200k": {
+      "raw_html": 117394,
+      "measurements_json": 53900,
+      "expanded_layout": 3105,
+      "compact_layout": 1199,
+      "structured_brief": 2495
+    },
+    "cl100k": {
+      "raw_html": 117104,
+      "measurements_json": 53636,
+      "expanded_layout": 3105,
+      "compact_layout": 1199,
+      "structured_brief": 2501
+    },
+    "reduction_compact_vs_expanded_pct": 61.38,
+    "reduction_brief_vs_json_pct": 95.37,
+    "reduction_brief_vs_raw_html_pct": 97.87
+  },
+  {
+    "id": "apple",
+    "target": "https://www.apple.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 352831,
+    "o200k": {
+      "raw_html": 139011,
+      "measurements_json": 59749,
+      "expanded_layout": 2951,
+      "compact_layout": 1239,
+      "structured_brief": 2531
+    },
+    "cl100k": {
+      "raw_html": 136859,
+      "measurements_json": 59461,
+      "expanded_layout": 2951,
+      "compact_layout": 1239,
+      "structured_brief": 2527
+    },
+    "reduction_compact_vs_expanded_pct": 58.01,
+    "reduction_brief_vs_json_pct": 95.76,
+    "reduction_brief_vs_raw_html_pct": 98.18
+  },
+  {
+    "id": "nvidia",
+    "target": "https://www.nvidia.com/en-us/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 988856,
+    "o200k": {
+      "raw_html": 275637,
+      "measurements_json": 56588,
+      "expanded_layout": 2993,
+      "compact_layout": 1252,
+      "structured_brief": 2395
+    },
+    "cl100k": {
+      "raw_html": 274714,
+      "measurements_json": 56300,
+      "expanded_layout": 2993,
+      "compact_layout": 1251,
+      "structured_brief": 2395
+    },
+    "reduction_compact_vs_expanded_pct": 58.17,
+    "reduction_brief_vs_json_pct": 95.77,
+    "reduction_brief_vs_raw_html_pct": 99.13
+  },
+  {
+    "id": "berkshire",
+    "target": "https://www.berkshirehathaway.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 5676,
+    "o200k": {
+      "raw_html": 1819,
+      "measurements_json": 55506,
+      "expanded_layout": 3032,
+      "compact_layout": 1110,
+      "structured_brief": 2253
+    },
+    "cl100k": {
+      "raw_html": 1820,
+      "measurements_json": 55218,
+      "expanded_layout": 3032,
+      "compact_layout": 1110,
+      "structured_brief": 2259
+    },
+    "reduction_compact_vs_expanded_pct": 63.39,
+    "reduction_brief_vs_json_pct": 95.94,
+    "reduction_brief_vs_raw_html_pct": -23.86
+  },
+  {
+    "id": "jpmorgan",
+    "target": "https://www.jpmorganchase.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 271167,
+    "o200k": {
+      "raw_html": 79647,
+      "measurements_json": 59701,
+      "expanded_layout": 3206,
+      "compact_layout": 1232,
+      "structured_brief": 2511
+    },
+    "cl100k": {
+      "raw_html": 79128,
+      "measurements_json": 59437,
+      "expanded_layout": 3206,
+      "compact_layout": 1232,
+      "structured_brief": 2515
+    },
+    "reduction_compact_vs_expanded_pct": 61.57,
+    "reduction_brief_vs_json_pct": 95.79,
+    "reduction_brief_vs_raw_html_pct": 96.85
+  },
+  {
+    "id": "cisco",
+    "target": "https://www.cisco.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 334025,
+    "o200k": {
+      "raw_html": 96174,
+      "measurements_json": 57696,
+      "expanded_layout": 3009,
+      "compact_layout": 1201,
+      "structured_brief": 2448
+    },
+    "cl100k": {
+      "raw_html": 95574,
+      "measurements_json": 57417,
+      "expanded_layout": 3012,
+      "compact_layout": 1204,
+      "structured_brief": 2455
+    },
+    "reduction_compact_vs_expanded_pct": 60.09,
+    "reduction_brief_vs_json_pct": 95.76,
+    "reduction_brief_vs_raw_html_pct": 97.45
+  },
+  {
+    "id": "broadcom",
+    "target": "https://www.broadcom.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 219715,
+    "o200k": {
+      "raw_html": 68309,
+      "measurements_json": 55693,
+      "expanded_layout": 2642,
+      "compact_layout": 1047,
+      "structured_brief": 2353
+    },
+    "cl100k": {
+      "raw_html": 67577,
+      "measurements_json": 55408,
+      "expanded_layout": 2645,
+      "compact_layout": 1048,
+      "structured_brief": 2356
+    },
+    "reduction_compact_vs_expanded_pct": 60.37,
+    "reduction_brief_vs_json_pct": 95.78,
+    "reduction_brief_vs_raw_html_pct": 96.56
+  },
+  {
+    "id": "intuit",
+    "target": "https://www.intuit.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 532924,
+    "o200k": {
+      "raw_html": 165131,
+      "measurements_json": 49523,
+      "expanded_layout": 3148,
+      "compact_layout": 1159,
+      "structured_brief": 2429
+    },
+    "cl100k": {
+      "raw_html": 164755,
+      "measurements_json": 49274,
+      "expanded_layout": 3148,
+      "compact_layout": 1153,
+      "structured_brief": 2424
+    },
+    "reduction_compact_vs_expanded_pct": 63.18,
+    "reduction_brief_vs_json_pct": 95.1,
+    "reduction_brief_vs_raw_html_pct": 98.53
+  },
+  {
+    "id": "workday",
+    "target": "https://www.workday.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 1742410,
+    "o200k": {
+      "raw_html": 492572,
+      "measurements_json": 57351,
+      "expanded_layout": 4161,
+      "compact_layout": 1563,
+      "structured_brief": 3392
+    },
+    "cl100k": {
+      "raw_html": 486465,
+      "measurements_json": 57069,
+      "expanded_layout": 4158,
+      "compact_layout": 1565,
+      "structured_brief": 3402
+    },
+    "reduction_compact_vs_expanded_pct": 62.44,
+    "reduction_brief_vs_json_pct": 94.09,
+    "reduction_brief_vs_raw_html_pct": 99.31
+  },
+  {
+    "id": "citigroup",
+    "target": "https://www.citigroup.com/global",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 3465003,
+    "o200k": {
+      "raw_html": 1277833,
+      "measurements_json": 48685,
+      "expanded_layout": 3052,
+      "compact_layout": 1254,
+      "structured_brief": 2453
+    },
+    "cl100k": {
+      "raw_html": 1279371,
+      "measurements_json": 48451,
+      "expanded_layout": 3058,
+      "compact_layout": 1258,
+      "structured_brief": 2473
+    },
+    "reduction_compact_vs_expanded_pct": 58.91,
+    "reduction_brief_vs_json_pct": 94.96,
+    "reduction_brief_vs_raw_html_pct": 99.81
+  },
+  {
+    "id": "wellsfargo",
+    "target": "https://www.wellsfargo.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 184547,
+    "o200k": {
+      "raw_html": 46216,
+      "measurements_json": 56594,
+      "expanded_layout": 2845,
+      "compact_layout": 1164,
+      "structured_brief": 2447
+    },
+    "cl100k": {
+      "raw_html": 46007,
+      "measurements_json": 56210,
+      "expanded_layout": 2845,
+      "compact_layout": 1164,
+      "structured_brief": 2450
+    },
+    "reduction_compact_vs_expanded_pct": 59.09,
+    "reduction_brief_vs_json_pct": 95.68,
+    "reduction_brief_vs_raw_html_pct": 94.71
+  },
+  {
+    "id": "blackrock",
+    "target": "https://www.blackrock.com/corporate",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 308749,
+    "o200k": {
+      "raw_html": 96216,
+      "measurements_json": 57364,
+      "expanded_layout": 3229,
+      "compact_layout": 1189,
+      "structured_brief": 2550
+    },
+    "cl100k": {
+      "raw_html": 96694,
+      "measurements_json": 57079,
+      "expanded_layout": 3232,
+      "compact_layout": 1190,
+      "structured_brief": 2556
+    },
+    "reduction_compact_vs_expanded_pct": 63.18,
+    "reduction_brief_vs_json_pct": 95.55,
+    "reduction_brief_vs_raw_html_pct": 97.35
+  },
+  {
+    "id": "jnj",
+    "target": "https://www.jnj.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 561066,
+    "o200k": {
+      "raw_html": 182531,
+      "measurements_json": 55594,
+      "expanded_layout": 2927,
+      "compact_layout": 1222,
+      "structured_brief": 2474
+    },
+    "cl100k": {
+      "raw_html": 181817,
+      "measurements_json": 55306,
+      "expanded_layout": 2927,
+      "compact_layout": 1222,
+      "structured_brief": 2479
+    },
+    "reduction_compact_vs_expanded_pct": 58.25,
+    "reduction_brief_vs_json_pct": 95.55,
+    "reduction_brief_vs_raw_html_pct": 98.64
+  },
+  {
+    "id": "merck",
+    "target": "https://www.merck.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 136073,
+    "o200k": {
+      "raw_html": 35801,
+      "measurements_json": 53415,
+      "expanded_layout": 3277,
+      "compact_layout": 1254,
+      "structured_brief": 2478
+    },
+    "cl100k": {
+      "raw_html": 35407,
+      "measurements_json": 53142,
+      "expanded_layout": 3274,
+      "compact_layout": 1248,
+      "structured_brief": 2472
+    },
+    "reduction_compact_vs_expanded_pct": 61.73,
+    "reduction_brief_vs_json_pct": 95.36,
+    "reduction_brief_vs_raw_html_pct": 93.08
+  },
+  {
+    "id": "amgen",
+    "target": "https://www.amgen.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 391351,
+    "o200k": {
+      "raw_html": 107114,
+      "measurements_json": 57135,
+      "expanded_layout": 3087,
+      "compact_layout": 1166,
+      "structured_brief": 2570
+    },
+    "cl100k": {
+      "raw_html": 106850,
+      "measurements_json": 56847,
+      "expanded_layout": 3087,
+      "compact_layout": 1166,
+      "structured_brief": 2579
+    },
+    "reduction_compact_vs_expanded_pct": 62.23,
+    "reduction_brief_vs_json_pct": 95.5,
+    "reduction_brief_vs_raw_html_pct": 97.6
+  },
+  {
+    "id": "pg",
+    "target": "https://us.pg.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 156377,
+    "o200k": {
+      "raw_html": 48753,
+      "measurements_json": 56691,
+      "expanded_layout": 2815,
+      "compact_layout": 1112,
+      "structured_brief": 2388
+    },
+    "cl100k": {
+      "raw_html": 49694,
+      "measurements_json": 56400,
+      "expanded_layout": 2812,
+      "compact_layout": 1110,
+      "structured_brief": 2388
+    },
+    "reduction_compact_vs_expanded_pct": 60.5,
+    "reduction_brief_vs_json_pct": 95.79,
+    "reduction_brief_vs_raw_html_pct": 95.1
+  },
+  {
+    "id": "cocacola",
+    "target": "https://www.coca-colacompany.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 546094,
+    "o200k": {
+      "raw_html": 168939,
+      "measurements_json": 57491,
+      "expanded_layout": 3245,
+      "compact_layout": 1228,
+      "structured_brief": 2588
+    },
+    "cl100k": {
+      "raw_html": 168092,
+      "measurements_json": 57209,
+      "expanded_layout": 3251,
+      "compact_layout": 1230,
+      "structured_brief": 2593
+    },
+    "reduction_compact_vs_expanded_pct": 62.16,
+    "reduction_brief_vs_json_pct": 95.5,
+    "reduction_brief_vs_raw_html_pct": 98.47
+  },
+  {
+    "id": "nike",
+    "target": "https://about.nike.com/en",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 2152530,
+    "o200k": {
+      "raw_html": 1116134,
+      "measurements_json": 56344,
+      "expanded_layout": 2913,
+      "compact_layout": 1140,
+      "structured_brief": 2450
+    },
+    "cl100k": {
+      "raw_html": 1151540,
+      "measurements_json": 56056,
+      "expanded_layout": 2913,
+      "compact_layout": 1138,
+      "structured_brief": 2457
+    },
+    "reduction_compact_vs_expanded_pct": 60.87,
+    "reduction_brief_vs_json_pct": 95.65,
+    "reduction_brief_vs_raw_html_pct": 99.78
+  },
+  {
+    "id": "target",
+    "target": "https://corporate.target.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 114475,
+    "o200k": {
+      "raw_html": 34915,
+      "measurements_json": 56286,
+      "expanded_layout": 2911,
+      "compact_layout": 1136,
+      "structured_brief": 2498
+    },
+    "cl100k": {
+      "raw_html": 34320,
+      "measurements_json": 56094,
+      "expanded_layout": 2911,
+      "compact_layout": 1136,
+      "structured_brief": 2510
+    },
+    "reduction_compact_vs_expanded_pct": 60.98,
+    "reduction_brief_vs_json_pct": 95.56,
+    "reduction_brief_vs_raw_html_pct": 92.85
+  },
+  {
+    "id": "homedepot",
+    "target": "https://corporate.homedepot.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 65844,
+    "o200k": {
+      "raw_html": 17562,
+      "measurements_json": 59063,
+      "expanded_layout": 2814,
+      "compact_layout": 1092,
+      "structured_brief": 2415
+    },
+    "cl100k": {
+      "raw_html": 17564,
+      "measurements_json": 59090,
+      "expanded_layout": 2811,
+      "compact_layout": 1091,
+      "structured_brief": 2426
+    },
+    "reduction_compact_vs_expanded_pct": 61.19,
+    "reduction_brief_vs_json_pct": 95.91,
+    "reduction_brief_vs_raw_html_pct": 86.25
+  },
+  {
+    "id": "boeing",
+    "target": "https://www.boeing.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 663322,
+    "o200k": {
+      "raw_html": 207797,
+      "measurements_json": 56989,
+      "expanded_layout": 2991,
+      "compact_layout": 1104,
+      "structured_brief": 2572
+    },
+    "cl100k": {
+      "raw_html": 207133,
+      "measurements_json": 56704,
+      "expanded_layout": 2994,
+      "compact_layout": 1102,
+      "structured_brief": 2569
+    },
+    "reduction_compact_vs_expanded_pct": 63.09,
+    "reduction_brief_vs_json_pct": 95.49,
+    "reduction_brief_vs_raw_html_pct": 98.76
+  },
+  {
+    "id": "lockheed",
+    "target": "https://www.lockheedmartin.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 124918,
+    "o200k": {
+      "raw_html": 32054,
+      "measurements_json": 57130,
+      "expanded_layout": 3022,
+      "compact_layout": 1114,
+      "structured_brief": 2386
+    },
+    "cl100k": {
+      "raw_html": 31778,
+      "measurements_json": 57013,
+      "expanded_layout": 3019,
+      "compact_layout": 1113,
+      "structured_brief": 2389
+    },
+    "reduction_compact_vs_expanded_pct": 63.14,
+    "reduction_brief_vs_json_pct": 95.82,
+    "reduction_brief_vs_raw_html_pct": 92.56
+  },
+  {
+    "id": "rtx",
+    "target": "https://www.rtx.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 214241,
+    "o200k": {
+      "raw_html": 68120,
+      "measurements_json": 57351,
+      "expanded_layout": 3153,
+      "compact_layout": 1175,
+      "structured_brief": 2624
+    },
+    "cl100k": {
+      "raw_html": 67522,
+      "measurements_json": 57162,
+      "expanded_layout": 3156,
+      "compact_layout": 1173,
+      "structured_brief": 2641
+    },
+    "reduction_compact_vs_expanded_pct": 62.73,
+    "reduction_brief_vs_json_pct": 95.42,
+    "reduction_brief_vs_raw_html_pct": 96.15
+  },
+  {
+    "id": "geaerospace",
+    "target": "https://www.geaerospace.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 146548,
+    "o200k": {
+      "raw_html": 53011,
+      "measurements_json": 56187,
+      "expanded_layout": 2885,
+      "compact_layout": 1199,
+      "structured_brief": 2702
+    },
+    "cl100k": {
+      "raw_html": 54303,
+      "measurements_json": 55920,
+      "expanded_layout": 2906,
+      "compact_layout": 1198,
+      "structured_brief": 2703
+    },
+    "reduction_compact_vs_expanded_pct": 58.44,
+    "reduction_brief_vs_json_pct": 95.19,
+    "reduction_brief_vs_raw_html_pct": 94.9
+  },
+  {
+    "id": "netflix",
+    "target": "https://about.netflix.com/en",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 219744,
+    "o200k": {
+      "raw_html": 72636,
+      "measurements_json": 56311,
+      "expanded_layout": 2880,
+      "compact_layout": 1068,
+      "structured_brief": 2257
+    },
+    "cl100k": {
+      "raw_html": 72542,
+      "measurements_json": 56032,
+      "expanded_layout": 2889,
+      "compact_layout": 1071,
+      "structured_brief": 2265
+    },
+    "reduction_compact_vs_expanded_pct": 62.92,
+    "reduction_brief_vs_json_pct": 95.99,
+    "reduction_brief_vs_raw_html_pct": 96.89
+  },
+  {
+    "id": "uber",
+    "target": "https://www.uber.com/us/en/about/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 773993,
+    "o200k": {
+      "raw_html": 292895,
+      "measurements_json": 57073,
+      "expanded_layout": 2897,
+      "compact_layout": 1203,
+      "structured_brief": 2531
+    },
+    "cl100k": {
+      "raw_html": 294694,
+      "measurements_json": 56785,
+      "expanded_layout": 2897,
+      "compact_layout": 1203,
+      "structured_brief": 2531
+    },
+    "reduction_compact_vs_expanded_pct": 58.47,
+    "reduction_brief_vs_json_pct": 95.57,
+    "reduction_brief_vs_raw_html_pct": 99.14
+  },
+  {
+    "id": "hp",
+    "target": "https://www.hp.com/us-en/home.html",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 797093,
+    "o200k": {
+      "raw_html": 233166,
+      "measurements_json": 53780,
+      "expanded_layout": 2808,
+      "compact_layout": 1251,
+      "structured_brief": 2455
+    },
+    "cl100k": {
+      "raw_html": 230635,
+      "measurements_json": 53504,
+      "expanded_layout": 2805,
+      "compact_layout": 1250,
+      "structured_brief": 2457
+    },
+    "reduction_compact_vs_expanded_pct": 55.45,
+    "reduction_brief_vs_json_pct": 95.44,
+    "reduction_brief_vs_raw_html_pct": 98.95
+  },
+  {
+    "id": "texasinst",
+    "target": "https://www.ti.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 823350,
+    "o200k": {
+      "raw_html": 214587,
+      "measurements_json": 52746,
+      "expanded_layout": 2812,
+      "compact_layout": 1192,
+      "structured_brief": 2345
+    },
+    "cl100k": {
+      "raw_html": 213230,
+      "measurements_json": 52376,
+      "expanded_layout": 2812,
+      "compact_layout": 1192,
+      "structured_brief": 2349
+    },
+    "reduction_compact_vs_expanded_pct": 57.61,
+    "reduction_brief_vs_json_pct": 95.55,
+    "reduction_brief_vs_raw_html_pct": 98.91
+  },
+  {
+    "id": "elevance",
+    "target": "https://www.elevancehealth.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 311273,
+    "o200k": {
+      "raw_html": 91148,
+      "measurements_json": 53441,
+      "expanded_layout": 2845,
+      "compact_layout": 1178,
+      "structured_brief": 2403
+    },
+    "cl100k": {
+      "raw_html": 89884,
+      "measurements_json": 53168,
+      "expanded_layout": 2848,
+      "compact_layout": 1179,
+      "structured_brief": 2408
+    },
+    "reduction_compact_vs_expanded_pct": 58.59,
+    "reduction_brief_vs_json_pct": 95.5,
+    "reduction_brief_vs_raw_html_pct": 97.36
+  },
+  {
+    "id": "humana",
+    "target": "https://www.humana.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 180765,
+    "o200k": {
+      "raw_html": 54221,
+      "measurements_json": 58020,
+      "expanded_layout": 3276,
+      "compact_layout": 1197,
+      "structured_brief": 2726
+    },
+    "cl100k": {
+      "raw_html": 54476,
+      "measurements_json": 57738,
+      "expanded_layout": 3276,
+      "compact_layout": 1197,
+      "structured_brief": 2729
+    },
+    "reduction_compact_vs_expanded_pct": 63.46,
+    "reduction_brief_vs_json_pct": 95.3,
+    "reduction_brief_vs_raw_html_pct": 94.97
+  },
+  {
+    "id": "cigna",
+    "target": "https://www.thecignagroup.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 290198,
+    "o200k": {
+      "raw_html": 103156,
+      "measurements_json": 55657,
+      "expanded_layout": 3048,
+      "compact_layout": 1146,
+      "structured_brief": 2450
+    },
+    "cl100k": {
+      "raw_html": 102747,
+      "measurements_json": 55369,
+      "expanded_layout": 3048,
+      "compact_layout": 1146,
+      "structured_brief": 2462
+    },
+    "reduction_compact_vs_expanded_pct": 62.4,
+    "reduction_brief_vs_json_pct": 95.6,
+    "reduction_brief_vs_raw_html_pct": 97.62
+  },
+  {
+    "id": "centene",
+    "target": "https://www.centene.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 113062,
+    "o200k": {
+      "raw_html": 27013,
+      "measurements_json": 55745,
+      "expanded_layout": 3350,
+      "compact_layout": 1229,
+      "structured_brief": 2552
+    },
+    "cl100k": {
+      "raw_html": 26770,
+      "measurements_json": 55469,
+      "expanded_layout": 3350,
+      "compact_layout": 1231,
+      "structured_brief": 2563
+    },
+    "reduction_compact_vs_expanded_pct": 63.31,
+    "reduction_brief_vs_json_pct": 95.42,
+    "reduction_brief_vs_raw_html_pct": 90.55
+  },
+  {
+    "id": "thermofisher",
+    "target": "https://www.thermofisher.com/us/en/home.html",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 602196,
+    "o200k": {
+      "raw_html": 176733,
+      "measurements_json": 56239,
+      "expanded_layout": 3074,
+      "compact_layout": 1223,
+      "structured_brief": 2477
+    },
+    "cl100k": {
+      "raw_html": 173884,
+      "measurements_json": 56062,
+      "expanded_layout": 3074,
+      "compact_layout": 1234,
+      "structured_brief": 2550
+    },
+    "reduction_compact_vs_expanded_pct": 60.21,
+    "reduction_brief_vs_json_pct": 95.6,
+    "reduction_brief_vs_raw_html_pct": 98.6
+  },
+  {
+    "id": "danaher",
+    "target": "https://www.danaher.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 135760,
+    "o200k": {
+      "raw_html": 36180,
+      "measurements_json": 57037,
+      "expanded_layout": 3087,
+      "compact_layout": 1120,
+      "structured_brief": 2561
+    },
+    "cl100k": {
+      "raw_html": 36128,
+      "measurements_json": 56938,
+      "expanded_layout": 3090,
+      "compact_layout": 1121,
+      "structured_brief": 2590
+    },
+    "reduction_compact_vs_expanded_pct": 63.72,
+    "reduction_brief_vs_json_pct": 95.51,
+    "reduction_brief_vs_raw_html_pct": 92.92
+  },
+  {
+    "id": "gilead",
+    "target": "https://www.gilead.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 207963,
+    "o200k": {
+      "raw_html": 63280,
+      "measurements_json": 56345,
+      "expanded_layout": 2995,
+      "compact_layout": 1116,
+      "structured_brief": 2445
+    },
+    "cl100k": {
+      "raw_html": 63157,
+      "measurements_json": 56057,
+      "expanded_layout": 2995,
+      "compact_layout": 1116,
+      "structured_brief": 2457
+    },
+    "reduction_compact_vs_expanded_pct": 62.74,
+    "reduction_brief_vs_json_pct": 95.66,
+    "reduction_brief_vs_raw_html_pct": 96.14
+  },
+  {
+    "id": "cencora",
+    "target": "https://www.cencora.com/",
+    "category": "Fortune 500",
+    "components": 8,
+    "viewport_checks": 24,
+    "raw_html_bytes": 271723,
+    "o200k": {
+      "raw_html": 66087,
+      "measurements_json": 14836,
+      "expanded_layout": 1066,
+      "compact_layout": 370,
+      "structured_brief": 1081
+    },
+    "cl100k": {
+      "raw_html": 65609,
+      "measurements_json": 14767,
+      "expanded_layout": 1069,
+      "compact_layout": 371,
+      "structured_brief": 1085
+    },
+    "reduction_compact_vs_expanded_pct": 65.29,
+    "reduction_brief_vs_json_pct": 92.71,
+    "reduction_brief_vs_raw_html_pct": 98.36
+  },
+  {
+    "id": "bms",
+    "target": "https://www.bms.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 233080,
+    "o200k": {
+      "raw_html": 60609,
+      "measurements_json": 56409,
+      "expanded_layout": 2997,
+      "compact_layout": 1189,
+      "structured_brief": 2476
+    },
+    "cl100k": {
+      "raw_html": 60181,
+      "measurements_json": 56121,
+      "expanded_layout": 2997,
+      "compact_layout": 1189,
+      "structured_brief": 2485
+    },
+    "reduction_compact_vs_expanded_pct": 60.33,
+    "reduction_brief_vs_json_pct": 95.61,
+    "reduction_brief_vs_raw_html_pct": 95.91
+  },
+  {
+    "id": "medtronic",
+    "target": "https://www.medtronic.com/en-us/index.html",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 687416,
+    "o200k": {
+      "raw_html": 193878,
+      "measurements_json": 58482,
+      "expanded_layout": 2973,
+      "compact_layout": 1151,
+      "structured_brief": 2434
+    },
+    "cl100k": {
+      "raw_html": 191846,
+      "measurements_json": 58374,
+      "expanded_layout": 2973,
+      "compact_layout": 1147,
+      "structured_brief": 2431
+    },
+    "reduction_compact_vs_expanded_pct": 61.28,
+    "reduction_brief_vs_json_pct": 95.84,
+    "reduction_brief_vs_raw_html_pct": 98.74
+  },
+  {
+    "id": "stryker",
+    "target": "https://www.stryker.com/us/en/index.html",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 88806,
+    "o200k": {
+      "raw_html": 24915,
+      "measurements_json": 57028,
+      "expanded_layout": 3255,
+      "compact_layout": 1210,
+      "structured_brief": 2494
+    },
+    "cl100k": {
+      "raw_html": 24458,
+      "measurements_json": 56790,
+      "expanded_layout": 3255,
+      "compact_layout": 1209,
+      "structured_brief": 2499
+    },
+    "reduction_compact_vs_expanded_pct": 62.83,
+    "reduction_brief_vs_json_pct": 95.63,
+    "reduction_brief_vs_raw_html_pct": 89.99
+  },
+  {
+    "id": "progressive",
+    "target": "https://www.progressive.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 374891,
+    "o200k": {
+      "raw_html": 111907,
+      "measurements_json": 56789,
+      "expanded_layout": 3150,
+      "compact_layout": 1125,
+      "structured_brief": 2366
+    },
+    "cl100k": {
+      "raw_html": 110484,
+      "measurements_json": 56501,
+      "expanded_layout": 3153,
+      "compact_layout": 1123,
+      "structured_brief": 2368
+    },
+    "reduction_compact_vs_expanded_pct": 64.29,
+    "reduction_brief_vs_json_pct": 95.83,
+    "reduction_brief_vs_raw_html_pct": 97.89
+  },
+  {
+    "id": "chubb",
+    "target": "https://www.chubb.com/us-en/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 359837,
+    "o200k": {
+      "raw_html": 67225,
+      "measurements_json": 56052,
+      "expanded_layout": 2991,
+      "compact_layout": 1169,
+      "structured_brief": 2446
+    },
+    "cl100k": {
+      "raw_html": 67190,
+      "measurements_json": 55809,
+      "expanded_layout": 2991,
+      "compact_layout": 1171,
+      "structured_brief": 2459
+    },
+    "reduction_compact_vs_expanded_pct": 60.92,
+    "reduction_brief_vs_json_pct": 95.64,
+    "reduction_brief_vs_raw_html_pct": 96.36
+  },
+  {
+    "id": "travelers",
+    "target": "https://www.travelers.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 197214,
+    "o200k": {
+      "raw_html": 44978,
+      "measurements_json": 56295,
+      "expanded_layout": 3085,
+      "compact_layout": 1204,
+      "structured_brief": 2463
+    },
+    "cl100k": {
+      "raw_html": 46286,
+      "measurements_json": 56103,
+      "expanded_layout": 3085,
+      "compact_layout": 1204,
+      "structured_brief": 2479
+    },
+    "reduction_compact_vs_expanded_pct": 60.97,
+    "reduction_brief_vs_json_pct": 95.62,
+    "reduction_brief_vs_raw_html_pct": 94.52
+  },
+  {
+    "id": "prudential",
+    "target": "https://www.prudential.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 287951,
+    "o200k": {
+      "raw_html": 77865,
+      "measurements_json": 61798,
+      "expanded_layout": 3318,
+      "compact_layout": 1255,
+      "structured_brief": 2436
+    },
+    "cl100k": {
+      "raw_html": 76949,
+      "measurements_json": 61468,
+      "expanded_layout": 3318,
+      "compact_layout": 1255,
+      "structured_brief": 2438
+    },
+    "reduction_compact_vs_expanded_pct": 62.18,
+    "reduction_brief_vs_json_pct": 96.06,
+    "reduction_brief_vs_raw_html_pct": 96.87
+  },
+  {
+    "id": "allstate",
+    "target": "https://www.allstate.com/",
+    "category": "Fortune 500",
+    "components": 25,
+    "viewport_checks": 75,
+    "raw_html_bytes": 972220,
+    "o200k": {
+      "raw_html": 391345,
+      "measurements_json": 36838,
+      "expanded_layout": 2346,
+      "compact_layout": 920,
+      "structured_brief": 2077
+    },
+    "cl100k": {
+      "raw_html": 388347,
+      "measurements_json": 36626,
+      "expanded_layout": 2349,
+      "compact_layout": 921,
+      "structured_brief": 2085
+    },
+    "reduction_compact_vs_expanded_pct": 60.78,
+    "reduction_brief_vs_json_pct": 94.36,
+    "reduction_brief_vs_raw_html_pct": 99.47
+  },
+  {
+    "id": "capitalone",
+    "target": "https://www.capitalone.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 1207088,
+    "o200k": {
+      "raw_html": 403155,
+      "measurements_json": 56401,
+      "expanded_layout": 2963,
+      "compact_layout": 1167,
+      "structured_brief": 2543
+    },
+    "cl100k": {
+      "raw_html": 407901,
+      "measurements_json": 56209,
+      "expanded_layout": 2966,
+      "compact_layout": 1168,
+      "structured_brief": 2549
+    },
+    "reduction_compact_vs_expanded_pct": 60.61,
+    "reduction_brief_vs_json_pct": 95.49,
+    "reduction_brief_vs_raw_html_pct": 99.37
+  },
+  {
+    "id": "usbank",
+    "target": "https://www.usbank.com/index.html",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 1348642,
+    "o200k": {
+      "raw_html": 382451,
+      "measurements_json": 56706,
+      "expanded_layout": 3078,
+      "compact_layout": 1184,
+      "structured_brief": 2598
+    },
+    "cl100k": {
+      "raw_html": 380372,
+      "measurements_json": 56418,
+      "expanded_layout": 3078,
+      "compact_layout": 1184,
+      "structured_brief": 2603
+    },
+    "reduction_compact_vs_expanded_pct": 61.53,
+    "reduction_brief_vs_json_pct": 95.42,
+    "reduction_brief_vs_raw_html_pct": 99.32
+  },
+  {
+    "id": "truist",
+    "target": "https://www.truist.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 323654,
+    "o200k": {
+      "raw_html": 86509,
+      "measurements_json": 47355,
+      "expanded_layout": 2596,
+      "compact_layout": 1012,
+      "structured_brief": 2479
+    },
+    "cl100k": {
+      "raw_html": 86805,
+      "measurements_json": 47088,
+      "expanded_layout": 2584,
+      "compact_layout": 1008,
+      "structured_brief": 2487
+    },
+    "reduction_compact_vs_expanded_pct": 61.02,
+    "reduction_brief_vs_json_pct": 94.77,
+    "reduction_brief_vs_raw_html_pct": 97.13
+  },
+  {
+    "id": "adp",
+    "target": "https://www.adp.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 521334,
+    "o200k": {
+      "raw_html": 165760,
+      "measurements_json": 59371,
+      "expanded_layout": 4089,
+      "compact_layout": 1735,
+      "structured_brief": 3519
+    },
+    "cl100k": {
+      "raw_html": 164459,
+      "measurements_json": 59030,
+      "expanded_layout": 4104,
+      "compact_layout": 1739,
+      "structured_brief": 3534
+    },
+    "reduction_compact_vs_expanded_pct": 57.57,
+    "reduction_brief_vs_json_pct": 94.07,
+    "reduction_brief_vs_raw_html_pct": 97.88
+  },
+  {
+    "id": "moodys",
+    "target": "https://www.moodys.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 371626,
+    "o200k": {
+      "raw_html": 103033,
+      "measurements_json": 55477,
+      "expanded_layout": 3058,
+      "compact_layout": 1297,
+      "structured_brief": 2740
+    },
+    "cl100k": {
+      "raw_html": 102134,
+      "measurements_json": 55222,
+      "expanded_layout": 3064,
+      "compact_layout": 1299,
+      "structured_brief": 2751
+    },
+    "reduction_compact_vs_expanded_pct": 57.59,
+    "reduction_brief_vs_json_pct": 95.06,
+    "reduction_brief_vs_raw_html_pct": 97.34
+  },
+  {
+    "id": "exelon",
+    "target": "https://www.exeloncorp.com/",
+    "category": "Fortune 500",
+    "components": 32,
+    "viewport_checks": 96,
+    "raw_html_bytes": 97641,
+    "o200k": {
+      "raw_html": 23017,
+      "measurements_json": 54330,
+      "expanded_layout": 2788,
+      "compact_layout": 1122,
+      "structured_brief": 2413
+    },
+    "cl100k": {
+      "raw_html": 22828,
+      "measurements_json": 54074,
+      "expanded_layout": 2788,
+      "compact_layout": 1123,
+      "structured_brief": 2424
+    },
+    "reduction_compact_vs_expanded_pct": 59.76,
+    "reduction_brief_vs_json_pct": 95.56,
+    "reduction_brief_vs_raw_html_pct": 89.52
+  }
+]

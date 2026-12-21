@@ -1,0 +1,21 @@
+# Mona Lisa
+
+## Metadata
+|Field|Value|
+|---|---|
+|Painter|Leonardo da Vinci|
+|Created in|c. 1503–1519, Florence / France|
+|Orientation|Portrait (2:3, 77 × 53 cm)|
+|Materials|Oil on poplar panel|
+
+## Compositional geometry
+|Axis|Observed structure|
+|---|---|
+|Perspective|Atmospheric aerial perspective; distant winding rivers and misty crags dissolve into blue-grey haze behind sitter|
+|Eye-level (ellipses)|Horizon ~62% up canvas (slightly mismatched left/right bridge & mountain lines); subtle arched loggia parapet behind torso|
+|Box & table alignment|Sitter seated in three-quarter turn beside wooden chair arm resting parallel to lower-right frame; stone balustrade edge horizontally aligns lower midground|
+|Shared staging|Pyramidal half-length foreground figure centered with folded hands; dark veil and bodice anchor lower triangle; winding valley & stone bridge recede in background; soft frontal-left sfumato light|
+
+## Palette & brushwork
+- **Palette:** Warm ochre, umber, olive-brown, muted slate blue-green, ivory skin tones
+- **Lighting & surface:** Soft diffused frontal-left sfumato; imperceptible tonal transitions, no harsh outlines

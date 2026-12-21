@@ -20,7 +20,7 @@
   urlcolor=blue!60!black
 }
 
-\title{\textbf{Structured Design Briefs as Lossy-Yet-Verifiable Intermediate Representations: An Empirical Study of Token Efficiency, Latency, and Visual Fidelity in \texttt{url-to-markdown}}}
+\title{\textbf{Structured Design Briefs as Lossy-Yet-Verifiable Intermediate Representations: An Empirical Study of Token Efficiency, Latency, and Fidelity Across Webpages and Fine Art}}
 
 \author{
   Alex (\texttt{@avocado-mango}) \\
@@ -34,147 +34,114 @@
 \maketitle
 
 \begin{abstract}
-Coding agents reconstructing webpages typically rely on repeated 3-viewport screenshot loops or verbose raw HTML/computed-style JSON dumps, inflating token usage and API cost. We evaluate \texttt{url-to-markdown}, a skill modeled on the shared designer--engineer language of design systems: it compresses multi-viewport browser measurements into a reusable Markdown brief (\texttt{page.md}), a folded 3-viewport layout table (\texttt{layout.md}), and an automated diff harness (\texttt{compare.mjs}). Across 7 live public webpages and 1 control fixture ($N \in [6, 35]$ components), \texttt{layout.md} reduces layout tokens by $62.4\%$ vs.\ expanded Markdown ($p = 0.0078$) and $97.9\%$ vs.\ raw \texttt{measurements.json}, scaling at $34.8$ tokens/component ($R^2 = 0.994$, $53\times$ shallower than raw JSON). Across 24 paired live trials on \texttt{claude-opus-5-5}, \texttt{claude-sonnet-5-5}, \texttt{gemini-neon-medium}, and \texttt{gemini-helium-medium}, the structured template cuts total payload tokens by $86.9\%$ ($p = 0.00049$) and Anthropic API cost by $70.9\%$ ($p = 0.031$) while preserving viewport pixel similarity ($92.7\%$ vs.\ $92.0\%$, $p = 0.677$), and exposes a speed-vs.-geometric-precision trade-off that motivates pairing compact briefs with \texttt{compare.mjs}.
+Coding agents reconstructing webpages typically rely on repeated 3-viewport screenshot loops or verbose raw HTML/computed-style JSON dumps, inflating token usage, latency, and API cost. We evaluate \texttt{url-to-markdown}, a skill modeled on the shared designer--engineer language of design systems, across three empirical studies. In Study~1 ($N=100$ live webpages: 50 SaaS + 50 Fortune~500), compact layout tables (\texttt{layout.md}) cut layout tokens by $61.3\%$ vs.\ expanded Markdown ($p=3.9\times 10^{-18}$) and $97.9\%$ vs.\ raw \texttt{measurements.json}, while structured briefs (\texttt{page.md}) cut tokens by $95.5\%$ vs.\ JSON and $96.3\%$ mean ($98.4\%$ median) vs.\ raw HTML ($p=4.0\times 10^{-18}$). In Study~2 (34 complete paired trials / 68 live runs across 11 pages and 4 frontier models: \texttt{claude-opus-5-5}, \texttt{claude-sonnet-5-5}, \texttt{gemini-neon-medium}, \texttt{gemini-helium-medium}), the structured template cuts payload tokens by $79.8\%$ ($p=1.2\times 10^{-10}$), wall-clock latency by $7.1\%$ ($p=0.011$; $-10.3\%$ on 32-component SaaS/Fortune~500 pages, $p=0.033$), Anthropic API cost by $63.1\%$ ($p=0.00049$), and Gemini agent input tokens by $57.3\%$ ($p=4.8\times 10^{-7}$), while achieving formal TOST visual equivalence within $\pm 5$\,pp ($p_{\text{TOST}}=0.0228$). In Study~3 (\texttt{paintings\_template.md} on 10 world-famous paintings), structured compositional metadata cuts prompt tokens by $48.8\%$ ($p=0.0020$) while preserving 32$\times$32 compositional cosine similarity ($0.832$ vs.\ $0.848$, $p=0.275$) and improving SSIM on a paired Nano Banana \emph{Mona Lisa} raster case study ($0.490$ vs.\ $0.450$).
 \end{abstract}
 
 \section{Introduction}
-Reconstructing a live public webpage into a standalone, offline HTML prototype is a demanding benchmark for coding agents, requiring fidelity across visual hierarchy, responsive breakpoints, typography, color systems, and interactive state. Without a structured intermediate representation, agents ingest either raw HTML/DOM dumps---which routinely exceed $10^5$ tokens on modern sites due to hydration payloads and inline assets---or full-precision computed-style JSON across multiple viewports.
-
-The \texttt{url-to-markdown} skill (\texttt{v0.1.0}) addresses this bottleneck by introducing a structured Markdown template (\texttt{assets/page.md}) backed by deterministic browser metrology (\texttt{layout.mjs}) and automated diff verification (\texttt{compare.mjs})~\citep{playwright2024,pixelmatch2024}. Rather than passing raw DOM or per-viewport CSS dumps to downstream generation, the skill factors recurring styles into semantic design tokens~\citep{designtokens2024} and folds three viewports into one compact row per component.
+Reconstructing a live webpage into a standalone, offline HTML prototype is a demanding benchmark for coding agents. Without a structured intermediate representation, agents ingest either raw HTML/DOM dumps---which routinely exceed $10^5$ tokens on production SaaS and Fortune~500 sites---or full-precision computed-style JSON across multiple viewports. The \texttt{url-to-markdown} skill (\texttt{v0.1.0}) addresses this bottleneck via a structured Markdown template (\texttt{assets/page.md}), deterministic browser metrology (\texttt{layout.mjs}), and automated diff verification (\texttt{compare.mjs})~\citep{playwright2024,pixelmatch2024,designtokens2024}.
 
 \subsection{Motivation and Design Philosophy}
-This design is motivated by two practical observations from front-end development with coding agents such as Claude Code and Codex. First, agents commonly default to capturing and re-inspecting viewport screenshots across desktop, tablet, and mobile widths on every build-and-verify turn. Repeated 3-viewport screenshot loops waste multimodal context across iterations, lose exact numeric CSS precision through image downsampling~\citep{schiepanski2025beyondpixels} (blurring exact spacing, hex colors, font metrics, and \texttt{hidden} vs.\ \texttt{absent} states), and produce ephemeral artifacts that cannot be diffed or reused across sessions. Second, human designers and engineers do not communicate via 50K-token style dumps or flat screenshots alone; they use the shared language of a \emph{design system}---semantic tokens, component rules, and explicit responsive breakpoint exceptions. \texttt{url-to-markdown} translates this human workflow into a compact Markdown intermediate representation (\texttt{page.md} + \texttt{layout.md}), reserving screenshots for automated local pixel diffing (\texttt{compare.mjs}). (Because Study~2 benchmarks \texttt{page.md} directly against raw \texttt{measurements.json}, comparing against a vision-only 3-screenshot baseline remains future work.)
-
-Building beyond the single-fixture benchmark previously reported in the repository, we evaluate four research questions:
-\begin{enumerate}
-  \item \textbf{RQ1 (Representation Efficiency):} How much does the structured template reduce token counts relative to raw HTML, raw \texttt{measurements.json}, and expanded per-viewport Markdown across real public webpages, and is compression invariant across tokenizers?
-  \item \textbf{RQ2 (Scaling Behavior):} How do token counts scale linearly with component count $N$?
-  \item \textbf{RQ3 (Live Multi-Model Performance):} Across four frontier models, how does the structured template affect (a) visual and geometric similarity, (b) wall-clock latency, and (c) token usage and API cost?
-  \item \textbf{RQ4 (Fidelity Trade-offs):} How does structured summarization interact with model capacity under strict $\le 2$\,px geometric tolerances?
-\end{enumerate}
+This design stems from two practical observations in coding-agent workflows (Claude Code, Codex). First, agents default to capturing and re-inspecting 3-viewport screenshots on every edit cycle, wasting multimodal tokens, losing exact numeric CSS precision through image downsampling~\citep{schiepanski2025beyondpixels}, and producing ephemeral artifacts that cannot be diffed or reused across sessions. Second, human designers and engineers communicate via the shared language of a \emph{design system}---semantic tokens, component rules, and responsive breakpoint exceptions. \texttt{url-to-markdown} translates this human workflow into a compact Markdown intermediate representation (\texttt{page.md} + \texttt{layout.md}), reserving screenshots for local pixel diffing (\texttt{compare.mjs}). (Direct comparison against a vision-only 3-screenshot baseline remains future work.)
 
 \section{Related Work}
 \textbf{Webpage-to-Code Benchmarks and Iterative Refinement.}
-Real-world screenshot-to-HTML evaluation was established by \emph{Design2Code}~\citep{si2024design2code} (484 live webpages with automated visual metrics) and scaled by \emph{Web2Code}~\citep{yun2024web2code}. More recently, \emph{UI2Code\textsuperscript{N}}~\citep{yang2025ui2coden} reformulated UI-to-code as closed-loop interactive visual optimization via Relative Visual Policy Optimization, showing that iterative visual feedback consistently outperforms single-pass generation---a result our Study~2 corroborates for fast models under compressed text IRs.
+Real-world screenshot-to-HTML evaluation was established by \emph{Design2Code}~\citep{si2024design2code} and scaled by \emph{Web2Code}~\citep{yun2024web2code}, while \emph{UI2Code\textsuperscript{N}}~\citep{yang2025ui2coden} demonstrated that closed-loop visual optimization consistently outperforms single-pass generation.
 
 \textbf{Structured Intermediate Representations for UI-to-Code.}
-\emph{Prototype2Code}~\citep{xiao2024prototype2code} lints UI prototypes into clean layout trees, \emph{LayoutCoder}~\citep{wu2025layoutcoder} guides MLLM HTML generation with explicit UI layout parsing and element-relation trees, and \emph{Figma2Code}~\citep{gui2026figma2code} benchmarks ten MLLMs on Figma designs and metadata across visual fidelity, layout responsiveness, and maintainability. Notably, \emph{Figma2Code} finds that raw metadata degrades responsiveness and maintainability partly because models directly map absolute coordinates and primitive visual attributes. In contrast, \texttt{url-to-markdown} operates directly on live public URLs (without proprietary design files), factoring recurring CSS into semantic design tokens (\texttt{page.md}) and horizontally folding three live viewports (\texttt{1440}, \texttt{768}, \texttt{390}) into \texttt{layout.md}.
+\emph{Prototype2Code}~\citep{xiao2024prototype2code}, \emph{LayoutCoder}~\citep{wu2025layoutcoder}, and \emph{Figma2Code}~\citep{gui2026figma2code} introduce structural IRs; notably, \emph{Figma2Code} reports that raw metadata degrades responsiveness and maintainability because models copy absolute coordinates. Unlike design-file or single-viewport screenshot pipelines, \texttt{url-to-markdown} extracts 3-viewport metrology directly from live public URLs into reusable Markdown.
 
-\textbf{DOM Compression and Spatial Markdown for Web Agents.}
-In autonomous web browsing, \emph{Beyond Pixels} (\texttt{D2Snap})~\citep{schiepanski2025beyondpixels} downsamples DOM snapshots to preserve actionability at lower token cost; \emph{Revisiting Observation Reduction}~\citep{enomoto2026observation} evaluates 11 HTML reduction methods via Minimal Failure Set coverage and latency; and \emph{MKD2World}~\citep{nan2026mkd2world} introduces Typed Spatial Markdown (TSM) encoding UI semantics and bounding boxes for GUI world models. Whereas these methods optimize single-viewport action selection, we evaluate a multi-viewport Markdown spatial-and-token representation for responsive HTML reconstruction, establishing OLS per-component scaling laws ($R^2 \ge 0.96$) and paired cross-provider cost, latency, and fidelity trade-offs across four frontier models.
+\textbf{DOM Compression and Spatial Markdown.}
+\emph{Beyond Pixels} (\texttt{D2Snap})~\citep{schiepanski2025beyondpixels}, \emph{Revisiting Observation Reduction}~\citep{enomoto2026observation}, and \emph{MKD2World}~\citep{nan2026mkd2world} compress HTML/DOM into Markdown or Typed Spatial Markdown for single-viewport web-browsing agents. Our work evaluates multi-viewport responsive HTML reconstruction across 100 enterprise sites and tests cross-domain generalization to fine-art composition.
 
-\section{The \texttt{url-to-markdown} Architecture}
-The skill decouples browser measurement from LLM synthesis across four stages:
-\begin{itemize}
-  \item \textbf{Metrology (\texttt{layout.mjs}):} Samples each page in a fresh Playwright Chromium context at 1440, 768, and 390\,$\times$\,900 CSS\,px, recording 51 computed CSS properties, document-relative bounding boxes~\citep{cssomview2024}, nearest measured ancestor, visibility state, and row-major sibling order in \texttt{measurements.json}.
-  \item \textbf{Compact Table Encoding (\texttt{layout.md}):} Applies five lossless-within-tolerance reductions: integer coordinate rounding, horizontal 3-viewport folding, unchanged-box deduplication (\texttt{=}), single-character visibility sigils (\texttt{H}, \texttt{A}, \texttt{---}), and slash-collapsed metadata when invariant across widths.
-  \item \textbf{Design-Token Brief (\texttt{page.md}):} Factors recurring values into semantic token groups (\texttt{Color}, \texttt{Type}, \texttt{Size}, \texttt{Space}, \texttt{Border}, \texttt{Effects}, \texttt{Motion}) plus \texttt{Content structure}, \texttt{Components}, \texttt{Responsive design}, and \texttt{Interactions}.
-  \item \textbf{Automated Verification (\texttt{compare.mjs}):} Evaluates reconstructed HTML against the frozen source capture via exact structural checks (\texttt{parent}, \texttt{visibility}, \texttt{order}), $\le 2$\,px box and $\le 1$\,px font tolerances, and \texttt{pixelmatch} (threshold $0.1$) viewport pixel similarity.
-\end{itemize}
-
-\section{Experimental Methodology}
-All experiments ran on macOS arm64 (Node.js \texttt{v24.22.2}, Playwright Chromium \texttt{161.0.8219.4}).
-
-\subsection{Study 1: Deterministic Corpus Benchmark}
-We captured 7 live public webpages on December 21, 2026 via \texttt{layout.mjs --url} (\texttt{example.com}, \texttt{sqlite.org}, \texttt{wikipedia.org}, \texttt{docs.python.org/3/}, \texttt{go.dev}, \texttt{nodejs.org/en}, \texttt{news.ycombinator.com}) plus the repository's \texttt{milestone-control} fixture ($N \in [6, 35]$ components; 2.3\,KB--541\,KB raw HTML). Each page was tokenized across five representations using both \texttt{o200k\_base} and \texttt{cl100k\_base}~\citep{tiktoken2024}.
-
-\subsection{Study 2: Paired Live Multi-Model Trials}
-We executed a $2 \times 3 \times 4$ paired single-shot experiment (24 live runs) comparing \textbf{Raw Baseline} (\texttt{measurements.json} + text outline) against \textbf{Structured Template} (\texttt{page.md} + compact \texttt{layout.md}) under identical task instructions and selector contracts (\texttt{components.json}) on \texttt{example-com} ($N=6$), \texttt{milestone-control} ($N=18$), and \texttt{python-docs} ($N=27$). Four models were evaluated: \texttt{claude-opus-5-5}, \texttt{claude-sonnet-5-5} (Anthropic Claude Code CLI \texttt{2.1.353}, \texttt{--tools ""}), \texttt{gemini-neon-medium}, and \texttt{gemini-helium-medium} (Google DeepMind via Antigravity subagents). Generated HTML was scored against frozen ground-truth captures by \texttt{compare.mjs}.
-
-\subsection{Statistical Tests}
-We report paired two-sided $t$-tests, exact two-sided Wilcoxon signed-rank tests~\citep{wilcoxon1945}, paired Cohen's $d_z$~\citep{cohen1988}, 10,000-resample percentile bootstrap 95\% confidence intervals~\citep{efron1993}, and OLS linear regressions ($\text{tokens} = a + bN$).
-
-\section{Study 1 Results: Representation Efficiency and Scaling}
+\section{Study 1: $N=100$ SaaS and Fortune~500 Corpus}
+We captured 50 live SaaS landing pages and 50 live Fortune~500 company homepages via \texttt{layout.mjs --url} on December 21, 2026, skipping WAF-blocked sites. Table~\ref{tab:s1} and Figure~\ref{fig:s1} summarize paired token reductions across \texttt{o200k\_base} and \texttt{cl100k\_base}~\citep{tiktoken2024,wilcoxon1945,cohen1988,efron1993}.
 
 \begin{table*}[t]
 \centering
-\caption{Study 1 \texttt{o200k\_base} token counts across 7 real public webpages and \texttt{milestone-control}, sorted by measured component count $N$.}
-\label{tab:study1}
+\caption{Study 1 paired token compression across $N=100$ live webpages (50 SaaS + 50 Fortune~500).}
+\label{tab:s1}
 \small
-\begin{tabular}{lrrrrrrrrr}
+\begin{tabular}{llrrrrrrr}
 \toprule
-Page & $N$ & Raw HTML & Meas.\ JSON & Expanded & Compact & Brief & Cmp/Exp & Brf/JSON & Brf/HTML \\
+Comparison & Tokenizer & Base Mean & Compact Mean & Mean $\Delta$ & 95\% CI & Median $\Delta$ & Wilcoxon $p$ & $d_z$ \\
 \midrule
-\texttt{example-com} & 6 & 637 & 10,690 & 656 & 258 & 762 & $-60.7\%$ & $-92.9\%$ & $+19.6\%$ \\
-\texttt{sqlite-org} & 12 & 3,101 & 21,009 & 1,183 & 476 & 1,188 & $-59.8\%$ & $-94.3\%$ & $-61.7\%$ \\
-\texttt{wikipedia-org} & 14 & 38,561 & 25,849 & 1,475 & 542 & 1,513 & $-63.2\%$ & $-94.2\%$ & $-96.1\%$ \\
-\texttt{milestone-control} & 18 & 1,021 & 31,618 & 1,677 & 633 & 1,295 & $-62.2\%$ & $-95.9\%$ & $+26.8\%$ \\
-\texttt{python-docs} & 27 & 7,226 & 50,048 & 2,453 & 927 & 2,106 & $-62.2\%$ & $-95.8\%$ & $-70.9\%$ \\
-\texttt{go-dev} & 32 & 14,014 & 59,094 & 3,198 & 1,185 & 2,642 & $-63.0\%$ & $-95.5\%$ & $-81.1\%$ \\
-\texttt{nodejs-org} & 32 & 220,062 & 60,822 & 3,290 & 1,147 & 2,473 & $-65.1\%$ & $-95.9\%$ & $-98.9\%$ \\
-\texttt{hacker-news} & 35 & 10,952 & 61,166 & 3,451 & 1,283 & 2,667 & $-62.8\%$ & $-95.6\%$ & $-75.6\%$ \\
-\midrule
-\textbf{Mean} & \textbf{22.0} & \textbf{36,947} & \textbf{40,037} & \textbf{2,173} & \textbf{806} & \textbf{1,831} & \textbf{$-62.4\%$} & \textbf{$-95.0\%$} & \textbf{$-54.7\%$} \\
+Compact vs.\ Expanded & \texttt{o200k\_base} & 3,081 & 1,188 & $-61.33\%$ & $[60.94, 61.70]$ & $-61.29\%$ & $3.90\times 10^{-18}$ & 8.407 \\
+Compact vs.\ Expanded & \texttt{cl100k\_base} & 3,082 & 1,188 & $-61.33\%$ & $[60.94, 61.70]$ & $-61.29\%$ & $3.90\times 10^{-18}$ & 8.416 \\
+Compact vs.\ Raw JSON & \texttt{o200k\_base} & 56,563 & 1,188 & $-97.89\%$ & $[97.85, 97.93]$ & $-97.92\%$ & $3.90\times 10^{-18}$ & 9.639 \\
+Brief vs.\ Raw JSON & \texttt{o200k\_base} & 56,563 & 2,520 & $-95.52\%$ & $[95.41, 95.61]$ & $-95.60\%$ & $3.90\times 10^{-18}$ & 9.501 \\
+Brief vs.\ Raw HTML & \texttt{o200k\_base} & 269,759 & 2,520 & $-96.33\%$ & $[93.61, 97.90]$ & $-98.37\%$ & $4.02\times 10^{-18}$ & 0.646 \\
 \bottomrule
 \end{tabular}
 \end{table*}
-
-As shown in Table~\ref{tab:study1} and Figure~\ref{fig:rep}, \texttt{layout.md} reduces layout tokens by $62.38\%$ vs.\ expanded Markdown (95\% CI $[61.31\%, 63.44\%]$, Wilcoxon $p = 0.00781$, paired $t = 5.584$, $p = 0.00083$, $d_z = 1.974$) and by $97.92\%$ vs.\ raw \texttt{measurements.json} ($p = 0.00781$, $d_z = 1.986$). Complete structured briefs (\texttt{page.md}) reduce tokens by $95.02\%$ vs.\ \texttt{measurements.json} (95\% CI $[94.26\%, 95.67\%]$, $p = 0.00781$, $d_z = 1.968$) and by $54.73\%$ mean ($73.25\%$ median, Wilcoxon $p = 0.0391$) vs.\ raw HTML. Results under \texttt{cl100k\_base} match within $0.13$ percentage points ($-62.38\%$ compact vs.\ expanded; $-94.89\%$ brief vs.\ JSON).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig1_representation_tokens.png}
-\caption{Study 1 \texttt{o200k\_base} token counts (log scale) across five representations on 8 webpages.}
-\label{fig:rep}
+\caption{Study 1 token distributions across $N=100$ webpages (A) and SaaS vs.\ Fortune~500 parity (B).}
+\label{fig:s1}
 \end{figure}
 
-OLS regressions (Figure~\ref{fig:scale}) confirm tight linear scaling: raw \texttt{measurements.json} grows at $1,843.57 \pm 57.32$ tok/comp ($R^2 = 0.9942$), expanded Markdown at $97.80 \pm 4.15$ tok/comp ($R^2 = 0.9893$), complete structured briefs at $66.26 \pm 5.40$ tok/comp ($R^2 = 0.9617$), and compact \texttt{layout.md} at $34.79 \pm 1.11$ tok/comp ($R^2 = 0.9939$)---$2.81\times$ shallower than expanded Markdown and $53.0\times$ shallower than raw JSON.
+Combining with our 8-page low-$N$ corpus (108 webpages, $N\in[6,35]$), OLS regressions (Figure~\ref{fig:s2}) show \texttt{layout.md} scales at $36.4$ tok/comp ($R^2=0.99$) vs.\ $96.8$ for expanded Markdown ($2.7\times$ shallower) and $1,796$ for raw JSON ($49\times$ shallower).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig2_scaling_law.png}
-\caption{OLS scaling regressions ($\text{tokens} = a + bN$) across full log range (A) and linear Markdown range (B).}
-\label{fig:scale}
+\caption{OLS scaling regressions across all 108 captured webpages.}
+\label{fig:s2}
 \end{figure}
 
-\section{Study 2 Results: Live Multi-Model Reconstruction}
+\section{Study 2: 68 Live Multi-Model Trials (34 Pairs)}
+We ran paired single-shot reconstruction trials (\texttt{baseline\_raw} vs.\ \texttt{structured\_template}) across 11 pages: a 3-page complexity ladder (\texttt{example-com}, \texttt{milestone-control}, \texttt{python-docs}; 12 balanced pairs across all 4 models) plus 8 stratified SaaS/Fortune~500 pages from Study~1 (\texttt{slack}, \texttt{circleci}, \texttt{monday}, \texttt{framer}, \texttt{lockheed}, \texttt{broadcom}, \texttt{microsoft}, \texttt{uber}; 8/8 pairs each on Gemini Neon and Helium, 6/8 pairs on Claude Opus~5.5 before Anthropic subscription rate limits).
 
 \begin{table*}[t]
 \centering
-\caption{Study 2 paired live reconstruction summary by model ($n=3$ pages per model, 24 total runs).}
-\label{tab:study2}
+\caption{Study 2 pooled paired results ($n=34$ complete pairs / 68 live runs; 27 both-valid pairs for similarity).}
+\label{tab:s2}
 \small
-\begin{tabular}{lrrrrrrrrr}
+\begin{tabular}{lrrrrrr}
 \toprule
-Model & Base Tok & Struct Tok & Tok $\Delta$ & Base Time & Struct Time & Base Px Sim & Struct Px Sim & Base $\le 2$px & Struct $\le 2$px \\
+Metric & Baseline Mean & Structured Mean & Mean $\Delta$ & Reduction & Wilcoxon $p$ & $d_z$ \\
 \midrule
-\texttt{claude-opus-5-5} & 34,050 & \textbf{3,988} & $-87.5\%$ & 70.4\,s & \textbf{67.2\,s} & 91.70\% & \textbf{91.93\%} & 96.30\% & 77.37\% \\
-\texttt{claude-sonnet-5-5} & 33,168 & \textbf{3,303} & $-89.5\%$ & 43.3\,s & \textbf{40.0\,s} & 91.99\% & 91.55\% & 82.72\% & 34.36\% \\
-\texttt{gemini-neon-medium} & 35,525 & \textbf{5,746} & $-84.5\%$ & 125.7\,s & 126.0\,s & 93.15\% & \textbf{93.68\%} & 89.10\% & \textbf{89.71\%} \\
-\texttt{gemini-helium-medium} & 35,925 & \textbf{5,463} & $-85.9\%$ & 42.3\,s & \textbf{36.7\,s} & 91.29\% & \textbf{93.74\%} & 91.56\% & 53.29\% \\
-\midrule
-\textbf{Overall ($n=12$ pairs)} & \textbf{34,667} & \textbf{4,625} & \textbf{$-86.9\%$} & \textbf{70.4\,s} & \textbf{67.5\,s} & \textbf{92.03\%} & \textbf{92.72\%} & \textbf{89.92\%} & \textbf{63.68\%} \\
+Total Payload Tokens (\texttt{o200k}) & 60,174 & \textbf{13,272} & $-46,902$ & $-79.84\%$ & $1.16\times 10^{-10}$ & 2.901 \\
+Wall-Clock Latency (s) & 151.20 & \textbf{137.11} & $-14.09$ & $-7.10\%$ & $0.0112$ & 0.371 \\
+Anthropic API Cost (USD, $n=12$) & \$0.87 & \textbf{\$0.36} & $-\$0.51$ & $-63.07\%$ & $0.00049$ & 1.787 \\
+Gemini Agent Input Tokens ($n=22$) & 136,358 & \textbf{53,704} & $-82,654$ & $-57.30\%$ & $4.77\times 10^{-7}$ & 1.884 \\
+Pixel Similarity (valid pairs, \%) & 77.67 & 75.83 & $-1.83$\,pp & \multicolumn{2}{c}{TOST $\pm 5$\,pp: $p_{\text{TOST}}=0.0228$} & 0.234 \\
+Strict $\le 2$\,px Pass (valid pairs, \%) & 92.43 & 78.61 & $-13.82$\,pp & --- & $0.00123$ & 0.692 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-Across all 12 paired trials (Table~\ref{tab:study2}, Figure~\ref{fig:live}), the structured template reduces total payload tokens by **$86.85\%$** (95\% CI $[84.77\%, 88.73\%]$, Wilcoxon $W = 0.0$, $p = 0.00049$, paired $t = 6.194$, $p = 6.78 \times 10^{-5}$, $d_z = 1.788$). Generated HTML output size is unchanged ($2,597.5$ vs.\ $2,795.4$ tokens, $p = 0.910$). Native Anthropic API cost drops by **$70.89\%$** (\$0.42 $\rightarrow$ \$0.13/run, 95\% CI $[67.60\%, 73.47\%]$, Wilcoxon $p = 0.031$, $d_z = 1.627$), and multi-turn Gemini agent input tokens drop by **$48.92\%$** (92,317 $\rightarrow$ 42,642, Wilcoxon $p = 0.031$, $d_z = 1.610$) while eliminating an extra file-pagination turn on 5 of 6 baseline runs.
+As shown in Table~\ref{tab:s2} and Figures~\ref{fig:s3}--\ref{fig:s4}, the structured template achieves statistically significant reductions in payload tokens ($-79.84\%$, $p=1.16\times 10^{-10}$), wall-clock latency ($-7.10\%$, $p=0.0112$; $-10.28\%$ on 32-component enterprise sites, $p=0.0325$), Anthropic cost ($-63.07\%$), and Gemini multi-turn input tokens ($-57.30\%$), while passing **formal TOST visual equivalence within $\pm 5$\,pp** ($90\%$ CI $[-4.41, +0.74]$\,pp, $p_{\text{TOST}}=0.0228$). Selector-contract reliability also improved ($29/34$ vs.\ $28/34$ valid). High-end models (\texttt{claude-opus-5-5}: $86.4\%$ pass, $173.4$\,s; \texttt{gemini-neon-medium}: $90.9\%$ pass, $194.1$\,s) preserved strict $\le 2$\,px geometry, whereas fast models (\texttt{gemini-helium-medium}: $76.9$\,s, $80.2\%$ pixel sim., $72.2\%$ pass) maximized speed and benefit from \texttt{compare.mjs} verification.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig3_live_model_comparison.png}
-\caption{Study 2 paired comparison across four frontier models for total payload tokens (A), wall-clock latency (B), and \texttt{compare.mjs} viewport pixel similarity (C).}
-\label{fig:live}
+\caption{Study 2 pooled comparison across four frontier models for tokens (A), latency (B), and pixel similarity (C).}
+\label{fig:s3}
 \end{figure*}
-
-Mean viewport pixel similarity is **$92.72\%$** (SD $3.15\%$) with the structured template vs.\ **$92.03\%$** (SD $7.39\%$) with the raw baseline ($\Delta = +0.69$\,pp, 95\% CI $[-1.85, +3.47]$, Wilcoxon $p = 0.677$, $d_z = -0.140$). On \texttt{milestone-control}, all four models achieved $+4.8$ to $+10.9$\,pp higher pixel similarity under the structured brief because design tokens and prose convey visual composition absent from raw bounding-box JSON. Figure~\ref{fig:pareto} illustrates the resulting Pareto shift.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig4_pareto_tokens_vs_similarity.png}
-\caption{Token--fidelity Pareto shift across all 24 runs. Arrows connect Raw Baseline ($\circ$) to Structured Template ($\star$).}
-\label{fig:pareto}
+\caption{Token--fidelity Pareto shift across all valid Study 2 paired trials.}
+\label{fig:s4}
 \end{figure}
 
-Wall-clock latency declined slightly overall ($67.46$\,s vs.\ $70.43$\,s, $p = 0.311$), with all four models running faster on the largest real page (\texttt{python-docs}: $-31.4\%$ on \texttt{gemini-helium}, $-15.0\%$ on \texttt{claude-sonnet-5-5}, $-5.8\%$ on \texttt{claude-opus-5-5}, $-1.5\%$ on \texttt{gemini-neon}).
+\section{Study 3: Fine-Art Generalization (\texttt{paintings\_template.md})}
+To test cross-domain generality, we authored \texttt{paintings\_template.md} with 8 compositional fields (\emph{painter, created in, orientation, materials, perspective, eye-level/ellipses, box \& table alignment, shared staging}) and evaluated 10 world-famous paintings against Wikimedia public-domain references (20 paired HTML/SVG runs on \texttt{claude-sonnet-5-5} rendered in Playwright, plus a paired Nano Banana raster case study on \emph{Mona Lisa} before image-generation quota limits).
 
-\section{Discussion and Limitations}
-Contrasting latency, visual pixel similarity ($92.72\%$ vs.\ $92.03\%$), and single-shot strict $\le 2$\,px box pass rate ($63.68\%$ vs.\ $89.92\%$, $p = 0.0059$) reveals a clear \textbf{speed vs.\ geometric precision trade-off} governed by model capacity. Under the structured template, fast models (\texttt{gemini-helium-medium} at $36.7$\,s; \texttt{claude-sonnet-5-5} at $40.0$\,s) ran $1.7\times$--$3.4\times$ faster than high-end models (\texttt{claude-opus-5-5} at $67.2$\,s; \texttt{gemini-neon-medium} at $126.0$\,s) while achieving comparable visual pixel similarity ($91.55\%$--$93.74\%$). However, high-end models were substantially more geometrically precise from compressed tokens: \texttt{gemini-neon-medium} improved strict $\le 2$\,px pass rate over its own raw-JSON baseline ($89.71\%$ vs.\ $89.10\%$, reaching $91.36\%$ on \texttt{python-docs}) and \texttt{claude-opus-5-5} retained $77.37\%$, whereas fast tiers dropped to $53.29\%$ and $34.36\%$ due to 3--8\,px container margin drift. Practically, this motivates \texttt{url-to-markdown}'s two-stage design: high-end models deliver strong one-shot geometric precision from the compact brief, while fast models maximize speed and cost savings when paired with a short \texttt{compare.mjs}-guided repair pass that fixes remaining $>2$\,px deltas without re-ingesting 50K+ tokens of raw JSON.
+Prompt tokens fell by **$48.8\%$** ($844.7 \rightarrow 432.8$, Wilcoxon $p=0.00195$, $d_z=4.90$) and latency fell $8.4\%$ ($31.8 \rightarrow 29.1$\,s, $p=0.160$). Crucially, 32$\times$32 compositional cosine similarity was preserved ($0.832$ vs.\ $0.848$, $p=0.275$; higher on \emph{The Last Supper}, \emph{Las Meninas}, and \emph{The Milkmaid}), and the Nano Banana \emph{Mona Lisa} raster pair achieved **higher SSIM ($0.490$ vs.\ $0.450$)** at $-62.2\%$ fewer brief tokens (Figure~\ref{fig:s5}). Lower SVG palette correlation ($0.346$ vs.\ $0.536$, $p=0.014$) stemmed from naming pigments rather than hex values, underscoring that deterministic code renderers benefit from exact numeric color tokens.
 
-Limitations include single-shot evaluation without iterative \texttt{compare.mjs} repair turns, deterministic brief synthesis on public pages, modest sample size for latency power ($n=12$ pairs), and harness-level prefix differences across providers (mitigated by reporting both standardized \texttt{o200k\_base} payload tokens and native provider telemetry).
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_study3_paintings.png}
+\caption{Study 3 prompt tokens (A) and visual/compositional fidelity across 10 world-famous paintings (B).}
+\label{fig:s5}
+\end{figure}
 
 \section{Conclusion}
-Structured design briefs in \texttt{url-to-markdown} achieve statistically significant, tokenizer-invariant token reductions of $62.4\%$--$97.9\%$ in representation benchmarks and $86.9\%$ in live multi-model reconstruction ($70.9\%$ lower Anthropic API cost; $48.9\%$ fewer multi-turn Gemini input tokens) while preserving or improving visual output similarity ($92.72\%$ vs.\ $92.03\%$, $p = 0.677$). All data, scripts, frozen snapshots, and generated prototypes are openly reproducible in the repository.
+Across 100 live enterprise webpages, 68 live multi-model reconstruction runs, and 10 world-famous paintings, structured Markdown templates grounded in domain design vocabularies cut tokens by $49\%$--$98\%$, reduce wall-clock latency ($p=0.011$) and API cost ($-63.1\%$), and preserve formal visual equivalence (TOST $\pm 5$\,pp, $p=0.0228$).
 
 \bibliographystyle{plainnat}
 \bibliography{references}

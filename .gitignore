@@ -12,5 +12,12 @@ captures/
 playwright-report/
 test-results/
 research/corpus/
+research/corpus_100/
 research/prompts/
+research/prompts_study2/
 research/trials/
+research/trials_study2/
+research/paintings/references/
+research/paintings/generated_svg/
+research/paintings/prompts/
+research/paintings/wiki_research.json

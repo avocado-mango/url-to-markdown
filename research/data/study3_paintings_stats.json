@@ -1,0 +1,71 @@
+{
+  "n_paintings": 10,
+  "prompt_tokens_o200k": {
+    "n_pairs": 10,
+    "baseline_mean": 844.7,
+    "baseline_sd": 76.6102,
+    "structured_mean": 432.8,
+    "structured_sd": 18.2866,
+    "mean_delta": -411.9,
+    "paired_t_p": 8.51752e-08,
+    "wilcoxon_p": 0.00195312,
+    "cohens_dz": -4.899
+  },
+  "wall_time_s": {
+    "n_pairs": 10,
+    "baseline_mean": 31.8051,
+    "baseline_sd": 5.5452,
+    "structured_mean": 29.1288,
+    "structured_sd": 3.5457,
+    "mean_delta": -2.6763,
+    "paired_t_p": 0.169364,
+    "wilcoxon_p": 0.160156,
+    "cohens_dz": -0.472
+  },
+  "ssim": {
+    "n_pairs": 10,
+    "baseline_mean": 0.3058,
+    "baseline_sd": 0.1377,
+    "structured_mean": 0.2778,
+    "structured_sd": 0.1249,
+    "mean_delta": -0.028,
+    "paired_t_p": 0.0090738,
+    "wilcoxon_p": 0.00390625,
+    "cohens_dz": -1.047
+  },
+  "palette_corr": {
+    "n_pairs": 10,
+    "baseline_mean": 0.5359,
+    "baseline_sd": 0.3412,
+    "structured_mean": 0.3461,
+    "structured_sd": 0.3587,
+    "mean_delta": -0.1899,
+    "paired_t_p": 0.00825439,
+    "wilcoxon_p": 0.0136719,
+    "cohens_dz": -1.066
+  },
+  "compositional_cosine": {
+    "n_pairs": 10,
+    "baseline_mean": 0.8476,
+    "baseline_sd": 0.079,
+    "structured_mean": 0.8317,
+    "structured_sd": 0.0893,
+    "mean_delta": -0.0159,
+    "paired_t_p": 0.285511,
+    "wilcoxon_p": 0.275391,
+    "cohens_dz": -0.359
+  },
+  "nano_banana_mona_lisa_case_study": {
+    "painting": "Mona Lisa (Nano Banana raster case study)",
+    "baseline_prose": {
+      "ssim": 0.4501,
+      "palette_corr": 0.7433,
+      "compositional_cosine": 0.9891
+    },
+    "structured_template": {
+      "ssim": 0.4896,
+      "palette_corr": 0.7095,
+      "compositional_cosine": 0.9875
+    }
+  }
+}
